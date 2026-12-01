@@ -19,4 +19,5 @@ public class Template {
     private String userEmailAddress;
     private String templateUrl;
     private TemplateStatus templateStatus;
+    private TemplateSchedule templateSchedule;
 }
