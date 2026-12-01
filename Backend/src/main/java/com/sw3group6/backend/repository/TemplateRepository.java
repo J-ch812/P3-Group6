@@ -16,7 +16,6 @@ public class TemplateRepository {
     ObjectMapper objectMapper = new ObjectMapper();
     File TemplateJsonfile = new File("Backend/Json/Template.json");
 
-
     public List<Template> findAll() {
         Template[] templates = objectMapper.readValue(TemplateJsonfile, Template[].class);
         return new ArrayList<>(Arrays.asList(templates));

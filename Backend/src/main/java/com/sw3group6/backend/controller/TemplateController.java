@@ -21,7 +21,7 @@ public class TemplateController {
         return templateRepository.findAll();
     }
 
-    @PostMapping("/uploadTemplate")
+    @PostMapping("/createTemplate")
     public Template uploadTemplate(@RequestBody Template template) {
         return templateRepository.save(template);
     }
