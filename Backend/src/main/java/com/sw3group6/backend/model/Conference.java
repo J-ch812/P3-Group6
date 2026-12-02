@@ -20,5 +20,6 @@ public class Conference {
     private String shortName;
     private String fullName;
     private String location;
+    private ProgramSchedule programSchedule;
 
 }

@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 //@Document(value = "template") //annotation from MongoDB
 @Data
@@ -22,5 +23,6 @@ public class Session {
     //Conference Id? skal den være connected med conference klassen
     private String conferenceName;
     private int numberTalk;
+    private List<Activity> activity; //List to store activities
 
 }

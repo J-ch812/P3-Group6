@@ -22,5 +22,7 @@ public class Activity {
     private String url;
     private String conferenceName;
     private Array[] tag;
+    
+    //findSimilarTalks()
 
 }
