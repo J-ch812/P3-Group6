@@ -8,14 +8,8 @@ public class PersonalSchedule extends Schedule {
 //        super(startDate, endDate, activities);
 //    }
 
-    public void addActivity(Activity activity){
-        getActivity().add(activity);
-    }
-
     public void removeActivity(int activityId){
         getActivity().removeIf(activity -> activity.getActivityId() == activityId);
     }
-
-
 
 }
