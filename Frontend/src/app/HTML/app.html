@@ -1,0 +1,38 @@
+<header class="header">
+  <div class="logo">
+    <mat-icon>apps</mat-icon>
+    <img src="sigchilogo.png" alt="SIGCHI logo">
+    <span>SIGCHI</span>
+  </div>
+  <div class="profile">
+    <mat-icon>account_circle</mat-icon>
+    <span>Profile</span>
+    <button>
+      <mat-icon>settings</mat-icon>
+    </button>
+  </div>
+  <nav>
+    <button>
+      <img src="chilogo.png" class="chi-logo" alt="Chi logo">
+      CHI 2026 Home
+    </button>
+    <button>
+      <mat-icon>format_list_bulleted</mat-icon>
+      Program
+    </button>
+    <button>
+      <mat-icon>people:outline</mat-icon>
+      Shared to me
+    </button>
+    <button class="active">
+      <mat-icon>event_available</mat-icon>
+      My Schedule
+    </button>
+    <button>
+      <mat-icon>web_asset</mat-icon>
+      Templates
+    </button>
+  </nav>
+</header>
+<router-outlet></router-outlet>
+<app-my-schedule></app-my-schedule>

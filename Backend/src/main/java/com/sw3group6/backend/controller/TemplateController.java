@@ -6,6 +6,9 @@ import com.sw3group6.backend.repository.Repository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import com.sw3group6.backend.model.Activity;
+import com.sw3group6.backend.model.TemplateSchedule;
+
 import java.util.List;
 
 @RestController
@@ -25,4 +28,16 @@ public class TemplateController {
     public Template uploadTemplate(@RequestBody Template template) {
         return Repository.save(template);
     }
+
+    @PostMapping("CheckConflict")
+    public boolean CheckConflict(@RequestBody ConflictRequest request) {
+        return request.schedule().checkConflict(request.activity());
+
+        }
+
+     public record ConflictRequest(
+        TemplateSchedule schedule,
+        Activity activity
+) { }
+
 }

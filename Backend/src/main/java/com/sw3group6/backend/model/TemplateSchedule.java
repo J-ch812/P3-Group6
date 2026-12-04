@@ -11,5 +11,24 @@ public class TemplateSchedule extends Schedule {
     public void removeActivity(int activityId){
         getActivity().removeIf(activity -> activity.getActivityId() == activityId);
     }
+    public boolean checkConflict(Activity newActivity) {
 
+        for (Activity activity : getActivity()) {
+
+            if ( activity != newActivity
+
+                    && newActivity.getStartTime().isBefore(activity.getEndTime())
+                    && newActivity.getEndTime().isAfter(activity.getStartTime())) {
+
+                return true;
+
+            }
+
+        }
+
+        return false;
+
+    }
 }
+
+

@@ -1,0 +1,133 @@
+.header {
+
+  width: 275px;
+
+  min-height: 100vh;
+
+  background-color: var(--dark-blue);
+
+  color: var(--white);
+
+}
+
+.logo {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 20px 10px;
+
+  font-size: 32px;
+
+}
+
+.logo img {
+
+  width: 55px;
+
+}
+
+.logo mat-icon {
+
+  color: var(--grey);
+  font-size: 40px;
+  width: 40px;
+  height:40px;
+  flex-shrink: 0;
+
+}
+
+.profile {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 15px;
+
+  margin-top: 15px;
+
+  font-size: 24px;
+
+}
+
+.profile button {
+
+  margin-left: auto;
+
+  background-color: transparent;
+
+  border: none;
+
+  color: var(--white);
+
+  cursor: pointer;
+
+}
+
+
+
+  .chi-logo{
+    width: 39px;
+    height: auto;
+    flex-shrink: 0;
+    margin-right: -14px;
+  }
+
+
+
+nav {
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+nav button {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  width: 100%;
+
+  height: 56px;
+
+  padding: 0 15px;
+
+  background-color: transparent;
+
+  border: none;
+
+  color: var(--white);
+
+  font-size: 24px;
+
+  text-align: left;
+
+  cursor: pointer;
+
+}
+
+nav button:hover {
+
+  background-color: var(--light-blue);
+
+}
+:host{
+  display: flex;
+}
+app-my-schedule{
+  flex: 1;
+  min-width: 0;
+}
+
+
