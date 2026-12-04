@@ -1,0 +1,11 @@
+.schedule {
+  padding: 25px;
+}
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  border-radius: 15px;
+  overflow: hidden;
+}

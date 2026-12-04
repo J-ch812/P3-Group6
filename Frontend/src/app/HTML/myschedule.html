@@ -1,0 +1,47 @@
+<div class="schedule">
+  <div class="schedule-controls">
+    <button class="conflict-button"
+            (click)="showConflicts()">
+<span class="conflict-circle"
+      [class.selected]="conflictsVisible()">
+</span>
+      Show conflicts
+    </button>
+  </div>
+  <table>
+    <thead>
+    <tr>
+      <th>Time</th>
+      @for (day of days; track day) {
+        <th>{{ day }}</th>
+      }
+    </tr>
+    </thead>
+    <tbody>
+      @for (time of times; track time) {
+        <tr>
+          <td class="time">{{ time }}</td>
+          @for (day of days; track day) {
+            <td>
+              @if (day === "Mon" && time === "12:30") {
+                <div class="activities">
+                  @for (activity of activities; track activity.activityId) {
+                    <div class="activity"
+                         [class.conflict]="conflictsVisible() && hasConflict()">
+                      <strong>{{ activity.title }}</strong>
+                      <small>{{ activity.startTime.slice(11, 16) }}</small>
+                    </div>
+                  }
+                </div>
+              } @else {
+                <button class="add-activity">
+                  + Add Activity
+                </button>
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
