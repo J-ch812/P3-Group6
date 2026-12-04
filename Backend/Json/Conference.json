@@ -1,0 +1,26 @@
+{"conference":null,
+  "template":[
+  {
+    "conferenceName": "CHI 2026",
+    "description": "Interesting talks about AI",
+    "templateId": 1,
+    "templateSchedule": null,
+    "templateStatus": null,
+    "templateUrl": null,
+    "theme": "Artificial Intelligence",
+    "title": "AI Conference",
+    "userEmailAddress": "test@example.com"
+  },
+  {
+    "conferenceName": "CHI 2026",
+    "description": "Interesting talks about gaming",
+    "templateId": 2,
+    "templateSchedule": null,
+    "templateStatus": null,
+    "templateUrl": null,
+    "theme": "Video Games",
+    "title": "Game Design",
+    "userEmailAddress": "test@example.com"
+  }
+  ]
+}
