@@ -1,3 +1,5 @@
+//Source: https://www.youtube.com/watch?v=pF2yicu5b0s
+
 package com.sw3group6.backend.model;
 
 import lombok.AllArgsConstructor;
@@ -18,6 +20,14 @@ public class User {
     private String lastName;
     private String fullName;
     private String password; //**??** Should this be here?
-    private Set<String> uploadedTemplates; //IDK //List vs Set
-    private Set<String> favouriteTemplates; //IDK
+    private Set<String> uploadedTemplates; //IDK //List(ordnede) vs Set (uordnede men ingen dublicat)
+    private Set<Template> favouriteTemplates; //IDK
+
+    public void addFavorite(Template template){
+        favouriteTemplates.add(template);
+    }
+
+    public void removeFavorite(int templateId){
+        favouriteTemplates.removeIf(template -> template.getTemplateId() == templateId);
+    }
 }
