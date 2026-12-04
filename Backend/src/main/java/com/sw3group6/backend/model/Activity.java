@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import java.lang.reflect.Array;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 //@Document(value = "template") //annotation from MongoDB
 @Data
@@ -21,8 +22,13 @@ public class Activity {
     private String speaker;
     private String url;
     private String conferenceName;
-    private Array[] tag;
-    
+
+//private Array[] tag;
+// List<String> is used instead of an array because contains()
+// makes it easier to find matching tags when filtering activities.
+    private List<String> tag;
+
+
     //findSimilarTalks()
 
 }
