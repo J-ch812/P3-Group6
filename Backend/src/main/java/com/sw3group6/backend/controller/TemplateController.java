@@ -2,6 +2,7 @@ package com.sw3group6.backend.controller;
 
 
 import com.sw3group6.backend.model.Template;
+import com.sw3group6.backend.model.TemplateForm;
 import com.sw3group6.backend.repository.Repository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -25,8 +26,8 @@ public class TemplateController {
     }
 
     @PostMapping("/createTemplate")
-    public Template uploadTemplate(@RequestBody Template template) {
-        return Repository.save(template);
+    public Template uploadTemplate(@RequestBody TemplateForm templateform) {
+        return Repository.save(templateform);
     }
 
     @PostMapping("CheckConflict")

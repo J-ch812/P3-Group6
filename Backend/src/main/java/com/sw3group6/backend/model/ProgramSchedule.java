@@ -7,7 +7,7 @@ public class ProgramSchedule extends Schedule {
     private List<Session> session; //List to store sessions
 
     //importActivity()
-    //tagFilter()
+
 
     public List<Activity> tagFilter(List<String> selectedTags) {
 

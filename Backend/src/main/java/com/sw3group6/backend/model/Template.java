@@ -20,4 +20,10 @@ public class Template {
     private String templateUrl;
     private TemplateStatus templateStatus;
     private TemplateSchedule templateSchedule;
+
+    // Makes a empty template
+    public Template createTemplate() {
+        Template template = new Template();
+        return template;
+    }
 }

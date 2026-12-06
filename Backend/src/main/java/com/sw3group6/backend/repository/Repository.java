@@ -3,6 +3,7 @@ package com.sw3group6.backend.repository;
 
 import com.sw3group6.backend.model.ConferenceJsonData;
 import com.sw3group6.backend.model.Template;
+import com.sw3group6.backend.model.TemplateForm;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.File;
@@ -21,15 +22,15 @@ public class Repository {
         return data.getTemplate();
     }
 
-    public Template save(Template template) {
+    public Template save(TemplateForm templateform) {
         ConferenceJsonData data = objectMapper.readValue(ConferenceJsonfile, ConferenceJsonData.class);
 
         List<Template> templates = data.getTemplate();
-        templates.add(template);
+        templates.add(templateform);
 
         //Gemmer dne nye liste i Json
         objectMapper.writeValue(ConferenceJsonfile, data);
-        return template;
+        return templateform;
     }
 
 // Activity
