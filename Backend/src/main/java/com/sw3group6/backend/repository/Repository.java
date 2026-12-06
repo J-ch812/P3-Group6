@@ -28,6 +28,7 @@ public class Repository {
         List<Template> templates = data.getTemplate();
         templates.add(templateform);
 
+
         //Gemmer dne nye liste i Json
         objectMapper.writeValue(ConferenceJsonfile, data);
         return templateform;

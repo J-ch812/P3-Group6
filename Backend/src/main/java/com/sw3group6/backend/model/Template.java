@@ -24,6 +24,7 @@ public class Template {
     // Makes a empty template
     public Template createTemplate() {
         Template template = new Template();
+
         return template;
     }
 }
