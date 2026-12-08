@@ -23,6 +23,7 @@ public class User {
     private Set<String> uploadedTemplates; //IDK //List(ordnede) vs Set (uordnede men ingen dublicat)
     private Set<Template> favouriteTemplates; //IDK
 
+
     public void addFavorite(Template template){
         favouriteTemplates.add(template);
     }

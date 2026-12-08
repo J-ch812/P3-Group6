@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 @Service // så spring boot kan bruge den i den anden controller
 public class CreateTemplateController {
 
-
     public boolean validateRequiredFields(TemplateForm templateForm){
         if (templateForm.getTitle() == null ||
             templateForm.getTitle().isEmpty()){

@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class Template {
 
+
     //@JsonTypeId
     private int templateId;
     private String title;
