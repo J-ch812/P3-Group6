@@ -22,8 +22,15 @@ public class Template {
     private TemplateSchedule templateSchedule;
 
     // Makes a empty template
-    public Template createTemplate() {
+    public static Template createTemplate(String title, String description, String theme, String conferenceName, TemplateSchedule templateSchedule) {
+
         Template template = new Template();
+
+        template.setTitle(title);
+        template.setDescription(description);
+        template.setTheme(theme);
+        template.setConferenceName(conferenceName);
+        template.setTemplateSchedule(templateSchedule);
 
         return template;
     }

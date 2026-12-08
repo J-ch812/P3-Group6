@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 //@Document(value = "template") //annotation from MongoDB
@@ -16,7 +17,7 @@ public abstract class Schedule {
 
     private LocalDateTime startDate;
     private LocalDateTime endDate;
-    private List<Activity> activity; //List to store activities
+    private List<Activity> activity = new ArrayList<>(); ; //List to store activities
 
 //    public Schedule(LocalDateTime startDate, LocalDateTime endDate, Set<String> activities){
 //        this.startDate = startDate;

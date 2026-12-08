@@ -1,3 +1,4 @@
+// https://stackoverflow.com/questions/41823996/getting-next-available-id
 package com.sw3group6.backend.repository;
 
 
@@ -22,16 +23,20 @@ public class Repository {
         return data.getTemplate();
     }
 
-    public Template save(TemplateForm templateform) {
+    public Template save(Template template) {
         ConferenceJsonData data = objectMapper.readValue(ConferenceJsonfile, ConferenceJsonData.class);
 
         List<Template> templates = data.getTemplate();
-        templates.add(templateform);
+        templates.add(templateform); // sprøg sabrin????
 
+        int Id =  templates.stream().mapToInt(Template::getTemplateId).max().orElse(0) + 1;
+        template.setTemplateId(Id);
+
+        templates.add(template);
 
         //Gemmer dne nye liste i Json
         objectMapper.writeValue(ConferenceJsonfile, data);
-        return templateform;
+        return template;
     }
 
 // Activity

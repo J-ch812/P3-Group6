@@ -22,16 +22,25 @@ public class TemplateController {
     @Autowired
     private Repository Repository;
 
+    @Autowired
+    private CreateTemplateController createTemplateController;
+
     // get all templates
     @GetMapping("/myTemplates")
     public List<Template> getAllTemplates(){
         return Repository.findAll();
     }
 
-
+    // får den færdige template fra createTemplateController og bruger repository til at gemme det.
     @PostMapping("/createTemplate")
     public Template uploadTemplate(@RequestBody TemplateForm templateform) {
-        return Repository.save(templateform);
+        Template template = createTemplateController.createTemplate(templateform);
+
+        //if (template == null) {
+        //    );
+        //}
+
+        return Repository.save(template);
     }
 
     @PostMapping("CheckConflict")
@@ -55,9 +64,6 @@ public class TemplateController {
     public void destroyTemplate(@PathVariable int templateId) {
         Repository.destroyTemplate(templateId);
     }
-
-
-
 
     public record ConflictRequest(
         TemplateSchedule schedule,
