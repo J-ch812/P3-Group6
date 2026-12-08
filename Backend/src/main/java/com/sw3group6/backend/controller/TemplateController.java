@@ -6,6 +6,9 @@ import com.sw3group6.backend.model.TemplateForm;
 import com.sw3group6.backend.repository.Repository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import com.sw3group6.backend.model.ProgramSchedule;
+import com.sw3group6.backend.model.Activity;
+
 
 import com.sw3group6.backend.model.Activity;
 import com.sw3group6.backend.model.TemplateSchedule;
@@ -36,10 +39,41 @@ public class TemplateController {
         return request.schedule().checkConflict(request.activity());
 
         }
+    @PostMapping("/importActivity")
+    public TemplateSchedule ImportActivity(@RequestBody ImportActivityRequest request) {
+        request.schedule().importActivity(request.activity());
+        return request.schedule();
 
-     public record ConflictRequest(
+    }
+    @PostMapping("/tagFilter")
+    public List <Activity>TagFilter(@RequestBody TagFilterRequest request) {
+        return request.schedule().tagFilter(request.selectedTags());
+
+    }
+
+    @PostMapping("/destroyTemmplate/{templateId}")
+    public void destroyTemplate(@PathVariable int templateId) {
+        Repository.destroyTemplate(templateId);
+    }
+
+
+
+
+    public record ConflictRequest(
         TemplateSchedule schedule,
         Activity activity
 ) { }
+    public record ImportActivityRequest(
+            TemplateSchedule schedule,
+            Activity activity
+    ){}
+    public record ImportScheduleRequest(
+            TemplateSchedule templateSchedule,
+            ProgramSchedule programschedule
+    ){}
+    public record TagFilterRequest(
+            ProgramSchedule schedule,
+            List<String> selectedTags
+    ){}
 
 }

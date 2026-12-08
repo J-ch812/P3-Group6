@@ -1,0 +1,90 @@
+<div class="program-page">
+
+  <!-- Program header -->
+  <header class="program-header">
+
+    <img src="chilogo.png"
+         class="conference-logo"
+         alt="CHI 2026 logo">
+
+    <div class="conference-info">
+
+      <p class="timezone">
+        Conference time zone is same with local time zone (UTC +02:00)
+      </p>
+
+      <h1>CHI '26 Program</h1>
+
+    </div>
+
+  </header>
+
+  <!-- Search bar -->
+
+  <!-- Klassen bruges senere til CSS-styling -->
+  <div class="search-bar">
+
+    <!-- Input: Et felt, hvor brugeren kan indtaste tekst -->
+    <!-- Type: Angiver, at feltet bruges til søgning -->
+    <!-- Placeholder: Hjælpeteksten, der vises, når feltet er tomt -->
+
+    <input type="search"
+           placeholder="Search sessions, contents, people, notes, tags">
+
+  </div>
+
+  <!-- Navigation between conference days -->
+  <nav class="date-navigation">
+
+    <!-- Displays the complete conference program -->
+    <button class="active">Index</button>
+
+    <!-- Dynamically creates a button for each conference day -->
+    @for (day of conferenceDays; track day) {
+      <button>{{ day }}</button>
+    }
+  </nav>
+
+  <!-- Allows users to filter conference activities by type -->
+  <div class="filter-group">
+
+    <!-- Connects the label to the type filter -->
+    <label for="type-filter">Filter by Type(s)</label>
+
+    <!-- Allows users to select multiple activity types -->
+    <select id="type-filter" multiple>
+
+      <!-- Iterates through the activityTypes array -->
+      @for (type of activityTypes; track type) {
+
+        <!-- Creates a selectable option for each activity type -->
+        <option [value]="type">{{ type }}</option>
+
+      }
+
+    </select>
+
+  </div>
+
+  <!-- Allows users to filter conference activities by their associated tags -->
+  <div class="filter-group">
+
+    <!-- Connects the label to the corresponding filter field -->
+    <label for="theme-filter">Filter by Theme(s)</label>
+
+    <!-- Allows users to select multiple tags at the same time -->
+    <select id="theme-filter" multiple>
+
+      <!-- Iterates through the available tags, including user-created tags -->
+      @for (tag of tags; track tag) {
+
+        <!-- Creates a selectable option for each tag without hardcoding -->
+        <option [value]="tag">{{ tag }}</option>
+
+      }
+
+    </select>
+
+  </div>
+
+</div>
