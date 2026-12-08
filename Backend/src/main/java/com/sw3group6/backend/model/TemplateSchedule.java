@@ -8,6 +8,11 @@ public class TemplateSchedule extends Schedule {
         getActivity().add(activity);
     }
 
+    public void importActivity(Activity activity) {
+        addActivity(activity);
+    }
+
+
     public void removeActivity(int activityId){
         getActivity().removeIf(activity -> activity.getActivityId() == activityId);
     }
@@ -20,6 +25,7 @@ public class TemplateSchedule extends Schedule {
                     && newActivity.getStartTime().isBefore(activity.getEndTime())
                     && newActivity.getEndTime().isAfter(activity.getStartTime())) {
 
+
                 return true;
 
             }
@@ -29,6 +35,14 @@ public class TemplateSchedule extends Schedule {
         return false;
 
     }
+    public void importSchedule(Schedule schedule){
+        for (Activity activity : schedule.getActivity()){
+            importActivity(activity);
+        }
+    }
 }
+
+
+
 
 

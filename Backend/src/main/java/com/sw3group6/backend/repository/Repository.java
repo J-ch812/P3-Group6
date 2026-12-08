@@ -35,4 +35,13 @@ public class Repository {
 
 // Activity
 
+    public void destroyTemplate(int templateId) {
+        ConferenceJsonData data = objectMapper.readValue(ConferenceJsonfile, ConferenceJsonData.class);
+
+        List<Template> templates = data.getTemplate();
+
+        templates.removeIf(template -> template.getTemplateId() == templateId);
+        objectMapper.writeValue(ConferenceJsonfile, data);
+    }
+
 }
