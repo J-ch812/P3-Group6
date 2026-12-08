@@ -1,49 +1,28 @@
 <div class="program-page">
 
-  <!-- Program header -->
-  <header class="program-header">
+<!-- Displays the reusable conference header component. -->
+  <app-program-header></app-program-header>
 
-    <img src="chilogo.png"
-         class="conference-logo"
-         alt="CHI 2026 logo">
+  <!-- Receives search input from SearchBar to filter sessions. -->
+  <!-- (searchChange) listens for events from SearchBar.
+     onSearchChange() calls the method in ProgramPage.
+     $event contains the user's search query. -->
+  <app-search-bar
+    (searchChange)="onSearchChange($event)">
+  </app-search-bar>
 
-    <div class="conference-info">
+  <!-- Displays the conference date navigation.
+     [conferenceDays]: Passes the available conference dates.
+     [selectedDate]: Passes the currently selected date.
+     (dateChange): Listens for events from DateNavigation.
+     onDateChange(): Updates the selected date in ProgramPage.
+     $event: Contains the user's selected date. -->
+  <app-date-navigation
+    [conferenceDays]="conferenceDays"
+    [selectedDate]="selectedDate"
+    (dateChange)="onDateChange($event)">
+  </app-date-navigation>
 
-      <p class="timezone">
-        Conference time zone is same with local time zone (UTC +02:00)
-      </p>
-
-      <h1>CHI '26 Program</h1>
-
-    </div>
-
-  </header>
-
-  <!-- Search bar -->
-
-  <!-- Klassen bruges senere til CSS-styling -->
-  <div class="search-bar">
-
-    <!-- Input: Et felt, hvor brugeren kan indtaste tekst -->
-    <!-- Type: Angiver, at feltet bruges til søgning -->
-    <!-- Placeholder: Hjælpeteksten, der vises, når feltet er tomt -->
-
-    <input type="search"
-           placeholder="Search sessions, contents, people, notes, tags">
-
-  </div>
-
-  <!-- Navigation between conference days -->
-  <nav class="date-navigation">
-
-    <!-- Displays the complete conference program -->
-    <button class="active">Index</button>
-
-    <!-- Dynamically creates a button for each conference day -->
-    @for (day of conferenceDays; track day) {
-      <button>{{ day }}</button>
-    }
-  </nav>
 
   <!-- Allows users to filter conference activities by type -->
   <div class="filter-group">
@@ -84,6 +63,18 @@
       }
 
     </select>
+
+</div>
+
+  <!-- Displays only sessions that match the search query. -->
+  <div class="session-list">
+
+    <!-- @for: Iterates through the filtered sessions.
+         track: Identifies each session by its unique ID.
+         [session]: Passes session data to the SessionCard component. -->
+    @for (session of filteredSessions; track session.sessionId) {
+      <app-session-card [session]="session"></app-session-card>
+    }
 
   </div>
 
