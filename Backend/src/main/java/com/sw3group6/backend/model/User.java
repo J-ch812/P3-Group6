@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.HashSet;
 import java.util.Set;
 
 //@Document(value = "user") //annotation from MongoDB
@@ -21,7 +22,7 @@ public class User {
     private String fullName;
     private String password; //**??** Should this be here?
     private Set<String> uploadedTemplates; //IDK //List(ordnede) vs Set (uordnede men ingen dublicat)
-    private Set<Template> favouriteTemplates; //IDK
+    private Set<Template> favouriteTemplates  = new HashSet<>(); //IDK
 
 
     public void addFavorite(Template template){
