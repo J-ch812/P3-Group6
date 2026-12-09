@@ -31,7 +31,7 @@ export class PaperTalk {
   };
 
 
-  toggleButton(index: number, activity: object) {
+  toggleButton(activity: object) {
 
     console.log("Button clicked");
     console.log(activity);
