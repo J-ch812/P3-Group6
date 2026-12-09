@@ -19,11 +19,17 @@ h2 {
   font-weight: 700;
 }
 
+.templates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
 .template-rectangle{
   width: 330px;
   height: 258px;
   background: white;
-  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   border-radius: 20px;
   overflow: hidden;
   display: flex;
@@ -95,8 +101,3 @@ h2 {
   height: 32px;
 }
 
-.template-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 40px;
-}
