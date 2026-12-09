@@ -1,26 +1,48 @@
-{"conference":null,
-  "template":[
-  {
-    "conferenceName": "CHI 2026",
-    "description": "Interesting talks about AI",
-    "templateId": 1,
-    "templateSchedule": null,
-    "templateStatus": null,
-    "templateUrl": null,
-    "theme": "Artificial Intelligence",
-    "title": "AI Conference",
-    "userEmailAddress": "test@example.com"
-  },
-  {
-    "conferenceName": "CHI 2026",
-    "description": "Interesting talks about gaming",
-    "templateId": 2,
-    "templateSchedule": null,
-    "templateStatus": null,
-    "templateUrl": null,
-    "theme": "Video Games",
-    "title": "Game Design",
-    "userEmailAddress": "test@example.com"
+{
+  "conference": null,
+  "template": [
+    {
+      "templateId": 1,
+      "title": "AI Conference",
+      "description": "Interesting talks about AI",
+      "theme": "Artificial Intelligence",
+      "conferenceName": "CHI 2026",
+      "userEmailAddress": "test@example.com",
+      "templateUrl": null,
+      "templateStatus": null,
+      "templateSchedule": null
+    },
+    {
+      "templateId": 2,
+      "title": "Game Design",
+      "description": "Interesting talks about gaming",
+      "theme": "Video Games",
+      "conferenceName": "CHI 2026",
+      "userEmailAddress": "test@example.com",
+      "templateUrl": null,
+      "templateStatus": null,
+      "templateSchedule": null
+    }
+  ],
+  "user": {
+    "emailAddress": null,
+    "firstName": null,
+    "lastName": null,
+    "fullName": null,
+    "password": null,
+    "uploadedTemplates": null,
+    "favouriteTemplates": [
+      {
+        "templateId": 1,
+        "title": "Shooter Video Games",
+        "description": null,
+        "theme": null,
+        "conferenceName": null,
+        "userEmailAddress": null,
+        "templateUrl": null,
+        "templateStatus": null,
+        "templateSchedule": null
+      }
+    ]
   }
-  ]
 }

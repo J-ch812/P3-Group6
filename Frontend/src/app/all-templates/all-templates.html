@@ -1,0 +1,91 @@
+<div class="templates-page">
+
+  <h1>All Templates</h1>
+
+  <section class="categories">
+    <h2>Games</h2>
+
+    <div class="templates">
+      <div class="template-rectangle">
+        <div class="template-header">
+          <h3>Shooter Video Games</h3>
+          <button class="share-button" aria-label="Share">
+            <img src="share.png" alt=""/>
+          </button>
+        </div>
+
+        <div class="schedule-preview">
+        </div>
+
+        <div class="template-footer">
+          <button>+ Import</button>
+          <button class="star-button" (click)="toggleButton(0)" aria-label="Favorite"
+                  [attr.aria-pressed]="isToggled[0]">
+            <img [src]="currentbg[0]" alt=""/>
+          </button>
+        </div>
+      </div>
+
+      <div class="template-rectangle">
+        <div class="template-header">
+          <h3>Cozy Video Games</h3>
+          <button class="share-button" aria-label="Share">
+            <img src="share.png" alt=""/>
+          </button>
+        </div>
+
+        <div class="schedule-preview">
+        </div>
+
+        <div class="template-footer">
+          <button>+ Import</button>
+          <button class="star-button" (click)="toggleButton(1)" aria-label="Favorite"
+                  [attr.aria-pressed]="isToggled[1]">
+            <img [src]="currentbg[1]" alt=""/>
+          </button>
+        </div>
+      </div>
+
+      <div class="template-rectangle">
+        <div class="template-header">
+          <h3>Sports Video Games</h3>
+          <button class="share-button" aria-label="Share">
+            <img src="share.png" alt=""/>
+          </button>
+        </div>
+
+        <div class="schedule-preview">
+        </div>
+
+        <div class="template-footer">
+          <button>+ Import</button>
+          <button class="star-button" (click)="toggleButton(2)" aria-label="Favorite"
+                  [attr.aria-pressed]="isToggled[2]">
+            <img [src]="currentbg[2]" alt=""/>
+          </button>
+        </div>
+      </div>
+
+      <div class="template-rectangle">
+        <div class="template-header">
+          <h3>Video Games</h3>
+          <button class="share-button" aria-label="Share">
+            <img src="share.png" alt=""/>
+          </button>
+        </div>
+
+        <div class="schedule-preview">
+        </div>
+
+        <div class="template-footer">
+          <button>+ Import</button>
+          <button class="star-button" (click)="toggleButton(3)" aria-label="Favorite"
+                  [attr.aria-pressed]="isToggled[3]">
+            <img [src]="currentbg[3]" alt=""/>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>

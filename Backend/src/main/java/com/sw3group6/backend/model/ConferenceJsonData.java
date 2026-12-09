@@ -13,5 +13,6 @@ import java.util.List;
 public class ConferenceJsonData {
     private Conference conference;
     private List<Template> template; //List to store templates
+    private User user;
 
 }

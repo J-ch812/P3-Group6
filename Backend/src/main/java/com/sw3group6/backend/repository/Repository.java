@@ -4,7 +4,7 @@ package com.sw3group6.backend.repository;
 
 import com.sw3group6.backend.model.ConferenceJsonData;
 import com.sw3group6.backend.model.Template;
-import com.sw3group6.backend.model.TemplateForm;
+import com.sw3group6.backend.model.User;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.File;
@@ -18,6 +18,7 @@ public class Repository {
     File ConferenceJsonfile = new File("Backend/Json/Conference.json");
 
     // Template
+    //** Læser hele JSON filen og omdanner det til et Java obejct, med alle templates
     public List<Template> findAll() {
         ConferenceJsonData data = objectMapper.readValue(ConferenceJsonfile, ConferenceJsonData.class);
         return data.getTemplate();
@@ -27,9 +28,9 @@ public class Repository {
         ConferenceJsonData data = objectMapper.readValue(ConferenceJsonfile, ConferenceJsonData.class);
 
         List<Template> templates = data.getTemplate();
-        templates.add(templateform); // sprøg sabrin????
+        //templates.add(templateform); // sprøg sabrin????
 
-        int Id =  templates.stream().mapToInt(Template::getTemplateId).max().orElse(0) + 1;
+        int Id = templates.stream().mapToInt(Template::getTemplateId).max().orElse(0) + 1;
         template.setTemplateId(Id);
 
         templates.add(template);
@@ -50,4 +51,20 @@ public class Repository {
         objectMapper.writeValue(ConferenceJsonfile, data);
     }
 
+
+//User
+
+    public User findUser() {
+        ConferenceJsonData data = objectMapper.readValue(ConferenceJsonfile, ConferenceJsonData.class);
+        return data.getUser();
+    }
+
+    public User saveUser(User user) {
+        ConferenceJsonData data = objectMapper.readValue(ConferenceJsonfile, ConferenceJsonData.class);
+        data.setUser(user);
+
+        //Gemmer dne nye liste i Json
+        objectMapper.writeValue(ConferenceJsonfile, data);
+        return user;
+    }
 }
