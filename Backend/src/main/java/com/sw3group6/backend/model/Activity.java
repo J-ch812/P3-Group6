@@ -23,12 +23,12 @@ public class Activity {
     private String url;
     private String conferenceName;
 
-//private Array[] tag;
-// List<String> is used instead of an array because contains()
-// makes it easier to find matching tags when filtering activities.
-    private List<String> tag;
+// Stores the themes associated with an activity.
+// List<String>: Allows an activity to have multiple themes.
+// contains(): Checks whether the list contains a specific theme
+// when filtering activities.
+    private List<String> theme;
 
 
     //findSimilarTalks()
-
 }

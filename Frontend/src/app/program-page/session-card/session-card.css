@@ -33,3 +33,34 @@
   color: #666666;
   line-height: 1.5;
 }
+
+/* Adds spacing between the session and its activities. */
+.activity-list {
+  margin-top: 20px;
+}
+
+/* Styles each individual activity. */
+.activity-card {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 10px;
+}
+
+/* Displays the themes next to each other. */
+.activity-themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* Styles each individual theme as a rounded label. */
+.theme-label {
+  background-color: #e9edf3;
+  color: #272938;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}

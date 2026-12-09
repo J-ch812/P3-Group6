@@ -1,0 +1,87 @@
+<div class="program-filter">
+
+  <!-- Activity type filter -->
+  <div class="filter-group">
+
+    <label>Filter by Type(s)</label>
+
+    <!-- Calls the method that opens or closes the dropdown. -->
+    <button type="button" class="filter-button"
+            (click)="openOrCloseTypeDropdown()">
+      Filter by type
+      <span>⌄</span>
+    </button>
+
+    <!-- @if Displays the dropdown only when the condition is true. -->
+    @if (isTypeDropdownOpen) {
+
+      <div class="dropdown-menu">
+
+        <!-- Selects or deselects all available types. -->
+        <button type="button" (click)="selectAllTypes()">
+          Select all
+        </button>
+
+        <!-- Displays each available activity type dynamically. -->
+        @for (type of activityTypes; track type) {
+
+          <button type="button" (click)="selectType(type)">
+
+            {{ type }}
+
+            <!-- Displays a checkmark if the type is selected. -->
+            @if (selectedTypes.includes(type)) {
+              <span class="checkmark">✓</span>
+            }
+
+          </button>
+        }
+
+      </div>
+    }
+
+  </div>
+
+  <!-- Theme filter -->
+  <div class="filter-group">
+
+    <label>Filter by Theme(s)</label>
+
+    <!-- Opens or closes the theme dropdown. -->
+    <button type="button" class="filter-button"
+            (click)="openOrCloseThemeDropdown()">
+      Filter by theme
+      <span>⌄</span>
+    </button>
+
+    <!-- Displays the dropdown when it is open. -->
+    @if (isThemeDropdownOpen) {
+
+      <div class="dropdown-menu">
+
+        <!-- Selects or deselects all available themes. -->
+        <button type="button" (click)="selectAllThemes()">
+          Select all
+        </button>
+
+        <!-- Displays each available theme dynamically. -->
+        @for (theme of themes; track theme) {
+
+          <button type="button" (click)="selectTheme(theme)">
+
+            {{ theme }}
+
+            <!-- Displays a checkmark if the theme is selected. -->
+            @if (selectedThemes.includes(theme)) {
+              <span class="checkmark">✓</span>
+            }
+
+          </button>
+        }
+
+      </div>
+    }
+
+  </div>
+
+</div>

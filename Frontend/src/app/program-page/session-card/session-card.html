@@ -19,4 +19,41 @@
     {{ session.description }}
   </p>
 
+  <!-- Displays all activities belonging to the session. -->
+  <div class="activity-list">
+
+    <!-- Iterates through the activities in the session.
+         track activity.activityId: Identifies each activity by its ID. -->
+    <!-- Displays only the activities that match the selected themes.
+     filteredActivities: Calls the getter in SessionCard.
+     track: Identifies each activity by its unique ID. -->
+    @for (activity of filteredActivities; track activity.activityId) {
+
+      <div class="activity-card">
+
+        <!-- Displays the start and end time of the activity. -->
+        <p>{{ activity.startTime }} - {{ activity.endTime }}</p>
+
+        <!-- Displays all themes belonging to the activity. -->
+        <div class="activity-themes">
+
+          @for (theme of activity.theme; track theme) {
+
+            <!-- Displays each theme separately. -->
+            <span class="theme-label">{{ theme }}</span>
+
+          }
+
+        </div>
+
+        <!-- Displays the activity title and speaker. -->
+        <h3>{{ activity.title }}</h3>
+        <p>{{ activity.speaker }}</p>
+
+      </div>
+
+    }
+
+  </div>
+
 </div>

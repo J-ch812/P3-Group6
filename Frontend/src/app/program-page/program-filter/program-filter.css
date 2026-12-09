@@ -1,0 +1,75 @@
+/* Places the two filters next to each other. */
+.program-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 25px 35px;
+  background-color: white;
+}
+
+/* Groups each label and its dropdown button. */
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  /* Allows the dropdown to be positioned relative to this group. */
+  position: relative;
+}
+
+/* Styles the buttons that open the dropdown menus. */
+.filter-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 250px;
+  padding: 10px 15px;
+  background-color: white;
+  border: 1px solid #788291;
+  border-radius: 8px;
+  color: #788291;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Positions the dropdown below the filter button. */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 250px;
+  background-color: white;
+  border: 1px solid #788291;
+  border-radius: 8px;
+
+  /* Displays the dropdown above other page elements. */
+  z-index: 10;
+
+  /* Allows scrolling when many options are available. */
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Styles each selectable option inside the dropdown. */
+.dropdown-menu button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 15px;
+  background-color: white;
+  border: none;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Highlights an option when the mouse is over it. */
+.dropdown-menu button:hover {
+  background-color: #f0f2f5;
+}
+
+/* Styles the checkmark for selected options. */
+.checkmark {
+  color: #168bff;
+}
