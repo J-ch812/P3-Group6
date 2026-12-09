@@ -1,0 +1,35 @@
+/* Separates each session into an individual card. */
+.session-card {
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+/* Highlights the session's scheduled time. */
+.session-time {
+  font-size: 14px;
+  font-weight: bold;
+  color: #555555;
+}
+
+/* Makes the session title visually prominent. */
+.session-card h3 {
+  font-size: 18px;
+  margin: 10px 0;
+  color: #272938;
+}
+
+/* Distinguishes the speaker from other session information. */
+.session-speaker {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Improves readability through color and line spacing. */
+.session-description {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.5;
+}

@@ -1,0 +1,17 @@
+<!-- Search bar -->
+
+<!-- Klassen bruges senere til CSS-styling -->
+<div class="search-bar">
+
+  <!-- Input: Et felt, hvor brugeren kan indtaste tekst -->
+  <!-- Type: Angiver, at feltet bruges til søgning -->
+  <!-- Placeholder: Hjælpeteksten, der vises, når feltet er tomt -->
+
+  <!-- Sends updated search input whenever the user types. -->
+  <input type="search"
+         placeholder="Search sessions, contents, people, notes, tags"
+         #searchInput
+         (input)="onSearch(searchInput.value)">
+</div>
+
+

@@ -1,0 +1,33 @@
+/* Aligns the conference logo and information horizontally. */
+.program-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Controls the logo size while preserving its proportions. */
+.conference-logo {
+  width: 100px;
+  height: auto;
+}
+
+/* Arranges conference information vertically. */
+.conference-info {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Distinguishes the time zone from the program title. */
+.timezone {
+  font-size: 14px;
+  color: #666666;
+  margin: 0;
+}
+
+/* Highlights the conference program title. */
+.conference-info h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 8px 0;
+}

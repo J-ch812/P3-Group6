@@ -1,0 +1,27 @@
+<!-- Displays navigation between conference dates. -->
+<div class="date-navigation">
+
+  <!-- [class.active]: Adds the active CSS class when the condition is true.
+       An empty string represents all conference dates (Index).
+       (click): Calls selectDate() when the button is clicked. -->
+  <button type="button"
+          [class.active]="selectedDate === ''"
+          (click)="selectDate('')">
+    Index
+  </button>
+
+  <!-- @for: Iterates through the conference dates.
+       track: Identifies each date by its value. -->
+  @for (day of conferenceDays; track day) {
+
+    <!-- Highlights the button when its date matches selectedDate.
+         {{ day }}: Dynamically displays the date. -->
+    <button type="button"
+            [class.active]="selectedDate === day"
+            (click)="selectDate(day)">
+      {{ day }}
+    </button>
+
+  }
+
+</div>

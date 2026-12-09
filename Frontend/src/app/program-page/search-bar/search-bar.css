@@ -1,0 +1,25 @@
+/* Provides spacing around the search field. */
+.search-bar {
+  margin: 20px 0;
+}
+
+/* Styles the search field for readability and usability. */
+.search-bar input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* Distinguishes placeholder text from user input. */
+.search-bar input::placeholder {
+  color: #777777;
+}
+
+/* Highlights the search field when it receives focus. */
+.search-bar input:focus {
+  border-color: #272938;
+  outline: 2px solid #272938;
+}

@@ -1,0 +1,22 @@
+<!-- Container for displaying information about a single session -->
+<div class="session-card">
+
+  <!-- Displays the session's start and end time dynamically -->
+  <div class="session-time">
+    {{ session.startTime }} - {{ session.endTime }}
+  </div>
+
+  <!-- Displays the title of the session -->
+  <h3>{{ session.title }}</h3>
+
+  <!-- Displays the name of the session's speaker -->
+  <p class="session-speaker">
+    {{ session.speaker }}
+  </p>
+
+  <!-- Displays the description of the session -->
+  <p class="session-description">
+    {{ session.description }}
+  </p>
+
+</div>
