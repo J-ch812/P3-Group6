@@ -1,0 +1,102 @@
+.templates-page {
+  padding: 40px;
+  font-family: Inter, sans-serif;
+}
+
+h1 {
+  color: black;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.categories {
+  margin-top: 37px;
+}
+
+h2 {
+  color: #292B3B;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.template-rectangle{
+  width: 330px;
+  height: 258px;
+  background: white;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.template-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+}
+
+.template-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.template-header .share-button {
+  background: transparent;
+  border: none;
+}
+
+.share-button img {
+  width: 24px;
+  height: 24px;
+  display: flex;
+}
+
+.schedule-preview {
+  width: 257px;
+  max-width: 90%;
+  height: 130px;
+  background: white;
+  border: 1px solid #757E89;
+  border-radius: 20px;
+  margin: 10px auto;
+}
+
+.template-footer {
+    background: #313A52;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    margin-top: auto;
+}
+
+.template-footer button {
+  background: #465372;
+  color: #F5F6FA;
+  border: none;
+  border-radius: 20px;
+  font-size: 20px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.template-footer .star-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.star-button img {
+  width: 35px;
+  height: 32px;
+}
+
+.template-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
