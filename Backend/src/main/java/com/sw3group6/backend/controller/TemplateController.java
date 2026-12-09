@@ -15,6 +15,7 @@ import com.sw3group6.backend.model.TemplateSchedule;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/v1/")
 public class TemplateController {

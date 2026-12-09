@@ -1,0 +1,303 @@
+.paper-talk {
+  background: #F5F6FA;
+  padding: 40px;
+  min-height: 100vh;
+  font-family: Inter, sans-serif;
+  box-sizing: border-box;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-button img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: #465372;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 35px;
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #465372;
+}
+
+.section {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 400;
+  margin: 0 0 10px;
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+.blue-dot {
+  color: #2169C4;
+}
+
+.tag {
+  background: white;
+  border: 1px solid #757E89;
+  border-radius: 10px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+.session-time {
+  color: #465372;
+  margin: 5px 0 15px;
+}
+
+.session-card {
+  display: flex;
+  align-items: center;
+  border: 1px solid #757E89;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 130px;
+  position: relative;
+}
+
+.blueline {
+  position: absolute;
+  left: -24px;
+  top: 53%;
+  transform: translateY(-50%);
+  height: 180px;
+  width: auto;
+}
+
+.session-info {
+  flex: 1;
+  padding: 20px 30px;
+}
+
+.paper-label {
+  display: inline-block;
+  background: #EDF0F6;
+  border-radius: 10px;
+  padding: 4px 15px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.speaker {
+  color: #465372;
+  text-decoration: underline;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.session-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #465372;
+  font-size: 13px;
+}
+
+.session-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #757E89;
+  font-size: 24px;
+  padding: 15px;
+}
+
+.session-icons button {
+  color: #757E89;
+  font-size: 24px;
+}
+
+.location {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px;
+  font-size: 14px;
+}
+
+.stripped-line {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 150px;
+  width: 1px;
+}
+
+.abstract {
+  color: #465372;
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .paper-talk {
+    padding: 15px;
+  }
+
+  .session-card {
+    flex-wrap: wrap;
+  }
+
+  .location {
+    border-left: none;
+    padding: 15px;
+  }
+}
+
+.authors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.author-rectangle {
+  border: 1px solid #757E89;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.author-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.author-icon {
+  width: 20px;
+  height: auto;
+  flex-shrink: 0;
+}
+.author-rectangle h4 {
+  font-size: 18px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.author-rectangle p {
+  font-size: 15px;
+  margin: 10px 0;
+}
+
+.author-rectangle span {
+  color: #757E89;
+  font-size: 14px;
+}
+
+
+.similar-activities {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+}
+
+.similar-card {
+  width: 342px;
+  min-height: 267px;
+  border: 1px solid #757E89;
+  border-radius: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.similar-tags {
+  display: flex;
+  gap: 5px;
+}
+
+.similar-card h4 {
+  font-size: 15px;
+  font-weight: 400;
+  margin: 10px 0;
+}
+
+.similar-authors {
+  color: #465372;
+  font-size: 12px;
+}
+
+.similar-date {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.similar-time {
+  color: #465372;
+  font-size: 12px;
+  margin: 0;
+}
+
+.similar-card .time {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.similar-buttons {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  border-top: 1px solid #D3D7DD;
+  padding-top: 15px;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.comment-text {
+  color: #757E89;
+  font-size: 18px;
+}
+
+.no-comments {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+.no-comments img {
+  width: 294px;
+  max-width: 100%;
+  height: auto;
+}
