@@ -12,4 +12,15 @@ public class PersonalSchedule extends Schedule {
         getActivity().removeIf(activity -> activity.getActivityId() == activityId);
     }
 
+    //tilføjer en aktivitet til skemaet
+    public void addActivity(Activity activity){
+        getActivity().add(activity);
+    }
+
+    //metode kalde addActivity()
+    public void importActivity(Activity activity) {
+        addActivity(activity);
+    }
+
+
 }
