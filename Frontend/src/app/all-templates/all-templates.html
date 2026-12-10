@@ -1,3 +1,23 @@
+<!-- Displays the reusable conference header component. -->
+<app-program-header></app-program-header>
+
+<!-- Receives search input from SearchBar to filter sessions. -->
+<!-- VENTER -- (searchChange) listens for events from SearchBar.
+   onSearchChange() calls the method in ProgramPage.
+   $event contains the user's search query. -->
+<app-search-bar> </app-search-bar>
+
+<div class="template-header-buttons">
+
+  <button class="buttons" aria-label="Filter Templates">
+    <img src="filter.png"/>
+    <span>Filter</span>
+  </button>
+
+  <button class="buttons" aria-label="Create Templates">+ Create Template</button>
+
+</div>
+
 <div class="templates-page">
 
   <h1>All Templates</h1>
@@ -5,25 +25,28 @@
   <section class="categories">
     <h2>Games</h2>
 
+    <!--(click)="$event.stopPropagation()" fortæller Angular at klikket ikke skal sendes videre til det template siden -->
     <div class="templates">
-      <div class="template-rectangle">
-        <div class="template-header" routerLink="/published-template">
-          <h3 >Shooter Video Games</h3>
-          <button class="share-button" aria-label="Share">
-            <img src="share-dark.png" alt=""/>
-          </button>
-        </div>
+      @for(item of templateList(); track $index){
+        <div class="choosen-template-rectangle" routerLink="/published-template">
+          <div class="template-header">
+            <h3 >{{ item.title }}</h3>
+            <button class="share-button" aria-label="Share" (click)="$event.stopPropagation()">
+              <img src="share-dark.png" alt=""/>
+            </button>
+          </div>
 
-        <div class="schedule-preview" routerLink="/published-template"> </div>
+          <div class="schedule-preview"> </div>
 
-        <div class="template-footer">
-          <button>+ Import</button>
-          <button class="star-button" (click)="toggleButton(0)" aria-label="Favorite"
-                  [attr.aria-pressed]="isToggled[0]">
-            <img [src]="currentbg[0]" alt=""/>
-          </button>
+          <div class="template-footer">
+            <button (click)="$event.stopPropagation()">+ Import</button>
+            <button class="star-button" (click)="toggleButton(); $event.stopPropagation()" aria-label="FavoritePage"
+                    [attr.aria-pressed]="isToggled">
+              <img [src]="currentbg" alt=""/>
+            </button>
+          </div>
         </div>
-      </div>
+      }
 
       <div class="template-rectangle">
         <div class="template-header">
@@ -38,9 +61,8 @@
 
         <div class="template-footer">
           <button>+ Import</button>
-          <button class="star-button" (click)="toggleButton(1)" aria-label="Favorite"
-                  [attr.aria-pressed]="isToggled[1]">
-            <img [src]="currentbg[1]" alt=""/>
+          <button class="star-button" aria-label="FavoritePage">
+            <img src="star.png" alt=""/>
           </button>
         </div>
       </div>
@@ -58,33 +80,135 @@
 
         <div class="template-footer">
           <button>+ Import</button>
-          <button class="star-button" (click)="toggleButton(2)" aria-label="Favorite"
-                  [attr.aria-pressed]="isToggled[2]">
-            <img [src]="currentbg[2]" alt=""/>
+          <button class="star-button" aria-label="FavoritePage">
+            <img src="star.png" alt=""/>
+          </button>
+        </div>
+      </div>
+
+      @if(showMore){
+        <div class="template-rectangle">
+          <div class="template-header">
+            <h3>Video Games</h3>
+            <button class="share-button" aria-label="Share">
+              <img src="share-dark.png" alt=""/>
+            </button>
+          </div>
+
+          <div class="schedule-preview">
+          </div>
+
+          <div class="template-footer">
+            <button>+ Import</button>
+            <button class="star-button" aria-label="FavoritePage">
+              <img src="star.png" alt=""/>
+            </button>
+          </div>
+        </div>
+      }
+
+      <div class="divider">
+
+        <button class="arrow-button" aria-label="Show more templates" (click)="toggleShowMore()">
+          <img [src]="currentar" alt=""/>
+        </button>
+
+        <img class="horizontal-line" src="horizontal-line.png" alt=""/>
+      </div>
+    </div>
+  </section>
+
+  <section class="categories">
+    <h2>Biology</h2>
+
+    <div class="templates">
+
+      <div class="template-rectangle" routerLink="/published-template">
+        <div class="template-header">
+          <h3>Human Biology</h3>
+          <button class="share-button" aria-label="Share">
+            <img src="share-dark.png" alt=""/>
+          </button>
+        </div>
+
+        <div class="schedule-preview"></div>
+
+        <div class="template-footer">
+          <button>+ Import</button>
+
+          <button class="star-button" aria-label="FavoritePage">
+            <img src="star.png" alt=""/>
+          </button>
+        </div>
+      </div>
+
+      <div class="template-rectangle" routerLink="/published-template">
+        <div class="template-header">
+          <h3>Genetics and DNA</h3>
+          <button class="share-button" aria-label="Share">
+            <img src="share-dark.png" alt=""/>
+          </button>
+        </div>
+
+        <div class="schedule-preview"></div>
+
+        <div class="template-footer">
+          <button>+ Import</button>
+
+          <button class="star-button" aria-label="FavoritePage">
+            <img src="star.png" alt=""/>
           </button>
         </div>
       </div>
 
       <div class="template-rectangle">
         <div class="template-header">
-          <h3>Video Games</h3>
+          <h3>Marine Biology</h3>
           <button class="share-button" aria-label="Share">
             <img src="share-dark.png" alt=""/>
           </button>
         </div>
 
-        <div class="schedule-preview">
-        </div>
+        <div class="schedule-preview"></div>
 
         <div class="template-footer">
           <button>+ Import</button>
-          <button class="star-button" (click)="toggleButton(3)" aria-label="Favorite"
-                  [attr.aria-pressed]="isToggled[3]">
-            <img [src]="currentbg[3]" alt=""/>
+
+          <button class="star-button" aria-label="FavoritePage">
+            <img src="star.png" alt=""/>
           </button>
         </div>
       </div>
-    </div>
 
+      @if(showMore) {
+        <div class="template-rectangle">
+          <div class="template-header">
+            <h3>Neuroscience</h3>
+            <button class="share-button" aria-label="Share">
+              <img src="share-dark.png" alt=""/>
+            </button>
+          </div>
+
+          <div class="schedule-preview"></div>
+
+          <div class="template-footer">
+            <button>+ Import</button>
+
+            <button class="star-button" aria-label="FavoritePage">
+              <img src="star.png" alt=""/>
+            </button>
+          </div>
+        </div>
+      }
+
+      <div class="category-divider">
+
+        <button class="arrow-button" aria-label="Show more templates" (click)="toggleShowMore()">
+          <img [src]="currentar" alt=""/>
+        </button>
+
+        <img class="horizontal-line" src="horizontal-line.png" alt=""/>
+      </div>
+    </div>
   </section>
 </div>

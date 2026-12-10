@@ -19,9 +19,7 @@ public class User {
     private String emailAddress; //Primary key (or since we don't have a database, it's the attribute used to identify users)
     private String firstName;
     private String lastName;
-    private String fullName;
-    private String password; //**??** Should this be here?
-    private Set<String> uploadedTemplates; //IDK //List(ordnede) vs Set (uordnede men ingen dublicat)
+    private Set<Template> uploadedTemplates = new HashSet<>(); //IDK //List(ordnede) vs Set (uordnede men ingen dublicat)
     private Set<Template> favouriteTemplates  = new HashSet<>(); //IDK
     private PersonalSchedule personalSchedule = new PersonalSchedule();
 
@@ -32,5 +30,9 @@ public class User {
 
     public void removeFavorite(int templateId){
         favouriteTemplates.removeIf(template -> template.getTemplateId() == templateId);
+    }
+
+    public void addUploadedTemplates(Template template){
+        uploadedTemplates.add(template);
     }
 }

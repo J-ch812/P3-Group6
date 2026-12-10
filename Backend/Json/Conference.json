@@ -16,25 +16,28 @@
         {
           "sessionId": 1,
           "sessionDate": "2026-04-13",
-          "startTime": "11:00:00",
-          "endTime": "12:00:00",
-          "title": "Artificial Intelligence",
-          "description": "Research in Artificial Intelligence",
+          "startTime": "11:15:00",
+          "endTime": "12:45:00",
+          "title": "AI & Timing Matters",
           "speaker": "Swati Mishra",
           "conferenceName": "CHI 2026",
           "numberTalk": 1,
+          "room": "P1 - Room 129",
           "activity": [
             {
               "activityId": 1,
               "activityDate": "2026-04-13",
               "startTime": "2026-04-13T11:15:00",
               "endTime": "2026-04-13T11:27:00",
-              "title": "AI & Timing Matters",
-              "speaker": "Swati Mishra",
+              "title": "The Impact of Response Latency and Task Type on Human-LLM Interaction and Perception",
               "url": "",
               "conferenceName": "CHI 2026",
+              "abstractText": "Responsiveness in large language model (LLM) applications is widely assumed to be critical, yet the impact of latency on user behavior and perception of output quality has not been systematically explored. We report a controlled experiment varying time-to-first-token latency (2, 9, 20 seconds) across two taxonomy-driven knowledge task types (Creation and Advice). Log analyses reveal that user interaction behaviors were robust to latency, yet varied by task type: Creation tasks elicited more frequent prompting than Advice tasks. In contrast, participants who experienced 2-second latencies rated the LLM's outputs less thoughtful and useful than those who experienced 9- or 20-second latencies. Participants attributed delays to Al deliberation, though long waits occasionally shifted this interpretation toward frustration or concerns about reliability. Overall, this work demonstrates that latency is not simply a cost to reduce but a tunable design variable with ethical implications. We offer design strategies for enhancing human-LLM interaction.\n",
               "type": "Paper",
-              "theme": ["AI", "Human-Computer Interaction"]
+              "theme": [
+                "AI",
+                "Human-Computer Interaction"
+              ]
             }
           ]
         }
@@ -45,41 +48,28 @@
   "template": [
     {
       "templateId": 1,
-      "title": "AI Conference",
-      "description": "Interesting talks about AI",
-      "theme": "Artificial Intelligence",
+      "title": "Shooter Video Games",
+      "description": "How first-person shooter games affect the psyche",
+      "theme": "Games",
       "conferenceName": "CHI 2026",
-      "userEmailAddress": "test@example.com",
-      "templateUrl": null,
-      "templateStatus": null,
-      "templateSchedule": null
-    },
-    {
-      "templateId": 2,
-      "title": "Game Design",
-      "description": "Interesting talks about gaming",
-      "theme": "Video Games",
-      "conferenceName": "CHI 2026",
-      "userEmailAddress": "test@example.com",
+      "userEmailAddress": null,
       "templateUrl": null,
       "templateStatus": null,
       "templateSchedule": null
     }
   ],
   "user": {
-    "emailAddress": null,
-    "firstName": null,
-    "lastName": null,
-    "fullName": null,
-    "password": null,
-    "uploadedTemplates": null,
+    "emailAddress": "test@example.com",
+    "firstName": "User",
+    "lastName": "LastName",
+    "uploadedTemplates": [],
     "favouriteTemplates": [
       {
-        "templateId": 1,
+        "templateId": 2,
         "title": "Shooter Video Games",
-        "description": null,
-        "theme": null,
-        "conferenceName": null,
+        "description": "How first-person shooter games affect the psyche",
+        "theme": "Games",
+        "conferenceName": "CHI 2026",
         "userEmailAddress": null,
         "templateUrl": null,
         "templateStatus": null,
@@ -93,12 +83,14 @@
           "activityDate": "2026-04-13",
           "startTime": "2026-04-13T11:15:00",
           "endTime": "2026-04-13T11:27:00",
-          "titSle": "AI & Timing Matters",
-          "speaker": "Swati Mishra",
+          "title": "The Impact of Response Latency and Task Type on Human-LLM Interaction and Perception",
           "url": "",
           "conferenceName": "CHI 2026",
+          "abstractText": "Responsiveness in large language model (LLM) applications is widely assumed to be critical, yet the impact of latency on user behavior and perception of output quality has not been systematically explored. We report a controlled experiment varying time-to-first-token latency (2, 9, 20 seconds) across two taxonomy-driven knowledge task types (Creation and Advice). Log analyses reveal that user interaction behaviors were robust to latency, yet varied by task type: Creation tasks elicited more frequent prompting than Advice tasks. In contrast, participants who experienced 2-second latencies rated the LLM's outputs less thoughtful and useful than those who experienced 9- or 20-second latencies. Participants attributed delays to Al deliberation, though long waits occasionally shifted this interpretation toward frustration or concerns about reliability. Overall, this work demonstrates that latency is not simply a cost to reduce but a tunable design variable with ethical implications. We offer design strategies for enhancing human-LLM interaction.\n",
+          "type": "Paper",
           "theme": [
-            "AI"
+            "AI",
+            "Human-Computer Interaction"
           ]
         }
       ],

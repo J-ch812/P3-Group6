@@ -11,7 +11,6 @@ import { ProgramFilter } from './program-filter/program-filter';
 // Importerer servicen, der henter konferencedata fra backenden.
 import { Conference } from '../Service/conference';
 
-
 // interface: Definerer, hvilke properties og datatyper et objekt skal have.
 // export: Gør det muligt at anvende interfacet i andre filer.
 export interface Activity {
@@ -20,7 +19,7 @@ export interface Activity {
   startTime: string;
   endTime: string;
   title: string;
-  speaker: string;
+  abstractText: string;
   url: string;
   conferenceName: string;
 
@@ -31,7 +30,6 @@ export interface Activity {
   theme: string[];
 }
 
-
 // Definerer strukturen for en session modtaget fra backenden.
 export interface Session {
   sessionId: number;
@@ -39,7 +37,7 @@ export interface Session {
   startTime: string;
   endTime: string;
   title: string;
-  description: string;
+  room: string;
   speaker: string;
   conferenceName: string;
   numberTalk: number;
@@ -47,7 +45,6 @@ export interface Session {
   // Activity[]: Et array med Activity-objekter, der tilhører sessionen.
   activity: Activity[];
 }
-
 
 // @Component: Fortæller Angular, at klassen er en komponent.
 @Component({
@@ -68,7 +65,6 @@ export interface Session {
   styleUrl: './program-page.css',
   templateUrl: './program-page.html'
 })
-
 
 // implements: Klassen skal overholde OnInit-interfacet.
 export class ProgramPage implements OnInit {
@@ -91,12 +87,10 @@ export class ProgramPage implements OnInit {
   // Gemmer alle sessioner modtaget fra backenden.
   sessions: Session[] = [];
 
-
   // Dependency injection: Angular leverer automatisk Conference-servicen.
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
   constructor(private conferenceService: Conference) {
   }
-
 
   // ngOnInit(): Kaldes automatisk af Angular, når komponenten initialiseres.
   // void: Metoden returnerer ikke en værdi.
@@ -341,8 +335,7 @@ export class ProgramPage implements OnInit {
       // ||: Logisk OR. Mindst én betingelse skal være true.
       const matchesSearch =
         session.title.toLowerCase().includes(query) ||
-        session.speaker.toLowerCase().includes(query) ||
-        session.description.toLowerCase().includes(query);
+        session.speaker.toLowerCase().includes(query);
 
       // Undersøger, om Index er valgt, eller om datoerne matcher.
       const matchesDate =

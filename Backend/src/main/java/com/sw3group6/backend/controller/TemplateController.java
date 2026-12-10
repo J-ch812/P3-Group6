@@ -1,19 +1,14 @@
 package com.sw3group6.backend.controller;
 
 
-import com.sw3group6.backend.model.Template;
-import com.sw3group6.backend.model.TemplateForm;
+import com.sw3group6.backend.model.*;
 import com.sw3group6.backend.repository.Repository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import com.sw3group6.backend.model.ProgramSchedule;
-import com.sw3group6.backend.model.Activity;
 
-
-import com.sw3group6.backend.model.Activity;
-import com.sw3group6.backend.model.TemplateSchedule;
 
 import java.util.List;
+import java.util.Set;
 
 @CrossOrigin(origins = "http://localhost:4200")
 @RestController
@@ -26,21 +21,39 @@ public class TemplateController {
     @Autowired
     private CreateTemplateController createTemplateController;
 
+    // get brugerens egne templates
+    @GetMapping("/UploadedTemplates")
+    public Set<Template> getUploadedTemplates(){
+
+        //Henter Userens Json
+        User user = Repository.findUser();
+
+        //henter metoden UploadedTemplates() fra user.java
+        return user.getUploadedTemplates();
+    }
+
     // get all templates
-    @GetMapping("/myTemplates")
+    // get brugerens egne templates
+    @GetMapping("/AllTemplates")
     public List<Template> getAllTemplates(){
+
+        //henter metoden findAll() fra repository
         return Repository.findAll();
     }
+
 
     // får den færdige template fra createTemplateController og bruger repository til at gemme det.
     @PostMapping("/createTemplate")
     public Template uploadTemplate(@RequestBody TemplateForm templateform) {
         Template template = createTemplateController.createTemplate(templateform);
 
-        //if (template == null) {
-        //    );
-        //}
-        return Repository.save(template);
+        Template SavedTemplate = Repository.save(template);
+
+        User user = Repository.findUser();
+        user.addUploadedTemplates(SavedTemplate);
+        Repository.saveUser(user);
+
+        return SavedTemplate;
     }
 
     @PostMapping("CheckConflict")
