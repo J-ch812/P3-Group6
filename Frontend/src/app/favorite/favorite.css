@@ -157,10 +157,3 @@ h1 {
   object-fit: contain;
 }
 
-.clickable-title {
-  cursor: pointer;
-}
-
-.clickable-title:hover {
-  text-decoration: underline;
-}

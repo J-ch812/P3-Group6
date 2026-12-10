@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { Favorite } from '../Service/favorite';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-all-templates',
   styleUrl: './all-templates.css',
   templateUrl: './all-templates.html',
