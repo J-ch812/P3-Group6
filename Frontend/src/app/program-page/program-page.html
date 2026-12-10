@@ -11,7 +11,7 @@
     (searchChange)="onSearchChange($event)">
   </app-search-bar>
 
-  <!-- Displays the conference date navigation.
+  <!-- DisplaysS the conference date navigation.
      [conferenceDays]: Passes the available conference dates.
      [selectedDate]: Passes the currently selected date.
      (dateChange): Listens for events from DateNavigation.
@@ -24,47 +24,16 @@
   </app-date-navigation>
 
 
-  <!-- Allows users to filter conference activities by type -->
-  <div class="filter-group">
-
-    <!-- Connects the label to the type filter -->
-    <label for="type-filter">Filter by Type(s)</label>
-
-    <!-- Allows users to select multiple activity types -->
-    <select id="type-filter" multiple>
-
-      <!-- Iterates through the activityTypes array -->
-      @for (type of activityTypes; track type) {
-
-        <!-- Creates a selectable option for each activity type -->
-        <option [value]="type">{{ type }}</option>
-
-      }
-
-    </select>
-
-  </div>
-
-  <!-- Allows users to filter conference activities by their associated tags -->
-  <div class="filter-group">
-
-    <!-- Connects the label to the corresponding filter field -->
-    <label for="theme-filter">Filter by Theme(s)</label>
-
-    <!-- Allows users to select multiple tags at the same time -->
-    <select id="theme-filter" multiple>
-
-      <!-- Iterates through the available tags, including user-created tags -->
-      @for (tag of tags; track tag) {
-
-        <!-- Creates a selectable option for each tag without hardcoding -->
-        <option [value]="tag">{{ tag }}</option>
-
-      }
-
-    </select>
-
-</div>
+  <!-- Displays the type and theme filter component.
+      Property binding [] sends available options to ProgramFilter.
+      Event binding () receives the user's selected options.
+      $event contains the selected types or themes. -->
+  <app-program-filter
+    [activityTypes]="activityTypes"
+    [themes]="themes"
+    (typesChange)="onTypesChange($event)"
+    (themesChange)="onThemesChange($event)">
+  </app-program-filter>
 
   <!-- Displays only sessions that match the search query. -->
   <div class="session-list">
@@ -73,7 +42,20 @@
          track: Identifies each session by its unique ID.
          [session]: Passes session data to the SessionCard component. -->
     @for (session of filteredSessions; track session.sessionId) {
-      <app-session-card [session]="session"></app-session-card>
+
+      <!--Her sender vi brugerens valgte temaer fra ProgramPage til SessionCard. -->
+      <!-- [session]: Passes the current session to SessionCard.
+       [selectedThemes]: Passes the user's selected themes
+       so SessionCard can filter its individual activities. -->
+
+        <!-- Sender sessionen samt brugerens valgte temaer
+       og typer til SessionCard via property binding. -->
+
+      <app-session-card
+        [session]="session"
+        [selectedThemes]="selectedThemes">
+        [selectedTypes]="selectedTypes">
+      </app-session-card>
     }
 
   </div>

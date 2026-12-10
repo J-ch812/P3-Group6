@@ -2,6 +2,7 @@
 package com.sw3group6.backend.repository;
 
 
+import com.sw3group6.backend.model.Conference;
 import com.sw3group6.backend.model.ConferenceJsonData;
 import com.sw3group6.backend.model.Template;
 import com.sw3group6.backend.model.User;
@@ -67,4 +68,17 @@ public class Repository {
         objectMapper.writeValue(ConferenceJsonfile, data);
         return user;
     }
+
+    // Henter konferencen fra JSON-filen.
+    public Conference findConference() {
+
+        // readValue(): Læser JSON-filen og omdanner
+        // dens indhold til et Java-objekt.
+        ConferenceJsonData data = objectMapper.readValue(
+                ConferenceJsonfile, ConferenceJsonData.class);
+
+        // Returnerer konferencen fra Java-objektet.
+        return data.getConference();
+    }
+
 }

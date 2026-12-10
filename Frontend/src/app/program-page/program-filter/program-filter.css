@@ -1,0 +1,118 @@
+/* Placerer de to filtre ved siden af hinanden. */
+.program-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  /* Afstanden mellem de to filtre. */
+  gap: 40px;
+
+  /* Justerer filtrene med resten af hjemmesiden. */
+  padding: 20px 45px;
+
+  background-color: #ffffff;
+}
+
+/* Samler overskriften og dropdown-knappen. */
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  /* Gør det muligt at placere dropdown-menuen under knappen. */
+  position: relative;
+}
+
+/* Bestemmer overskrifternes udseende. */
+.filter-group label {
+  font-size: 16px;
+  color: #000000;
+}
+
+/* Bestemmer dropdown-knappernes udseende. */
+.filter-button {
+  display: flex;
+
+  /* Placerer teksten til venstre og pilen til højre. */
+  justify-content: space-between;
+
+  align-items: center;
+
+  width: 250px;
+  height: 45px;
+  padding: 10px 15px;
+
+  background-color: #ffffff;
+  border: 1px solid #788291;
+  border-radius: 8px;
+
+  color: #788291;
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+/* Bestemmer dropdown-pilens størrelse og farve. */
+.dropdown-arrow {
+  font-size: 28px;
+  color: #788291;
+}
+
+/* Bestemmer dropdown-menuens placering og udseende. */
+.dropdown-menu {
+
+  /* Placerer menuen direkte under dropdown-knappen. */
+  position: absolute;
+  top: 100%;
+  right: 0;
+
+  width: 250px;
+
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+
+  /* Tilføjer en diskret skygge. */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+
+  /* Viser menuen oven på andre elementer. */
+  z-index: 10;
+
+  /* Begrænser menuens højde og tillader scrolling. */
+  max-height: 300px;
+  overflow-y: auto;
+
+  box-sizing: border-box;
+}
+
+/* Bestemmer udseendet af hver valgmulighed. */
+.dropdown-menu button {
+  display: flex;
+
+  /* Placerer teksten og fluebenet i hver sin side. */
+  justify-content: space-between;
+
+  align-items: center;
+
+  width: 100%;
+  padding: 12px 15px;
+
+  background-color: #ffffff;
+  border: none;
+
+  text-align: left;
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+/* Ændrer baggrundsfarven, når musen holdes over en mulighed. */
+.dropdown-menu button:hover {
+  background-color: #f0f2f5;
+}
+
+/* Bestemmer fluebenets farve og størrelse. */
+.checkmark {
+  color: #168bff;
+  font-size: 20px;
+}

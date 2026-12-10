@@ -1,25 +1,32 @@
-<!-- Displays navigation between conference dates. -->
+<!-- Viser navigationen mellem konferencens datoer. -->
 <div class="date-navigation">
 
-  <!-- [class.active]: Adds the active CSS class when the condition is true.
-       An empty string represents all conference dates (Index).
-       (click): Calls selectDate() when the button is clicked. -->
+  <!-- [class.active]: Tilføjer CSS-klassen active, hvis betingelsen er sand. -->
+  <!-- ===: Sammenligner to værdier med streng lighed. -->
+  <!-- En tom tekststreng betyder, at alle konferencedatoer vises. -->
+  <!-- (click): Kalder selectDate(), når brugeren klikker. -->
   <button type="button"
           [class.active]="selectedDate === ''"
           (click)="selectDate('')">
     Index
   </button>
 
-  <!-- @for: Iterates through the conference dates.
-       track: Identifies each date by its value. -->
+  <!-- @for: Gennemgår alle datoerne i conferenceDays. -->
+  <!-- track: Identificerer hver dato ud fra dens værdi. -->
   @for (day of conferenceDays; track day) {
 
-    <!-- Highlights the button when its date matches selectedDate.
-         {{ day }}: Dynamically displays the date. -->
+    <!-- Markerer knappen, hvis datoen er valgt. -->
+      <!-- Sender den oprindelige dato til selectDate(). -->
     <button type="button"
             [class.active]="selectedDate === day"
             (click)="selectDate(day)">
-      {{ day }}
+
+      <!-- DatePipe formaterer datoen visuelt. -->
+      <!-- EEE: Forkortet ugedag. -->
+      <!-- d: Dag i måneden. -->
+      <!-- MMM: Forkortet månedsnavn. -->
+      {{ day | date:'EEE, d MMM' }}
+
     </button>
 
   }

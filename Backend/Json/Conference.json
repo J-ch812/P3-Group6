@@ -1,1 +1,109 @@
-{"conference":null,"template":[{"templateId":1,"title":"AI Conference","description":"Interesting talks about AI","theme":"Artificial Intelligence","conferenceName":"CHI 2026","userEmailAddress":"test@example.com","templateUrl":null,"templateStatus":null,"templateSchedule":null},{"templateId":2,"title":"Game Design","description":"Interesting talks about gaming","theme":"Video Games","conferenceName":"CHI 2026","userEmailAddress":"test@example.com","templateUrl":null,"templateStatus":null,"templateSchedule":null}],"user":{"emailAddress":null,"firstName":null,"lastName":null,"fullName":null,"password":null,"uploadedTemplates":null,"favouriteTemplates":[{"templateId":1,"title":"Shooter Video Games","description":null,"theme":null,"conferenceName":null,"userEmailAddress":null,"templateUrl":null,"templateStatus":null,"templateSchedule":null}],"personalSchedule":{"activity":[{"activityId":1,"activityDate":"2026-04-13","startTime":"2026-04-13T11:15:00","endTime":"2026-04-13T11:27:00","title":"AI & Timing Matters","speaker":"Swati Mishra","url":"","conferenceName":"CHI 2026","tag":["AI"]}],"endDate":null,"startDate":null}}}
+{
+  "conference": {
+    "conferenceId": 1,
+    "startDateTime": "2026-04-13T09:00:00",
+    "endDateTime": "2026-04-17T17:00:00",
+    "name": "CHI 2026",
+    "description": "Conference on Human-Computer Interaction",
+    "url": "https://chi2026.acm.org/",
+    "shortName": "CHI 2026",
+    "fullName": "Conference on Human Factors in Computing Systems",
+    "location": "Barcelona, Spain",
+    "programSchedule": {
+      "startDate": "2026-04-13T09:00:00",
+      "endDate": "2026-04-17T17:00:00",
+      "session": [
+        {
+          "sessionId": 1,
+          "sessionDate": "2026-04-13",
+          "startTime": "11:00:00",
+          "endTime": "12:00:00",
+          "title": "Artificial Intelligence",
+          "description": "Research in Artificial Intelligence",
+          "speaker": "Swati Mishra",
+          "conferenceName": "CHI 2026",
+          "numberTalk": 1,
+          "activity": [
+            {
+              "activityId": 1,
+              "activityDate": "2026-04-13",
+              "startTime": "2026-04-13T11:15:00",
+              "endTime": "2026-04-13T11:27:00",
+              "title": "AI & Timing Matters",
+              "speaker": "Swati Mishra",
+              "url": "",
+              "conferenceName": "CHI 2026",
+              "type": "Paper",
+              "theme": ["AI", "Human-Computer Interaction"]
+            }
+          ]
+        }
+      ],
+      "activity": []
+    }
+  },
+  "template": [
+    {
+      "templateId": 1,
+      "title": "AI Conference",
+      "description": "Interesting talks about AI",
+      "theme": "Artificial Intelligence",
+      "conferenceName": "CHI 2026",
+      "userEmailAddress": "test@example.com",
+      "templateUrl": null,
+      "templateStatus": null,
+      "templateSchedule": null
+    },
+    {
+      "templateId": 2,
+      "title": "Game Design",
+      "description": "Interesting talks about gaming",
+      "theme": "Video Games",
+      "conferenceName": "CHI 2026",
+      "userEmailAddress": "test@example.com",
+      "templateUrl": null,
+      "templateStatus": null,
+      "templateSchedule": null
+    }
+  ],
+  "user": {
+    "emailAddress": null,
+    "firstName": null,
+    "lastName": null,
+    "fullName": null,
+    "password": null,
+    "uploadedTemplates": null,
+    "favouriteTemplates": [
+      {
+        "templateId": 1,
+        "title": "Shooter Video Games",
+        "description": null,
+        "theme": null,
+        "conferenceName": null,
+        "userEmailAddress": null,
+        "templateUrl": null,
+        "templateStatus": null,
+        "templateSchedule": null
+      }
+    ],
+    "personalSchedule": {
+      "activity": [
+        {
+          "activityId": 1,
+          "activityDate": "2026-04-13",
+          "startTime": "2026-04-13T11:15:00",
+          "endTime": "2026-04-13T11:27:00",
+          "titSle": "AI & Timing Matters",
+          "speaker": "Swati Mishra",
+          "url": "",
+          "conferenceName": "CHI 2026",
+          "theme": [
+            "AI"
+          ]
+        }
+      ],
+      "endDate": null,
+      "startDate": null
+    }
+  }
+}

@@ -56,7 +56,7 @@ public class TemplateController {
     }
     @PostMapping("/tagFilter")
     public List <Activity>TagFilter(@RequestBody TagFilterRequest request) {
-        return request.schedule().tagFilter(request.selectedTags());
+        return request.schedule().themeFilter(request.selectedTags());
 
     }
 

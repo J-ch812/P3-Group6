@@ -1,25 +1,87 @@
-/* Provides spacing around the search field. */
+/* Bestemmer søgefeltets placering og baggrund. */
 .search-bar {
-  margin: 20px 0;
+
+  /* Gør det muligt at placere søgeikonet inde i containeren. */
+  position: relative;
+
+  background-color: #ffffff;
+
+  /* Indvendig afstand: top, højre, bund og venstre. */
+  padding: 0 45px 10px 45px;
 }
 
-/* Styles the search field for readability and usability. */
+/* Bestemmer søgefeltets udseende. */
 .search-bar input {
+
+  /* Søgefeltet fylder hele den tilgængelige bredde. */
   width: 100%;
-  padding: 12px 16px;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  font-size: 14px;
+
+  height: 45px;
+
+  /* Giver ekstra plads til søgeikonet i venstre side. */
+  padding: 8px 16px 8px 68px;
+
+  /* Tilføjer en tynd gråblå kant. */
+  border: 1px solid #788291;
+
+  /* Afrunder søgefeltets hjørner. */
+  border-radius: 10px;
+
+  font-size: 24px;
+  background-color: #ffffff;
+
+  /* Inkluderer padding og border i feltets samlede størrelse. */
   box-sizing: border-box;
 }
 
-/* Distinguishes placeholder text from user input. */
+/* Bestemmer hjælpetekstens farve. */
 .search-bar input::placeholder {
-  color: #777777;
+  color: #788291;
 }
 
-/* Highlights the search field when it receives focus. */
+/* Fremhæver søgefeltet, når brugeren klikker på det. */
 .search-bar input:focus {
-  border-color: #272938;
-  outline: 2px solid #272938;
+  border-color: #5279ff;
+  outline: 1px solid #5279ff;
+}
+
+/* Skaber den runde del af søgeikonet. */
+.search-icon {
+
+  /* Placerer ikonet uafhængigt af inputfeltet. */
+  position: absolute;
+
+  left: 62px;
+  top: 13px;
+
+  width: 14px;
+  height: 14px;
+
+  border: 1.5px solid #000000;
+
+  /* Gør ikonet cirkelformet. */
+  border-radius: 50%;
+
+  /* Forhindrer ikonet i at blokere klik på søgefeltet. */
+  pointer-events: none;
+}
+
+/* ::after: Opretter et ekstra visuelt element til ikonets håndtag. */
+.search-icon::after {
+
+  /* Opretter et tomt element, som kan styles med CSS. */
+  content: "";
+
+  position: absolute;
+
+  width: 7px;
+  height: 1.5px;
+
+  background-color: #000000;
+
+  right: -5px;
+  bottom: -3px;
+
+  /* Roterer håndtaget 45 grader. */
+  transform: rotate(45deg);
 }
