@@ -40,9 +40,8 @@
 
           <div class="template-footer">
             <button (click)="$event.stopPropagation()">+ Import</button>
-            <button class="star-button" (click)="toggleButton(); $event.stopPropagation()" aria-label="FavoritePage"
-                    [attr.aria-pressed]="isToggled">
-              <img [src]="currentbg" alt=""/>
+            <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()" aria-label="Favorite">
+              <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
             </button>
           </div>
         </div>

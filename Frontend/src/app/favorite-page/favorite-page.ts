@@ -16,15 +16,23 @@ import { Favorite } from '../Service/favorite';
 })
 
 export class FavoritePage implements OnInit {
-
-  favoriteList =  signal<any[]>([]);
   myTemplateList = signal<any[]>([]);
+  favoriteList = signal<any[]>([]);
+
+  //giver adgang til favorite-page.ts
 
   constructor(private favorite: Favorite) { }
 
   ngOnInit() {
     this.getFavorite();
     this.getUploadedTemplates();
+  }
+
+  getUploadedTemplates() {
+    this.favorite.getUploadedTemplates().subscribe((result: any) => {
+      this.myTemplateList.set(result);
+      console.log(result);
+    })
   }
 
   getFavorite() {
@@ -34,10 +42,20 @@ export class FavoritePage implements OnInit {
     })
   }
 
-  getUploadedTemplates() {
-    this.favorite.getUploadedTemplates().subscribe((result: any) => {
-      this.myTemplateList.set(result);
-      console.log(result);
-    })
+  isFavorite(templateId: number): boolean {
+    return this.favoriteList().some(item => item.templateId === templateId);
+  }
+
+  toggleButton(template: any) {
+    console.log("Template clicked:", template);
+    if (this.isFavorite(template.templateId)) {
+      this.favorite.removeFavorite(template.templateId).subscribe((result: any) => {
+        this.getFavorite();
+      });
+    } else {
+      this.favorite.addFavorite(template).subscribe((result: any) => {
+        this.getFavorite()
+      });
+    }
   }
 }
