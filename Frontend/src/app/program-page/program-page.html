@@ -43,13 +43,18 @@
          [session]: Passes session data to the SessionCard component. -->
     @for (session of filteredSessions; track session.sessionId) {
 
-      //Her sender vi brugerens valgte temaer fra ProgramPage til SessionCard.
+      <!--Her sender vi brugerens valgte temaer fra ProgramPage til SessionCard. -->
       <!-- [session]: Passes the current session to SessionCard.
        [selectedThemes]: Passes the user's selected themes
        so SessionCard can filter its individual activities. -->
+
+        <!-- Sender sessionen samt brugerens valgte temaer
+       og typer til SessionCard via property binding. -->
+
       <app-session-card
         [session]="session"
         [selectedThemes]="selectedThemes">
+        [selectedTypes]="selectedTypes">
       </app-session-card>
     }
 

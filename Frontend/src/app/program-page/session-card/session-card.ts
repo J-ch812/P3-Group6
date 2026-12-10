@@ -1,11 +1,10 @@
-// Input allows the component to receive data from its parent component.
-import { Component, Input } from '@angular/core';
 
-// Imports the Session and Activity interfaces.
+import { Component, Input } from '@angular/core';
 import type { Session, Activity } from '../program-page';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [DatePipe],
   selector: 'app-session-card',
   styleUrl: './session-card.css',
   templateUrl: './session-card.html',
@@ -13,51 +12,64 @@ import type { Session, Activity } from '../program-page';
 
 export class SessionCard {
 
-  // Receives a session from the parent component,
-  // allowing the same card to display different sessions.
-  //@Input() betyder at, der Modtages data fra parent componenten.
+  // @Input(): Modtager data fra parent-komponenten.
+  // required: true betyder, at en session skal modtages.
+  // !: Fortæller TypeScript, at session får en værdi senere.
   @Input({ required: true }) session!: Session;
 
-  // @Input(): Receives data from the parent component.
-  // Stores the themes selected by the user.
+  // Modtager brugerens valgte temaer og typer fra ProgramPage.
   @Input() selectedThemes: string[] = [];
+  @Input() selectedTypes: string[] = [];
 
-  // Returns only the activities that match the selected themes.
-  // get: Allows the getter to be accessed like a property.
+  // get: Gør det muligt at tilgå resultatet som en property.
+  // Returnerer de aktiviteter, der matcher de valgte filtre.
   get filteredActivities(): Activity[] {
 
-    // Returns all activities if no themes are selected.
-    if (this.selectedThemes.length === 0) {
-      return this.session.activity;
-    }
+    // Opretter et tomt array til de matchende aktiviteter.
+    const result: Activity[] = [];
 
-    // Creates an empty array for the matching activities.
-    let matchingActivities: Activity[] = [];
+    // Gennemgår alle aktiviteter i sessionen.
+    for (const activity of this.session.activity) {
 
-    // Goes through each activity in the current session.
-    for (let activity of this.session.activity) {
+      let matchesType = false;
+      let matchesTheme = false;
 
-      // Skips activities that do not have a theme array.
-      if (!activity.theme) {
-        continue;
+      // ||: Mindst én af betingelserne skal være sand.
+      // Matcher typen, hvis ingen typer er valgt,
+      // eller hvis aktivitetens type findes blandt de valgte.
+      if (this.selectedTypes.length === 0 ||
+        this.selectedTypes.includes(activity.type)) {
+        matchesType = true;
       }
 
-      // Goes through each theme selected by the user.
-      for (let theme of this.selectedThemes) {
+      // Hvis ingen temaer er valgt, accepteres alle temaer.
+      if (this.selectedThemes.length === 0) {
+        matchesTheme = true;
 
-        // includes(): Checks if the activity contains the selected theme.
-        if (activity.theme.includes(theme)) {
+      } else if (activity.theme) {
 
-          // push(): Adds the matching activity to the new array.
-          matchingActivities.push(activity);
+        // Gennemgår brugerens valgte temaer.
+        for (const theme of this.selectedThemes) {
 
-          // break: Stops the inner loop to prevent duplicate activities.
-          break;
+          // includes(): Undersøger, om aktiviteten indeholder temaet.
+          if (activity.theme.includes(theme)) {
+            matchesTheme = true;
+
+            // break: Stopper den inderste løkke, når et tema matcher.
+            break;
+          }
         }
       }
+
+      // &&: Både type og tema skal matche.
+      if (matchesType && matchesTheme) {
+
+        // push(): Tilføjer den matchende aktivitet til resultatet.
+        result.push(activity);
+      }
     }
 
-    // Returns the array containing the matching activities.
-    return matchingActivities;
+    // Returnerer alle aktiviteter, der matcher filtreringen.
+    return result;
   }
 }

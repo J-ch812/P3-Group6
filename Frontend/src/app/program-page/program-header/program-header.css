@@ -1,33 +1,66 @@
-/* Aligns the conference logo and information horizontally. */
+/* Placerer konferencens logo og informationer vandret. */
 .program-header {
+
+  /* Placerer elementerne ved siden af hinanden. */
   display: flex;
+
+  /* Justerer elementerne lodret til midten. */
   align-items: center;
-  gap: 20px;
-  padding: 20px;
+
+  /* Bestemmer afstanden mellem logo og tekst. */
+  gap: 12px;
+
+  /* Bestemmer den indvendige afstand: top, højre, bund, venstre. */
+  padding: 28px 45px 12px 45px;
+
+  /* Giver headeren en hvid baggrund. */
+  background-color: #ffffff;
 }
 
-/* Controls the logo size while preserving its proportions. */
+/* Bestemmer konferencelogoets udseende. */
 .conference-logo {
-  width: 100px;
-  height: auto;
+
+  /* Bestemmer logoets størrelse. */
+  width: 110px;
+  height: 85px;
+
+  /* Bevarer logoets proportioner uden at forvrænge billedet. */
+  object-fit: contain;
+
+  /* Afrunder logoets hjørner. */
+  border-radius: 12px;
+
+  /* Tilføjer en diskret skygge omkring logoet. */
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+
+  background-color: #ffffff;
 }
 
-/* Arranges conference information vertically. */
+/* Placerer tidszonen og overskriften under hinanden. */
 .conference-info {
   display: flex;
   flex-direction: column;
+
+  /* Bestemmer afstanden mellem tidszonen og overskriften. */
+  gap: 25px;
 }
 
-/* Distinguishes the time zone from the program title. */
+/* Bestemmer tidszonens udseende. */
 .timezone {
-  font-size: 14px;
-  color: #666666;
+  font-size: 16px;
+  color: #788291;
+
+  /* Fjerner den automatiske udvendige afstand. */
   margin: 0;
 }
 
-/* Highlights the conference program title. */
+/* Bestemmer programtitlens udseende. */
 .conference-info h1 {
-  font-size: 28px;
-  font-weight: bold;
-  margin: 8px 0;
+  font-size: 32px;
+
+  /* Gør teksten normal i stedet for fed. */
+  font-weight: 400;
+
+  color: #000000;
+  margin: 0;
 }

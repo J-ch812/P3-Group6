@@ -1,6 +1,7 @@
-// Imports Angular tools for creating components and emitting events to the parent component.
+// Component: Definerer en Angular-komponent.
+// Output: Gør det muligt at sende events til parent-komponenten.
+// EventEmitter: Udsender events med tilhørende data.
 import { Component, Output, EventEmitter } from '@angular/core';
-
 
 @Component({
   imports: [],
@@ -8,15 +9,19 @@ import { Component, Output, EventEmitter } from '@angular/core';
   styleUrl: './search-bar.css',
   templateUrl: './search-bar.html',
 })
+
 export class SearchBar {
 
-  // Sends the search query to the parent component.
+  // @Output(): Gør eventet tilgængeligt for ProgramPage.
+  // EventEmitter<string>: Kan udsende en tekststreng.
   @Output() searchChange = new EventEmitter<string>();
 
-  // Passes the user's search input to ProgramPage for filtering sessions.
+  // Modtager brugerens søgetekst gennem parameteren query.
+  // void: Metoden returnerer ingen værdi.
   onSearch(query: string): void {
+
+    // emit(): Sender søgeteksten til ProgramPage,
+    // så de relevante sessioner kan filtreres.
     this.searchChange.emit(query);
   }
-
 }
-

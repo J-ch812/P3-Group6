@@ -23,6 +23,11 @@ public class Activity {
     private String url;
     private String conferenceName;
 
+    // Gemmer aktivitetens type, fx Paper, Workshop eller Poster.
+    // String anvendes, da vi antager, at hver aktivitet kun har én type,
+    // mens en aktivitet kan have flere temaer, som gemmes i en List<String>.
+    private String type;
+
 // Stores the themes associated with an activity.
 // List<String>: Allows an activity to have multiple themes.
 // contains(): Checks whether the list contains a specific theme

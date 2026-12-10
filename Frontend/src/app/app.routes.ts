@@ -3,7 +3,7 @@ import { ProgramPage } from './program-page/program-page';
 import { MySchedule } from './myschedule';
 import { AllTemplates } from './all-templates/all-templates';
 import {PaperTalk} from './paper-talk/paper-talk';
-import {PublishedTemplate} from './published-template/published-template';
+//import {PublishedTemplate} from './published-template/published-template';
 
 export const routes: Routes = [
   { path: '', component: MySchedule },
@@ -11,6 +11,6 @@ export const routes: Routes = [
   { path: 'my-schedule', component: MySchedule },
   { path: 'all-templates', component: AllTemplates },
   { path: 'paper-talk', component: PaperTalk },
-  { path: 'published-template', component: PublishedTemplate }
+  //{ path: 'published-template', component: PublishedTemplate }
 
 ];

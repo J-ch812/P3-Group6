@@ -1,54 +1,92 @@
-<!-- Container for displaying information about a single session -->
+<!-- Indeholder en session og dens tilhørende aktiviteter. -->
 <div class="session-card">
 
-  <!-- Displays the session's start and end time dynamically -->
-  <div class="session-time">
-    {{ session.startTime }} - {{ session.endTime }}
+  <!-- Viser sessionens dato dynamisk.
+     EEEE: Ugedagens fulde navn.
+     d: Dagen i måneden.
+     MMMM: Månedens fulde navn. -->
+  <h2 class="session-date">
+    {{ session.sessionDate | date:'EEEE, d MMMM' }}
+  </h2>
+
+  <!-- Viser information om sessionen. -->
+  <div class="session-info">
+
+    <!-- Viser sessionens start- og sluttidspunkt. -->
+    <!-- slice(0, 5): Udtrækker de første fem tegn,
+     så kun timer og minutter vises. -->
+    <div class="session-time">
+      {{ session.startTime.slice(0, 5) }} -
+      {{ session.endTime.slice(0, 5) }}
+    </div>
+
+    <!-- Viser sessionens titel. -->
+    <h3>{{ session.title }}</h3>
+
+    <!-- Viser sessionens taler. -->
+    <p class="session-speaker">
+      {{ session.speaker }}
+    </p>
+
+    <!-- Viser sessionens beskrivelse. -->
+    <p class="session-description">
+      {{ session.description }}
+    </p>
+
   </div>
 
-  <!-- Displays the title of the session -->
-  <h3>{{ session.title }}</h3>
-
-  <!-- Displays the name of the session's speaker -->
-  <p class="session-speaker">
-    {{ session.speaker }}
-  </p>
-
-  <!-- Displays the description of the session -->
-  <p class="session-description">
-    {{ session.description }}
-  </p>
-
-  <!-- Displays all activities belonging to the session. -->
+  <!-- Indeholder sessionens aktiviteter. -->
   <div class="activity-list">
 
-    <!-- Iterates through the activities in the session.
-         track activity.activityId: Identifies each activity by its ID. -->
-    <!-- Displays only the activities that match the selected themes.
-     filteredActivities: Calls the getter in SessionCard.
-     track: Identifies each activity by its unique ID. -->
+    <!-- @for: Gennemgår alle aktiviteter, der matcher filtreringen.
+         track: Identificerer hver aktivitet ved dens unikke ID. -->
     @for (activity of filteredActivities; track activity.activityId) {
 
-      <div class="activity-card">
+      <!-- Grupperer tidspunktet og aktivitetskortet. -->
+      <div class="activity-row">
 
-        <!-- Displays the start and end time of the activity. -->
-        <p>{{ activity.startTime }} - {{ activity.endTime }}</p>
+      <!-- Viser tidspunktet uden for aktivitetskortet. -->
+      <!-- slice(11, 16): Udtrækker timer og minutter
+      fra dato- og tidsstrengen. -->
+      <div class="activity-time">
+        {{ activity.startTime.slice(11, 16) }} -
+        {{ activity.endTime.slice(11, 16) }}
+      </div>
 
-        <!-- Displays all themes belonging to the activity. -->
-        <div class="activity-themes">
+        <!-- Indeholder information om den enkelte aktivitet. -->
+        <div class="activity-card">
 
-          @for (theme of activity.theme; track theme) {
+          <!-- Den blå markering i venstre side af kortet. -->
+          <div class="activity-indicator"></div>
 
-            <!-- Displays each theme separately. -->
-            <span class="theme-label">{{ theme }}</span>
+          <!-- Grupperer aktivitetens information. -->
+          <div class="activity-info">
 
-          }
+            <!-- Viser aktivitetens titel. -->
+            <h3>{{ activity.title }}</h3>
+
+            <!-- Indeholder aktivitetens temaer. -->
+            <div class="activity-themes">
+
+              <!-- Gennemgår og viser hvert tema. -->
+              @for (theme of activity.theme; track theme) {
+
+                <span class="theme-label">
+                  {{ theme }}
+                </span>
+
+              }
+
+            </div>
+
+            <!-- Viser aktivitetens taler. -->
+            <p class="activity-speaker">
+              {{ activity.speaker }}
+            </p>
+
+          </div>
 
         </div>
-
-        <!-- Displays the activity title and speaker. -->
-        <h3>{{ activity.title }}</h3>
-        <p>{{ activity.speaker }}</p>
 
       </div>
 

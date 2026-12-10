@@ -6,6 +6,20 @@ import java.util.List;
 public class ProgramSchedule extends Schedule {
     private List<Session> session; //List to store sessions
 
+    //returnere listen af sessioner i en conference program
+    public List<Session> getSession() {
+        return session;
+    }
+
+    // Tildeler en liste af sessions til konferenceprogrammet.
+    // this.session refererer til klassens instansvariabel,
+    // mens session refererer til metodens parameter.
+    public void setSession(List<Session> session) {
+        this.session = session;
+    }
+
+
+
     //importActivity()
 
 
@@ -48,5 +62,4 @@ public class ProgramSchedule extends Schedule {
         // Returns activities matching at least one selected theme.
         return filteredActivities;
     }
-
 }
