@@ -1,12 +1,13 @@
 import { Component, signal } from "@angular/core";
+import {AddActivity} from '../Addactivitypopup/addactivity';
 
-import { Templateschedule } from "./Service/templateschedule";
+import { Templateschedule } from "../Service/templateschedule";
 
 @Component({
 
   selector: "app-my-schedule",
 
-  templateUrl: "./HTML/myschedule.html",
+  templateUrl: "./myschedule.html",
 
   styleUrl: "./myschedule.css"
 

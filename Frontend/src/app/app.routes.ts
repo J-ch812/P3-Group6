@@ -1,10 +1,11 @@
 import { Routes } from '@angular/router';
 import { ProgramPage } from './program-page/program-page';
-import { MySchedule } from './myschedule';
+import { MySchedule } from './myschedule/myschedule';
 import { AllTemplates } from './all-templates/all-templates';
 import {PaperTalk} from './paper-talk/paper-talk';
 import {PublishedTemplate} from './published-template/published-template';
 import {Favorite} from './favorite/favorite';
+import {AddActivity} from './Addactivitypopup/addactivity';
 
 export const routes: Routes = [
   { path: '', component: MySchedule },
@@ -13,6 +14,6 @@ export const routes: Routes = [
   { path: 'all-templates', component: AllTemplates },
   { path: 'paper-talk', component: PaperTalk },
   { path: 'published-template', component: PublishedTemplate },
-  { path: 'favorite', component: Favorite }
-
+  { path: 'favorite', component: Favorite },
+  {path:'add-activity', component: AddActivity},
 ];
