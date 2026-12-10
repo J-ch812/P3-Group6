@@ -46,6 +46,11 @@
   margin-bottom: 30px;
 }
 
+h2 {
+  font-weight: 400;
+  margin: 0 0 10px;
+}
+
 h3 {
   font-size: 18px;
   font-weight: 400;

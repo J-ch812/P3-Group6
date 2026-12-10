@@ -1,6 +1,11 @@
+// Importerer Angular-funktionalitet
 import { Component } from '@angular/core';
-import { PersonalSchedule } from '../Service/PersonalSchedule';
 
+import { PersonalSchedule } from '../Service/PersonalSchedule';
+// Importerer servicen, der henter konferencedata fra backenden.
+import { Conference } from '../Service/conference';
+//bruger du de interfaces, som allerede er lavet i program-page.ts
+import type { Activity, Session } from '../program-page/program-page';
 
 @Component({
   imports: [],
@@ -8,13 +13,16 @@ import { PersonalSchedule } from '../Service/PersonalSchedule';
   styleUrl: './paper-talk.css',
   templateUrl: './paper-talk.html',
 })
+// implements: Klassen skal overholde OnInit-interfacet.
 export class PaperTalk {
 
+  // Dependency injection: Angular leverer automatisk Conference-servicen.
+  // private: Servicen kan kun tilgås direkte inde fra denne klasse.
   //giver adgang til PersonalSchedule.ts
   constructor(private personalschedule: PersonalSchedule) {
   }
 
-  currentbg = "import.png"
+currentbg = "import.png"
 
   isToggled = false;
 
@@ -29,7 +37,6 @@ export class PaperTalk {
     conferenceName: "CHI 2026",
     tag: ["AI"]
   };
-
 
   toggleButton(activity: object) {
 

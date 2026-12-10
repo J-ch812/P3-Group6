@@ -1,8 +1,8 @@
 package com.sw3group6.backend.controller;
 
 import com.sw3group6.backend.model.Activity;
+import java.util.Set;
 import com.sw3group6.backend.model.Template;
-import com.sw3group6.backend.model.TemplateSchedule;
 import com.sw3group6.backend.model.User;
 import com.sw3group6.backend.repository.Repository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +15,7 @@ public class UserController {
 
     @Autowired
     private Repository Repository;
+
     //Favorite
     @PostMapping("/addFavorite")
     public User addFavorite(@RequestBody UserController.FavoriteRequest request) {
@@ -39,6 +40,18 @@ public class UserController {
             User user,
             int templateId
     ) {}
+
+    // @GetMapping: Definerer et endpoint, der håndterer HTTP GET-anmodninger.
+    // GET anvendes, fordi vi ønsker at hente data uden at ændre dem.
+    @GetMapping("/MyFavorites")
+    public Set<Template> getFavorites() {
+        //Henter Userens Json
+        User user = Repository.findUser();
+
+        // Kalder findConference() i Repository for at hente konferencen.
+        // Returnerer konferencen, som Spring Boot konverterer til JSON.
+        return user.getFavouriteTemplates();
+    }
 
     //Import
     @PostMapping("/importPersonalActivity")

@@ -19,9 +19,9 @@ public class Activity {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private String title;
-    private String speaker;
     private String url;
     private String conferenceName;
+    private String abstractText;
 
     // Gemmer aktivitetens type, fx Paper, Workshop eller Poster.
     // String anvendes, da vi antager, at hver aktivitet kun har én type,

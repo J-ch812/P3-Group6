@@ -1,3 +1,23 @@
+<!-- Displays the reusable conference header component. -->
+<app-program-header></app-program-header>
+
+<!-- Receives search input from SearchBar to filter sessions. -->
+<!-- VENTER -- (searchChange) listens for events from SearchBar.
+   onSearchChange() calls the method in ProgramPage.
+   $event contains the user's search query. -->
+<app-search-bar> </app-search-bar>
+
+<div class="template-header-buttons">
+
+  <button class="buttons" aria-label="Filter Templates">
+    <img src="filter.png"/>
+    <span>Filter</span>
+  </button>
+
+  <button class="buttons" aria-label="Create Templates">+ Create Template</button>
+
+</div>
+
 <div class="favorites-page">
 
   <h1>Favorites</h1>
@@ -6,6 +26,7 @@
 
   <div class="favorite-list">
 
+    @for(item of myTemplateList(); track $index){
     <div class="favorite-row">
 
       <div class="date">Mon, 2. Nov</div>
@@ -17,7 +38,7 @@
         <div class="favorite-content">
 
           <div class="favorite-header">
-            <h2>AI in Writing</h2>
+            <h2>{{ item.title }}</h2>
 
             <button class="share-button" aria-label="Share template">
               <img src="share-dark.png" alt="">
@@ -27,19 +48,24 @@
 
             <div class="theme">
               <span>Theme:</span>
-              <span class="theme-tag">AI</span>
+              <span class="theme-tag">{{ item.theme }}</span>
             </div>
           </div>
         </div>
       </div>
     </div>
+    }
   </div>
 
-  <hr class="template-divider">
+  <div class="divider">
+    <img class="horizontal-line" src="horizontal-line.png" alt=""/>
+  </div>
 
   <h2 class="section-title">Favorites</h2>
 
   <div class="favorite-list">
+
+    @for(item of favoriteList(); track $index){
     <div class="favorite-row">
 
       <div class="date">Wed, 4. Nov</div>
@@ -49,15 +75,14 @@
         <div class="favorite-content">
 
           <div class="favorite-header">
-            <h2>Shooter Video Games</h2>
+            <h2>{{ item.title }}</h2>
             <button class="import-button">+ Import</button>
           </div>
-
           <div class="favorite-bottom">
 
             <div class="theme">
               <span>Theme:</span>
-              <span class="theme-tag">Games</span>
+              <span class="theme-tag">{{ item.theme }}</span>
             </div>
 
             <button class="favorite-button" aria-label="Remove from favorites">
@@ -68,5 +93,6 @@
         </div>
       </div>
     </div>
+    }
   </div>
 </div>

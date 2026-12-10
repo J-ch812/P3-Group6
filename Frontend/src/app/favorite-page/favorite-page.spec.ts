@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Favorite } from './favorite';
+import { FavoritePage } from './favorite-page';
 
-describe('Favorite', () => {
-  let component: Favorite;
-  let fixture: ComponentFixture<Favorite>;
+describe('FavoritePage', () => {
+  let component: FavoritePage;
+  let fixture: ComponentFixture<FavoritePage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Favorite],
+      imports: [FavoritePage],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Favorite);
+    fixture = TestBed.createComponent(FavoritePage);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
