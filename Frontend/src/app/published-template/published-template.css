@@ -1,0 +1,85 @@
+.template-page {
+  padding: 40px;
+  font-family: Inter, sans-serif;
+  color: #292B3B;
+}
+
+.back-button {
+  color: #465372;
+  font-size: 24px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.template-header {
+  margin-top: 35px;
+}
+
+.template-header h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.template-header p {
+  font-size: 32px;
+  margin-top: 10px;
+}
+
+.template-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 35px;
+  font-size: 20px;
+}
+
+.conference {
+  padding-right: 20px;
+  border-right: 1px solid #757E89;
+}
+
+.theme {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.theme-tag {
+  background: #3E4760;
+  color: #F5F6FA;
+  border-radius: 20px;
+  padding: 6px 20px;
+}
+
+.template-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 30px;
+  margin-top: 25px;
+}
+
+.template-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: white;
+  border: 1px solid #465372;
+  border-radius: 20px;
+  padding: 13px 25px;
+  color: #465372;
+  font-family: Inter, sans-serif;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.template-buttons img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.template-buttons button:hover {
+  background: #E5EEFF;
+}
