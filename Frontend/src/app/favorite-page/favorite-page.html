@@ -84,9 +84,9 @@
               <span>Theme:</span>
               <span class="theme-tag">{{ item.theme }}</span>
             </div>
-
-            <button class="favorite-button" aria-label="Remove from favorites">
-              <img src="star-selected.png" alt="">
+            
+            <button class="favorite-button" (click)="toggleButton(item); $event.stopPropagation()" aria-label="Remove from favorites">
+              <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
             </button>
 
           </div>

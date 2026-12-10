@@ -1,3 +1,5 @@
+//https://www.youtube.com/watch?v=0VaNzIMro_0&t=49s efter 4 min
+
 import {Component, OnInit, signal} from '@angular/core';
 import { Favorite } from '../Service/favorite';
 import { RouterLink } from '@angular/router';
@@ -39,18 +41,17 @@ export class AllTemplates implements OnInit{
     })
   }
 
+  isFavorite(templateId: number): boolean{
+    return this.favoriteList().some(item => item.templateId === templateId);
+  }
 
-
-  currentbg = "star.png"
-  isToggled = false
-
-  toggleButton(){
-    if(!this.isToggled){
-      this.currentbg = "star-selected.png"
+  toggleButton(template: any){
+    console.log("Template clicked:", template);
+    if(this.isFavorite(template.templateId)){
+      this.favorite.removeFavorite(template.templateId).subscribe((result: any) => {this.getFavorite();});
     } else {
-      this.currentbg = "star.png"
+      this.favorite.addFavorite(template).subscribe((result: any) => {this.getFavorite()});
     }
-    this.isToggled = !this.isToggled;
   }
 
   currentar = "arrow-down.png"
