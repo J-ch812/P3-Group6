@@ -14,6 +14,7 @@ import { Template} from '../Service/template';
 export class AllTemplates implements OnInit{
 
   templateList =  signal<any[]>([]);
+  favoriteList =  signal<any[]>([]);
 
   //giver adgang til favorite-page.ts
   constructor(private favorite: Favorite, private template: Template) { }
@@ -21,6 +22,7 @@ export class AllTemplates implements OnInit{
 
   ngOnInit() {
     this.getTemplate();
+    this.getFavorite();
   }
 
   getTemplate() {
@@ -30,8 +32,16 @@ export class AllTemplates implements OnInit{
     })
   }
 
+  getFavorite() {
+    this.favorite.getFavorite().subscribe((result: any) => {
+      this.favoriteList.set(result);
+      console.log(result);
+    })
+  }
 
- currentbg = "star.png"
+
+
+  currentbg = "star.png"
   isToggled = false
 
   toggleButton(){
