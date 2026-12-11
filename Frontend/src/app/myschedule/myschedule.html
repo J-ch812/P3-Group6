@@ -1,3 +1,4 @@
+
 <div class="schedule">
   <div class="time-column">
     <div class="time-header">Time</div>
@@ -23,7 +24,8 @@
     <!-- Schedule grid -->
     <div class="schedule-grid">
       <!-- Row 1 -->
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
+      <div class="schedule-cell">
+        <button class="add-activity" (click)="openAddActivityPopup(0)">+ Add Activity </button> </div>
       <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
       <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
       <div class="schedule-cell">
@@ -104,11 +106,20 @@
         <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
       </div>
       <!-- Row 8 -->
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
+      <div class="schedule-cell">
+        <button class="add-activity" (click)="openAddActivityPopup(0)">+ Add Activity </button> </div>
+      <div class="schedule-cell"><button class="add-activity"> + Add Activity</button></div>
       <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
       <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
       <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
     </div>
   </div>
 </div>
+
+
+@if (addActivityPopupVisible) {
+  <app-add-activity
+    (close)="closeAddActivityPopup()"
+
+  />
+}

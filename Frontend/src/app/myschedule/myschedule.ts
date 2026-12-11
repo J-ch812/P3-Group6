@@ -1,83 +1,26 @@
-import { Component,signal} from "@angular/core";
 
-import { Templateschedule } from "../Service/templateschedule";
+import { Component, signal } from "@angular/core";
+
+import {Addactivity} from '../Addactivitypopup/addactivity';
 
 @Component({
-
   selector: 'app-my-schedule',
   standalone: true,
+  imports: [Addactivity],
   templateUrl: './myschedule.html',
-  styleUrl: './myschedule.css'
-
+  styleUrl: './myschedule.css',
 })
-
-export class MySchedule {
-
-  days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
-
-  times = ["09:30", "11:00", "12:30", "14:00", "15:30", "17:00", "19:30"];
-
-  activities = [
-
-    {
-
-      activityId: 1,
-
-      title: "Activity 1",
-
-      startTime: "2026-04-13T12:30:00",
-
-      endTime: "2026-04-13T14:00:00"
-
-    },
-
-    {
-
-      activityId: 2,
-
-      title: "Activity 2",
-
-      startTime: "2026-04-13T13:00:00",
-
-      endTime: "2026-04-13T14:30:00"
-
-    }
-
-  ];
-
-  conflictsVisible = signal(false);
-
-  hasConflict = signal(false);
-
-  constructor(private templateService: Templateschedule) {}
-
-  showConflict () {
-
-    this.conflictsVisible.set(!this.conflictsVisible());
-
-    if (this.conflictsVisible()) {
-
-      const schedule = {
-
-        activity: [this.activities[0]]
-
-      };
-
-      this.templateService.checkConflict(
-
-        schedule,
-
-        this.activities[1]
-
-      ).subscribe(result => {
-
-        this.hasConflict.set(result);
-
-      });
-
-    }
+export class Myschedule{
+  addActivityPopupVisible= false;
+  selectedSlot:number| null=null;
+  openAddActivityPopup(slot:number): void{
+    this.selectedSlot = slot;
+    this.addActivityPopupVisible= true;
 
   }
-
+  closeAddActivityPopup(): void{
+    this.addActivityPopupVisible= false;
+    this.selectedSlot= null
+  }
 }
 
