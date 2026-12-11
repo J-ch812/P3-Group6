@@ -4,8 +4,9 @@ import { MySchedule } from './myschedule/myschedule';
 import { AllTemplates } from './all-templates/all-templates';
 import {PaperTalk} from './paper-talk/paper-talk';
 import {PublishedTemplate} from './published-template/published-template';
-import {Favorite} from './favorite/favorite';
+import {FavoritePage} from './favorite-page/favorite-page';
 import {AddActivity} from './Addactivitypopup/addactivity';
+import {Sidebar} from './Sidebarpage/sidebar';
 
 export const routes: Routes = [
   { path: '', component: MySchedule },
@@ -14,6 +15,7 @@ export const routes: Routes = [
   { path: 'all-templates', component: AllTemplates },
   { path: 'paper-talk', component: PaperTalk },
   { path: 'published-template', component: PublishedTemplate },
-  { path: 'favorite', component: Favorite },
+  { path: 'favorite', component: FavoritePage },
   {path:'add-activity', component: AddActivity},
+  {path:'sidebar',component:Sidebar},
 ];
