@@ -8,14 +8,7 @@
 <app-search-bar> </app-search-bar>
 
 <div class="template-header-buttons">
-
-  <button class="buttons" aria-label="Filter Templates">
-    <img src="filter.png"/>
-    <span>Filter</span>
-  </button>
-
-  <button class="buttons" aria-label="Create Templates">+ Create Template</button>
-
+  <button class="buttons" aria-label="Create Templates" routerLink="/create-template">+ Create Template</button>
 </div>
 
 <div class="favorites-page">
@@ -84,7 +77,7 @@
               <span>Theme:</span>
               <span class="theme-tag">{{ item.theme }}</span>
             </div>
-            
+
             <button class="favorite-button" (click)="toggleButton(item); $event.stopPropagation()" aria-label="Remove from favorites">
               <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
             </button>

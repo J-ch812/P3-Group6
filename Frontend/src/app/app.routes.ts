@@ -7,6 +7,7 @@ import {PublishedTemplate} from './published-template/published-template';
 import {FavoritePage} from './favorite-page/favorite-page';
 import {AddActivity} from './Addactivitypopup/addactivity';
 import {Sidebar} from './Sidebarpage/sidebar';
+import {CreateTemplate} from './create-template/create-template';
 
 export const routes: Routes = [
   { path: '', component: MySchedule },
@@ -18,4 +19,5 @@ export const routes: Routes = [
   { path: 'favorite', component: FavoritePage },
   {path:'add-activity', component: AddActivity},
   {path:'sidebar',component:Sidebar},
+  {path: 'create-template',component: CreateTemplate}
 ];
