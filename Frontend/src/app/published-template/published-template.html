@@ -1,41 +1,40 @@
 <div class="template-page">
 
   <a class="back-button" routerLink="/all-templates">← Back to All Templates</a>
+  @for(item of templateList(); track item.templateId){
 
-  <div class="template-header">
-    <h1>Shooter Video Games</h1>
-    <p>How first-person shooter games affect the psyche</p>
-  </div>
-
-  <div class="template-info">
-
-    <div class="conference">
-      Conference: <strong>CHI PLAY '26 Content</strong>
+    <div class="template-header">
+      <h1>{{ item.title }}</h1>
+      <p>{{ item.description }}</p>
     </div>
 
-    <div class="theme">
-      Theme: <span class="theme-tag">Games</span>
+    <div class="template-info">
+      <div class="conference">
+        Conference: <strong>{{ item.conferenceName }}</strong>
+      </div>
+
+      <div class="theme">
+        Theme: <span class="theme-tag">{{ item.theme}}</span>
+      </div>
     </div>
 
-  </div>
+    <div class="template-buttons">
 
-  <div class="template-buttons">
+      <button aria-label="Import template">
+        <img src="import-template.png" alt="">
+        <span>Import whole template</span>
+      </button>
 
-    <button aria-label="Import template">
-      <img src="import-template.png" alt="">
-      <span>Import whole template</span>
-    </button>
+      <button (click)="toggleButton(item)" aria-label="Favorite">
+        <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star-dark.png'" alt=""/>
+        <span>Save to favorites</span>
+      </button>
 
-    <button aria-label="Save template">
-      <img src="star-dark.png" alt="">
-      <span>Save to favorites</span>
-    </button>
+      <button aria-label="Share template">
+        <img src="share-dark.png" alt="">
+        <span>Share template</span>
+      </button>
 
-    <button aria-label="Share template">
-      <img src="share-dark.png" alt="">
-      <span>Share template</span>
-    </button>
-
-  </div>
-
+    </div>
+  }
 </div>
