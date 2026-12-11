@@ -1,23 +1,82 @@
-<div class="frame110">
-  <div class="frame90">
-    <h1>Add an activity</h1>
-    <p>Select an activity from the conference program to add to your schedule.</p>
-  </div>
-  <div class="search-function">
-    <span class="search-icon">⌕</span>
-    <input
-      type="text"
-      placeholder="Search talk by name"
-    />
-  </div>
-  <div class="frame94">
-    <div class="activity-info">
-      <h2>How Serious Games Can Support Expertise Development in Software Use</h2>
-      <p>Daniel Johnson - Mon, 2 Nov | 9:00 AM - 12:30 PM</p>
+<div class="popup-backdrop" (click)="close.emit()">
+
+  <section
+    class="popup"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="add-activity-title"
+    (click)="$event.stopPropagation()"
+  >
+
+    <div class="popup-header">
+      <h1 id="add-activity-title">Add an activity</h1>
+      <p>Choose a conference programme.</p>
     </div>
-  </div>
-  <div class="button-container">
-    <button class="cancel-button">Cancel</button>
-    <button class="save-button">Save change</button>
-  </div>
+
+    <div class="search-function">
+      <span class="search-icon">⌕</span>
+
+      <input
+        type="search"
+        placeholder="Search a talk by name"
+        aria-label="Search activities by name"
+        [value]="searchQuery"
+        (input)="searchQuery = $any($event.target).value"
+      />
+    </div>
+
+    <div class="activity-list">
+      @if (loading) {
+        <p class="message">Loading conference programme...</p>
+      } @else if (errorMessage) {
+        <p class="message error">{{ errorMessage }}</p>
+      } @else if (filteredActivities.length === 0) {
+        <p class="message">No activities found.</p>
+      } @else {
+        @for (activity of filteredActivities; track activity.activityId) {
+          <label
+            class="activity-option"
+            [class.selected]="selectedActivity?.activityId === activity.activityId"
+          >
+            <input
+              type="radio"
+              name="conferenceActivity"
+              [checked]="selectedActivity?.activityId === activity.activityId"
+              (change)="selectActivity(activity)"
+            />
+
+            <span class="activity-text">
+              <strong>{{ activity.title }}</strong>
+              <span>
+                {{ activity.speaker }} -
+                {{ activity.activityDate | date:'EEE, d MMM' }} |
+                {{ formatTime(activity.startTime) }} -
+                {{ formatTime(activity.endTime) }}
+              </span>
+            </span>
+          </label>
+        }
+      }
+    </div>
+
+    <div class="button-container">
+      <button
+        type="button"
+        class="cancel-button"
+        (click)="close.emit()"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="save-button"
+        [disabled]="!selectedActivity"
+        (click)="saveActivity()"
+      >
+        Save change
+      </button>
+    </div>
+
+  </section>
 </div>
