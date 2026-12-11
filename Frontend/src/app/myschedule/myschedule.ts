@@ -1,14 +1,13 @@
-import { Component, signal } from "@angular/core";
+import { Component,signal} from "@angular/core";
 
-import { Templateschedule } from "./Service/templateschedule";
+import { Templateschedule } from "../Service/templateschedule";
 
 @Component({
 
-  selector: "app-my-schedule",
-
-  templateUrl: "./HTML/myschedule.html",
-
-  styleUrl: "./myschedule.css"
+  selector: 'app-my-schedule',
+  standalone: true,
+  templateUrl: './myschedule.html',
+  styleUrl: './myschedule.css'
 
 })
 
@@ -16,23 +15,7 @@ export class MySchedule {
 
   days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 
-  times = [
-
-    "09:30",
-
-    "11:00",
-
-    "12:30",
-
-    "14:00",
-
-    "15:30",
-
-    "17:00",
-
-    "19:30"
-
-  ];
+  times = ["09:30", "11:00", "12:30", "14:00", "15:30", "17:00", "19:30"];
 
   activities = [
 
@@ -68,7 +51,7 @@ export class MySchedule {
 
   constructor(private templateService: Templateschedule) {}
 
-  showConflicts() {
+  showConflict () {
 
     this.conflictsVisible.set(!this.conflictsVisible());
 

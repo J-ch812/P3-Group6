@@ -1,13 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   imports: [RouterOutlet, RouterLink, MatIconModule],
+  standalone: true,
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './HTML/app.html',
+  templateUrl: './sidebar.html',
+  styleUrl: './sidebar.css'
+
 })
-export class App {
-  protected readonly title = signal('Frontend');
+export class Sidebar{
+
 }
