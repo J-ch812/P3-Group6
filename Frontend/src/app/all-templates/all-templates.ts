@@ -21,7 +21,6 @@ export class AllTemplates implements OnInit{
   //giver adgang til favorite-page.ts
   constructor(private favorite: Favorite, private template: Template) { }
 
-
   ngOnInit() {
     this.getTemplate();
     this.getFavorite();
@@ -46,7 +45,7 @@ export class AllTemplates implements OnInit{
   }
 
   toggleButton(template: any){
-    console.log("Template clicked:", template);
+    console.log("Template", template);
     if(this.isFavorite(template.templateId)){
       this.favorite.removeFavorite(template.templateId).subscribe((result: any) => {this.getFavorite();});
     } else {
