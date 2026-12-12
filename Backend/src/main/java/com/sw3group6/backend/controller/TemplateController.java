@@ -6,7 +6,9 @@ package com.sw3group6.backend.controller;
 import com.sw3group6.backend.model.*;
 import com.sw3group6.backend.repository.Repository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 
 import java.util.List;
@@ -35,7 +37,6 @@ public class TemplateController {
     }
 
     // get all templates
-    // get brugerens egne templates
     @GetMapping("/AllTemplates")
     public List<Template> getAllTemplates() {
 
@@ -43,6 +44,16 @@ public class TemplateController {
         return Repository.findAll();
     }
 
+    // finder en template ufra dens id
+    @GetMapping("/AllTemplates/{id}")
+    public Template getTemplateById(@PathVariable int id) {
+        for (Template template : Repository.findAll()) {
+            if (template.getTemplateId() == id) {
+                return template;
+            }
+        }
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+    }
 
     // får den færdige template fra createTemplateController og bruger repository til at gemme det.
     @PostMapping("/createTemplate")

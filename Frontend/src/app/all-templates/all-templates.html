@@ -5,7 +5,7 @@
 <!-- VENTER -- (searchChange) listens for events from SearchBar.
    onSearchChange() calls the method in ProgramPage.
    $event contains the user's search query. -->
-<app-search-bar> </app-search-bar>
+<app-search-bar></app-search-bar>
 
 <div class="template-header-buttons">
 
@@ -27,16 +27,16 @@
 
     <!--(click)="$event.stopPropagation()" fortæller Angular at klikket ikke skal sendes videre til det template siden -->
     <div class="templates">
-      @for(item of templateList(); track $index){
-        <div class="choosen-template-rectangle" routerLink="/published-template">
+      @for (item of templateList(); track $index) {
+        <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
           <div class="template-header">
-            <h3 >{{ item.title }}</h3>
+            <h3>{{ item.title }}</h3>
             <button class="share-button" aria-label="Share" (click)="$event.stopPropagation()">
               <img src="share-dark.png" alt=""/>
             </button>
           </div>
 
-          <div class="schedule-preview"> </div>
+          <div class="schedule-preview"></div>
 
           <div class="template-footer">
             <button (click)="$event.stopPropagation()">+ Import</button>
@@ -85,7 +85,7 @@
         </div>
       </div>
 
-      @if(showMore){
+      @if (showMore) {
         <div class="template-rectangle">
           <div class="template-header">
             <h3>Video Games</h3>
@@ -179,7 +179,7 @@
         </div>
       </div>
 
-      @if(showMore) {
+      @if (showMore) {
         <div class="template-rectangle">
           <div class="template-header">
             <h3>Neuroscience</h3>
