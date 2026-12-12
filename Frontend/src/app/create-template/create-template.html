@@ -2,36 +2,50 @@
 
   <h1>Create Template</h1>
 
-  <div class="template-title">
-    <label for="title">Title:</label>
-    <input id="title" type="text" placeholder="Enter title">
-  </div>
+  <form (ngSubmit)="onSubmit()">
 
-  <div class="template-description">
-    <label for="description">Description:</label>
-    <input id="description" type="text" placeholder="Enter description">
-  </div>
-
-  <div class="template-info">
-
-    <div class="conference">
-      <h2>Conference:</h2>
-      <button>CHI 2026</button>
+    <div class="template-title">
+      <label for="title">Title:</label>
+      <input id="title" type="text" placeholder="Enter title" [(ngModel)]="templateform.title" name="title">
     </div>
 
-    <div class="theme">
-      <h2>Theme:</h2>
-      <button>AI</button>
+    <div class="template-description">
+      <label for="description">Description:</label>
+      <input id="description" type="text" placeholder="Enter description" [(ngModel)]="templateform.description"
+             name="description">
     </div>
 
-  </div>
+    <div class="template-info">
+      <div class="conference">
+        <h2>Conference:</h2>
+        <button type="button"
+                (click)="templateform.conferenceName = templateform.conferenceName === 'CHI 2026'? '' : 'CHI 2026' "
+                [class]="templateform.conferenceName == 'CHI 2026'? 'active' : ''">CHI 2026
+        </button>
+      </div>
 
-  <div class="template-schedule"></div>
+      <div class="theme">
+        <h2>Theme:</h2>
+        <button type="button"
+                (click)="templateform.theme = templateform.theme === 'Artificial intelligence' ? '' : 'Artificial intelligence'"
+                [class]="templateform.theme === 'Artificial intelligence' ? 'active' : ''">Artificial intelligence
+        </button>
+      </div>
+    </div>
 
-  <div class="template-buttons">
+    <div class="template-schedule">
+      <h2>Schedule for week 42</h2>
+      <app-create-template-schedule></app-create-template-schedule>
+    </div>
 
-    <button class="cancel-button" routerLink="/all-templates">Cancel</button>
-    <button class="upload-button">+ Upload Template</button>
+    <div class="template-buttons">
 
-  </div>
+      <button class="cancel-button" routerLink="/all-templates">Cancel</button>
+      <button class="upload-button">+ Upload Template</button>
+
+    </div>
+  </form>
+  @if (message) {
+    <app-notification-popup [message]="message()"></app-notification-popup>
+  }
 </div>

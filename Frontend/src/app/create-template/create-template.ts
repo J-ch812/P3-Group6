@@ -1,11 +1,48 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-
+import {Component, OnInit, signal} from '@angular/core';
+import {CreateTemplateSchedule} from './create-template-schedule/create-template-schedule';
+import {Template} from '../Service/template';
+import {TemplateForm} from '../Service/TemplateForm';
+import {FormsModule} from '@angular/forms';
+import {NotificationPopup} from '../notification-popup/notification-popup';
+import {RouterLink, Router} from '@angular/router';
 
 @Component({
-  imports: [ RouterLink ],
+  imports: [RouterLink, CreateTemplateSchedule, FormsModule, NotificationPopup],
   selector: 'app-create-template',
   styleUrl: './create-template.css',
   templateUrl: './create-template.html',
 })
-export class CreateTemplate {}
+
+export class CreateTemplate implements OnInit {
+  // create a new object of TemplateForm
+  templateform: TemplateForm = new TemplateForm();
+
+  // Giver adgang til Template Service
+  constructor(private template: Template, private router: Router) {
+  }
+
+  ngOnInit() {
+  }
+
+  message = signal("");
+
+  onSubmit() {
+    console.log(this.templateform);
+    this.template.createTemplates(this.templateform).subscribe({
+      next: (result) => {
+        this.message.set("Template created successfully.");
+
+        setTimeout(() => {
+          this.router.navigate(['/favorite']);
+        }, 5000);
+      },
+      error: (error) => {
+        this.message.set("Template could not be created, make sure you have filled out all the required fields.");
+        setTimeout(() => {
+          this.message.set("");
+        }, 5000);
+      }
+    })
+  }
+
+}

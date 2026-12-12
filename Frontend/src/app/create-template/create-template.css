@@ -3,7 +3,9 @@
   width: 100%;
   flex: 1;
   min-width: 0;
+  box-sizing: border-box;
 }
+
 .create-template-page {
   width: 100%;
   box-sizing: border-box;
@@ -102,4 +104,47 @@ h2 {
   background: #465372;
   color: #F5F6FA;
   border: none;
+}
+
+.template-info button.active {
+  background-color: #3E4760;
+  color: #F5F6FA;
+}
+
+@media (max-width: 700px) {
+  .create-template-page {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  label {
+    font-size: 24px;
+  }
+
+  input {
+    font-size: 18px;
+  }
+
+  .template-info {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .conference,
+  .theme {
+    width: 100%;
+  }
+
+  .template-buttons {
+    flex-direction: column;
+  }
+
+  .cancel-button,
+  .upload-button {
+    width: 100%;
+    font-size: 18px;
+  }
 }

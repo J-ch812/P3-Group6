@@ -15,4 +15,11 @@ export class Template {
     );
   }
 
+  //sende en template til backend
+  createTemplates(template: object) {
+    return this.http.post<object>(
+      "http://localhost:8080/api/v1/createTemplate", template
+    );
+  }
+
 }

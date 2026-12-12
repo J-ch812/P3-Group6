@@ -31,14 +31,12 @@ export class FavoritePage implements OnInit {
   getUploadedTemplates() {
     this.favorite.getUploadedTemplates().subscribe((result: any) => {
       this.myTemplateList.set(result);
-      console.log(result);
     })
   }
 
   getFavorite() {
     this.favorite.getFavorite().subscribe((result: any) => {
       this.favoriteList.set(result);
-      console.log(result);
     })
   }
 

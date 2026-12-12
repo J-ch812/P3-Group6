@@ -8,25 +8,24 @@ import org.springframework.stereotype.Service;
 public class CreateTemplateController {
 
     public boolean validateRequiredFields(TemplateForm templateForm){
-        if (templateForm.getTitle() == null ||
-            templateForm.getTitle().isEmpty()){
+        if (templateForm.getTitle().isEmpty()){
             return false;
 
-        } if (templateForm.getDescription() == null ||
-              templateForm.getDescription().isEmpty()){
+        } if (templateForm.getDescription().isEmpty()){
             return false;
 
-        } if (templateForm.getTheme() == null){
+        } if (templateForm.getTheme().isEmpty()){
             return false;
 
-        } if (templateForm.getConferenceName() == null){
+        } if (templateForm.getConferenceName().isEmpty()){
             return false;
 
-        } if (templateForm.getTemplateSchedule() == null ||
-              templateForm.getTemplateSchedule().getActivity() == null ||
-              templateForm.getTemplateSchedule().getActivity().isEmpty()){
-            return false;
-        }
+        } //if (templateForm.getTemplateSchedule() == null ||
+        //   templateForm.getTemplateSchedule().getActivity() == null ||
+        //   templateForm.getTemplateSchedule().getActivity().isEmpty()){
+        // return false;
+        //}
+
         return true;
     }
 
