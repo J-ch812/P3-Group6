@@ -111,6 +111,12 @@ h2 {
   color: #F5F6FA;
 }
 
+.required-text {
+  font-weight: 400;
+  margin-top: 5px;
+  margin-bottom: 0;
+}
+
 @media (max-width: 700px) {
   .create-template-page {
     padding: 15px;

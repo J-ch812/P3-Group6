@@ -1,3 +1,5 @@
+//https://www.youtube.com/watch?v=G46fjVzQ7BQ&t=4844s 4 min til create template
+
 package com.sw3group6.backend.controller;
 
 
@@ -23,7 +25,7 @@ public class TemplateController {
 
     // get brugerens egne templates
     @GetMapping("/UploadedTemplates")
-    public Set<Template> getUploadedTemplates(){
+    public Set<Template> getUploadedTemplates() {
 
         //Henter Userens Json
         User user = Repository.findUser();
@@ -35,7 +37,7 @@ public class TemplateController {
     // get all templates
     // get brugerens egne templates
     @GetMapping("/AllTemplates")
-    public List<Template> getAllTemplates(){
+    public List<Template> getAllTemplates() {
 
         //henter metoden findAll() fra repository
         return Repository.findAll();
@@ -60,15 +62,17 @@ public class TemplateController {
     public boolean CheckConflict(@RequestBody ConflictRequest request) {
         return request.schedule().checkConflict(request.activity());
 
-        }
+    }
+
     @PostMapping("/importActivity")
     public TemplateSchedule ImportActivity(@RequestBody ImportActivityRequest request) {
         request.schedule().importActivity(request.activity());
         return request.schedule();
 
     }
+
     @PostMapping("/tagFilter")
-    public List <Activity>TagFilter(@RequestBody TagFilterRequest request) {
+    public List<Activity> TagFilter(@RequestBody TagFilterRequest request) {
         return request.schedule().themeFilter(request.selectedTags());
 
     }
@@ -79,20 +83,27 @@ public class TemplateController {
     }
 
     public record ConflictRequest(
-        TemplateSchedule schedule,
-        Activity activity
-) { }
+            TemplateSchedule schedule,
+            Activity activity
+    ) {
+    }
+
     public record ImportActivityRequest(
             TemplateSchedule schedule,
             Activity activity
-    ){}
+    ) {
+    }
+
     public record ImportScheduleRequest(
             TemplateSchedule templateSchedule,
             ProgramSchedule programschedule
-    ){}
+    ) {
+    }
+
     public record TagFilterRequest(
             ProgramSchedule schedule,
             List<String> selectedTags
-    ){}
+    ) {
+    }
 
 }

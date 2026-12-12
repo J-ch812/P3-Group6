@@ -34,7 +34,7 @@ export class CreateTemplate implements OnInit {
 
         setTimeout(() => {
           this.router.navigate(['/favorite']);
-        }, 5000);
+        }, 4000);
       },
       error: (error) => {
         this.message.set("Template could not be created, make sure you have filled out all the required fields.");
