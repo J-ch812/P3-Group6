@@ -188,58 +188,90 @@
   "template": [
     {
       "conferenceName": "CHI 2026",
-      "description": "test",
+      "description": "How first-person shooter games affect the psyche",
       "templateId": 1,
       "templateSchedule": null,
       "templateStatus": null,
       "templateUrl": null,
       "theme": "Games",
-      "title": "test",
+      "title": "Shooter Video Games",
       "userEmailAddress": null
     },
     {
       "conferenceName": "CHI 2026",
-      "description": "test2",
+      "description": "Explore relaxing and cozy video games.",
+      "templateId": 8,
+      "templateSchedule": null,
+      "templateStatus": null,
+      "templateUrl": null,
+      "theme": "Games",
+      "title": "Cozy Video Games",
+      "userEmailAddress": null
+    },
+    {
+      "conferenceName": "CHI 2026",
+      "description": "Explore sports and competitive video games.",
       "templateId": 2,
-      "templateSchedule": {
-        "activity": [],
-        "endDate": null,
-        "startDate": null
-      },
+      "templateSchedule": null,
       "templateStatus": null,
       "templateUrl": null,
       "theme": "Games",
-      "title": "test2",
+      "title": "Sports Video Games",
       "userEmailAddress": null
     },
     {
       "conferenceName": "CHI 2026",
-      "description": "test",
+      "description": "Discover research about video games.",
       "templateId": 3,
-      "templateSchedule": {
-        "activity": [],
-        "endDate": null,
-        "startDate": null
-      },
+      "templateSchedule": null,
       "templateStatus": null,
       "templateUrl": null,
       "theme": "Games",
-      "title": "test",
+      "title": "Video Games",
       "userEmailAddress": null
     },
     {
       "conferenceName": "CHI 2026",
-      "description": "test",
+      "description": "Explore the human body and its biological functions.",
       "templateId": 4,
-      "templateSchedule": {
-        "activity": [],
-        "endDate": null,
-        "startDate": null
-      },
+      "templateSchedule": null,
       "templateStatus": null,
       "templateUrl": null,
-      "theme": "Games",
-      "title": "test",
+      "theme": "Biology",
+      "title": "Human Biology",
+      "userEmailAddress": null
+    },
+    {
+      "conferenceName": "CHI 2026",
+      "description": "Explore genetics, DNA and inheritance.",
+      "templateId": 5,
+      "templateSchedule": null,
+      "templateStatus": null,
+      "templateUrl": null,
+      "theme": "Biology",
+      "title": "Genetics and DNA",
+      "userEmailAddress": null
+    },
+    {
+      "conferenceName": "CHI 2026",
+      "description": "Discover marine organisms and ocean ecosystems.",
+      "templateId": 6,
+      "templateSchedule": null,
+      "templateStatus": null,
+      "templateUrl": null,
+      "theme": "Biology",
+      "title": "Marine Biology",
+      "userEmailAddress": null
+    },
+    {
+      "conferenceName": "CHI 2026",
+      "description": "Explore the brain and nervous system.",
+      "templateId": 7,
+      "templateSchedule": null,
+      "templateStatus": null,
+      "templateUrl": null,
+      "theme": "Biology",
+      "title": "Neuroscience",
       "userEmailAddress": null
     }
   ],
@@ -268,63 +300,6 @@
       "endDate": "2026-04-17T17:00:00",
       "startDate": "2026-04-13T09:00:00"
     },
-    "uploadedTemplates": [
-      {
-        "conferenceName": "CHI 2026",
-        "description": "test",
-        "templateId": 4,
-        "templateSchedule": {
-          "activity": [],
-          "endDate": null,
-          "startDate": null
-        },
-        "templateStatus": null,
-        "templateUrl": null,
-        "theme": "Games",
-        "title": "test",
-        "userEmailAddress": null
-      },
-      {
-        "conferenceName": "CHI 2026",
-        "description": "test",
-        "templateId": 3,
-        "templateSchedule": {
-          "activity": [],
-          "endDate": null,
-          "startDate": null
-        },
-        "templateStatus": null,
-        "templateUrl": null,
-        "theme": "Games",
-        "title": "test",
-        "userEmailAddress": null
-      },
-      {
-        "conferenceName": "CHI 2026",
-        "description": "test",
-        "templateId": 1,
-        "templateSchedule": null,
-        "templateStatus": null,
-        "templateUrl": null,
-        "theme": "Games",
-        "title": "test",
-        "userEmailAddress": null
-      },
-      {
-        "conferenceName": "CHI 2026",
-        "description": "test2",
-        "templateId": 2,
-        "templateSchedule": {
-          "activity": [],
-          "endDate": null,
-          "startDate": null
-        },
-        "templateStatus": null,
-        "templateUrl": null,
-        "theme": "Games",
-        "title": "test2",
-        "userEmailAddress": null
-      }
-    ]
+    "uploadedTemplates": []
   }
 }

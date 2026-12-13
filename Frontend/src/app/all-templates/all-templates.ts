@@ -7,9 +7,10 @@ import {RouterLink} from '@angular/router';
 import {ProgramHeader} from '../program-page/program-header/program-header';
 import {SearchBar} from '../program-page/search-bar/search-bar';
 import {Template} from '../Service/template';
+import {TemplateFilter} from './template-filter/template-filter';
 
 @Component({
-  imports: [RouterLink, ProgramHeader, SearchBar],
+  imports: [RouterLink, ProgramHeader, SearchBar, TemplateFilter],
   selector: 'app-all-templates',
   styleUrl: './all-templates.css',
   templateUrl: './all-templates.html',
@@ -35,10 +36,11 @@ export class AllTemplates implements OnInit {
 
     });
 
-    }
-  getTemplatesByTheme (theme: string){
+  }
+
+  getTemplatesByTheme(theme: string) {
     return this.templateList().filter(
-      item => item.theme===theme
+      item => item.theme === theme
     );
   }
 
@@ -66,17 +68,15 @@ export class AllTemplates implements OnInit {
     }
   }
 
-  currentar = "arrow-down.png"
-  showMore = false;
+  showMoreGames = false;
+  showMoreBiolgy = false;
 
-  toggleShowMore() {
-    this.showMore = !this.showMore;
+  toggleShowMoreGames() {
+    this.showMoreGames = !this.showMoreGames;
+  }
 
-    if (this.showMore) {
-      this.currentar = "arrow-up.png"
-    } else {
-      this.currentar = "arrow-down.png"
-    }
+  toggleShowMoreBiolgy() {
+    this.showMoreBiolgy = !this.showMoreBiolgy;
   }
 
   //filter Games templates udfra theme
@@ -85,5 +85,15 @@ export class AllTemplates implements OnInit {
   //filter Biology templates udfra theme
   filteredBiology = computed(() => this.templateList().filter(item => item.theme === "Biology"));
 
+  //Filter popup
+  // string[]: Et array, der kan indeholde flere strings -- Gemmer konferencens tilgængelige datoer, typer og temaer.
+  themes: string[] = ['Games', 'Biology'];
 
+  // Gemmer de typer og temaer, brugeren har valgt.
+  selectedThemes: string[] = [];
+
+// Modtager og gemmer de valgte temaer fra TemplateFilter.
+  onThemesChange(themes: string[]): void {
+    this.selectedThemes = themes;
+  }
 }

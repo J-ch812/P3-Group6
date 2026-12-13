@@ -9,10 +9,10 @@
 
 <div class="template-header-buttons">
 
-  <button class="buttons" aria-label="Filter Templates">
-    <img src="filter.png"/>
-    <span>Filter</span>
-  </button>
+  <app-template-filter
+    [themes]="themes"
+    (themesChange)="onThemesChange($event)">
+  </app-template-filter>
 
   <button class="buttons" aria-label="Create Templates" routerLink="/create-template">+ Create Template</button>
 
@@ -22,214 +22,89 @@
 
   <h1>All Templates</h1>
 
-  <section class="categories">
-    <h2>Games</h2>
+  @if (selectedThemes.includes('Games') || selectedThemes.length === 0) {
+    <section class="categories">
+      <h2>Games</h2>
 
-    <div class="templates">
+      <div class="templates">
 
-      <!--(click)="$event.stopPropagation()" fortæller Angular at klikket ikke skal sendes videre til det template siden -->
-      @for (item of filteredGames(); track item.templateid) {
-        <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
-          <div class="template-header">
-            <h3>{{ item.title }}</h3>
-            <button class="share-button" aria-label="Share" (click)="$event.stopPropagation()">
-              <img src="share-dark.png" alt=""/>
-            </button>
-          </div>
+        <!--(click)="$event.stopPropagation()" fortæller Angular at klikket ikke skal sendes videre til det template siden -->
+        @for (item of filteredGames(); track item.templateId) {
+          @if ($index < 3 || showMoreGames) {
+            <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
+              <div class="template-header">
+                <h3>{{ item.title }}</h3>
+                <button class="share-button" aria-label="Share" (click)="$event.stopPropagation()">
+                  <img src="share-dark.png" alt=""/>
+                </button>
+              </div>
 
-          <div class="schedule-preview"></div>
+              <div class="schedule-preview"></div>
 
-          <div class="template-footer">
-            <button (click)="$event.stopPropagation()">+ Import</button>
-            <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()" aria-label="Favorite">
-              <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
-            </button>
-          </div>
-        </div>
-      }
+              <div class="template-footer">
+                <button (click)="$event.stopPropagation()">+ Import</button>
+                <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"
+                        aria-label="Favorite">
+                  <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
+                </button>
+              </div>
+            </div>
+          }
 
-      <div class="template-rectangle">
-        <div class="template-header">
-          <h3>Cozy Video Games</h3>
-          <button class="share-button" aria-label="Share">
-            <img src="share-dark.png" alt=""/>
+        }
+
+        <div class="divider">
+
+          <button class="arrow-button" aria-label="Show more templates" (click)="toggleShowMoreGames()">
+            <img [src]="showMoreGames ? 'arrow-up.png' : 'arrow-down.png'" alt=""/>
           </button>
-        </div>
 
-        <div class="schedule-preview">
-        </div>
-
-        <div class="template-footer">
-          <button>+ Import</button>
-          <button class="star-button" aria-label="FavoritePage">
-            <img src="star.png" alt=""/>
-          </button>
+          <img class="horizontal-line" src="horizontal-line.png" alt=""/>
         </div>
       </div>
+    </section>
+  }
 
-      <div class="template-rectangle">
-        <div class="template-header">
-          <h3>Sports Video Games</h3>
-          <button class="share-button" aria-label="Share">
-            <img src="share-dark.png" alt=""/>
+  @if (selectedThemes.includes('Biology') || selectedThemes.length === 0) {
+    <section class="categories">
+
+      <h2>Biology</h2>
+
+      <div class="templates">
+
+        <!--(click)="$event.stopPropagation()" fortæller Angular at klikket ikke skal sendes videre til det template siden -->
+        @for (item of filteredBiology(); track item.templateId) {
+          @if ($index < 3 || showMoreBiolgy) {
+            <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
+              <div class="template-header">
+                <h3>{{ item.title }}</h3>
+                <button class="share-button" aria-label="Share" (click)="$event.stopPropagation()">
+                  <img src="share-dark.png" alt=""/>
+                </button>
+              </div>
+
+              <div class="schedule-preview"></div>
+
+              <div class="template-footer">
+                <button (click)="$event.stopPropagation()">+ Import</button>
+                <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"
+                        aria-label="Favorite">
+                  <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
+                </button>
+              </div>
+            </div>
+          }
+        }
+
+        <div class="divider">
+
+          <button class="arrow-button" aria-label="Show more templates" (click)="toggleShowMoreBiolgy()">
+            <img [src]="showMoreBiolgy ? 'arrow-up.png' : 'arrow-down.png'" alt=""/>
           </button>
-        </div>
 
-        <div class="schedule-preview">
-        </div>
-
-        <div class="template-footer">
-          <button>+ Import</button>
-          <button class="star-button" aria-label="FavoritePage">
-            <img src="star.png" alt=""/>
-          </button>
+          <img class="horizontal-line" src="horizontal-line.png" alt=""/>
         </div>
       </div>
-
-      @if (showMore) {
-        <div class="template-rectangle">
-          <div class="template-header">
-            <h3>Video Games</h3>
-            <button class="share-button" aria-label="Share">
-              <img src="share-dark.png" alt=""/>
-            </button>
-          </div>
-
-          <div class="schedule-preview">
-          </div>
-
-          <div class="template-footer">
-            <button>+ Import</button>
-            <button class="star-button" aria-label="FavoritePage">
-              <img src="star.png" alt=""/>
-            </button>
-          </div>
-        </div>
-      }
-
-      <div class="divider">
-
-        <button class="arrow-button" aria-label="Show more templates" (click)="toggleShowMore()">
-          <img [src]="currentar" alt=""/>
-        </button>
-
-        <img class="horizontal-line" src="horizontal-line.png" alt=""/>
-      </div>
-    </div>
-  </section>
-
-  <section class="categories">
-    <h2>Biology</h2>
-
-    <div class="templates">
-
-      <!--(click)="$event.stopPropagation()" fortæller Angular at klikket ikke skal sendes videre til det template siden -->
-      @for (item of filteredBiology(); track item.templateid) {
-        <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
-          <div class="template-header">
-            <h3>{{ item.title }}</h3>
-            <button class="share-button" aria-label="Share" (click)="$event.stopPropagation()">
-              <img src="share-dark.png" alt=""/>
-            </button>
-          </div>
-
-          <div class="schedule-preview"></div>
-
-          <div class="template-footer">
-            <button (click)="$event.stopPropagation()">+ Import</button>
-            <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()" aria-label="Favorite">
-              <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
-            </button>
-          </div>
-        </div>
-      }
-
-      <div class="template-rectangle" routerLink="/published-template">
-        <div class="template-header">
-          <h3>Human Biology</h3>
-          <button class="share-button" aria-label="Share">
-            <img src="share-dark.png" alt=""/>
-          </button>
-        </div>
-
-        <div class="schedule-preview"></div>
-
-        <div class="template-footer">
-          <button>+ Import</button>
-
-          <button class="star-button" aria-label="FavoritePage">
-            <img src="star.png" alt=""/>
-          </button>
-        </div>
-      </div>
-
-      <div class="template-rectangle" routerLink="/published-template">
-        <div class="template-header">
-          <h3>Genetics and DNA</h3>
-          <button class="share-button" aria-label="Share">
-            <img src="share-dark.png" alt=""/>
-          </button>
-        </div>
-
-        <div class="schedule-preview"></div>
-
-        <div class="template-footer">
-          <button>+ Import</button>
-
-          <button class="star-button" aria-label="FavoritePage">
-            <img src="star.png" alt=""/>
-          </button>
-        </div>
-      </div>
-
-      <div class="template-rectangle">
-        <div class="template-header">
-          <h3>Marine Biology</h3>
-          <button class="share-button" aria-label="Share">
-            <img src="share-dark.png" alt=""/>
-          </button>
-        </div>
-
-        <div class="schedule-preview"></div>
-
-        <div class="template-footer">
-          <button>+ Import</button>
-
-          <button class="star-button" aria-label="FavoritePage">
-            <img src="star.png" alt=""/>
-          </button>
-        </div>
-      </div>
-
-      @if (showMore) {
-        <div class="template-rectangle">
-          <div class="template-header">
-            <h3>Neuroscience</h3>
-            <button class="share-button" aria-label="Share">
-              <img src="share-dark.png" alt=""/>
-            </button>
-          </div>
-
-          <div class="schedule-preview"></div>
-
-          <div class="template-footer">
-            <button>+ Import</button>
-
-            <button class="star-button" aria-label="FavoritePage">
-              <img src="star.png" alt=""/>
-            </button>
-          </div>
-        </div>
-      }
-
-      <div class="divider">
-
-        <button class="arrow-button" aria-label="Show more templates" (click)="toggleShowMore()">
-          <img [src]="currentar" alt=""/>
-        </button>
-
-        <img class="horizontal-line" src="horizontal-line.png" alt=""/>
-      </div>
-    </div>
-  </section>
+    </section>
+  }
 </div>

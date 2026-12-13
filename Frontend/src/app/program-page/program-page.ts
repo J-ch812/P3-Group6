@@ -1,15 +1,15 @@
 // Importerer Angular-funktionalitet og lifecycle-interfacet OnInit.
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 
 // Importerer de underkomponenter, som ProgramPage anvender.
-import { SessionCard } from './session-card/session-card';
-import { ProgramHeader } from './program-header/program-header';
-import { SearchBar } from './search-bar/search-bar';
-import { DateNavigation } from './date-navigation/date-navigation';
-import { ProgramFilter } from './program-filter/program-filter';
+import {SessionCard} from './session-card/session-card';
+import {ProgramHeader} from './program-header/program-header';
+import {SearchBar} from './search-bar/search-bar';
+import {DateNavigation} from './date-navigation/date-navigation';
+import {ProgramFilter} from './program-filter/program-filter';
 
 // Importerer servicen, der henter konferencedata fra backenden.
-import { Conference } from '../Service/conference';
+import {Conference} from '../Service/conference';
 
 // interface: Definerer, hvilke properties og datatyper et objekt skal have.
 // export: Gør det muligt at anvende interfacet i andre filer.
@@ -221,13 +221,13 @@ export class ProgramPage implements OnInit {
   }
 
 
-  // Modtager og gemmer de valgte aktivitetstyper fra ProgramFilter.
+  // Modtager og gemmer de valgte aktivitetstyper fra TemplateFilter.
   onTypesChange(types: string[]): void {
     this.selectedTypes = types;
   }
 
 
-  // Modtager og gemmer de valgte temaer fra ProgramFilter.
+  // Modtager og gemmer de valgte temaer fra TemplateFilter.
   onThemesChange(themes: string[]): void {
     this.selectedThemes = themes;
   }

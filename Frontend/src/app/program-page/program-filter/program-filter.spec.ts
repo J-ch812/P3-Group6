@@ -1,7 +1,7 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ProgramFilter } from './program-filter';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {ProgramFilter} from './program-filter';
 
-describe('ProgramFilter', () => {
+describe('TemplateFilter', () => {
   let component: ProgramFilter;
   let fixture: ComponentFixture<ProgramFilter>;
 

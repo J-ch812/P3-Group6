@@ -1,0 +1,50 @@
+<!-- Container til begge filtreringsmuligheder. -->
+<div class="program-filter">
+
+  <!-- Filtrering efter temaer. -->
+  <div class="filter-group">
+
+    <!-- Åbner eller lukker dropdown-menuen for temaer. -->
+    <button class="buttons" aria-label="Filter Templates" (click)="openOrCloseThemeDropdown()">
+      <img src="filter.png"/>
+      <span>Filter</span>
+    </button>
+
+    <!-- Viser kun dropdown-menuen, når den er åben. -->
+    @if (isThemeDropdownOpen) {
+
+      <div class="dropdown-menu">
+
+        <!-- Vælger eller fravælger alle temaer. -->
+        <button type="button" (click)="selectAllThemes()">
+          Select all
+
+          <!-- Viser et flueben, hvis alle temaer er valgt. -->
+          @if (themes.length > 0 &&
+          selectedThemes.length === themes.length) {
+            <span class="checkmark">✓</span>
+          }
+
+        </button>
+
+        <!-- Gennemgår alle temaer, der er hentet fra backenden. -->
+        @for (theme of themes; track theme) {
+
+          <button type="button" (click)="selectTheme(theme)">
+
+            {{ theme }}
+
+            <!-- Viser et flueben, hvis temaet er valgt. -->
+            @if (selectedThemes.includes(theme)) {
+              <span class="checkmark">✓</span>
+            }
+
+          </button>
+        }
+
+      </div>
+    }
+
+  </div>
+
+</div>
