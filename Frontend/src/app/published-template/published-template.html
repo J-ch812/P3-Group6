@@ -65,7 +65,8 @@
       </div>
     </div>
     <div class="template-buttons">
-      <button aria-label="Import template">
+      <!-- Åbner pop-up'en, hvor templaten sammenlignes med mit skema -->
+      <button aria-label="Import template" (click)="openPopup(item)">
         <img src="import-template.png" alt="">
         <span>Import whole template</span>
       </button>
@@ -83,5 +84,16 @@
       </button>
     </div>
 
+  }
+
+  <!-- Shared schedule pop-up (kun én, uden for @for) -->
+  @if (selectedTemplate()) {
+    <app-sharedschedulepopup
+      [title]="selectedTemplate()?.title"
+      [sharedBy]="selectedTemplate()?.userEmailAddress ?? ''"
+      [items]="popupItems()"
+      (close)="closePopup()"
+      (addActivity)="addToMySchedule($event)"
+    />
   }
 </div>
