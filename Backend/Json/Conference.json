@@ -1,1 +1,330 @@
-{"conference":{"conferenceId":1,"startDateTime":"2026-04-13T09:00:00","endDateTime":"2026-04-17T17:00:00","name":"CHI 2026","description":"Conference on Human-Computer Interaction","url":"https://chi2026.acm.org/","shortName":"CHI 2026","fullName":"Conference on Human Factors in Computing Systems","location":"Barcelona, Spain","programSchedule":{"activity":[{"activityId":2,"activityDate":"2026-04-13","startTime":"2026-04-13T11:15:00","endTime":"2026-04-13T12:45:00","title":"Video Game Archaeology as Hauntological Practice: A Collaborative Autoethnography in Elden Ring Shadow of the Erdtree","url":"https://doi.org/10.1145/3772318.3791526","conferenceName":"CHI 2026","abstractText":"Video game archaeology is a relatively new field. This can involve studying players through the traces they leave in digital game worlds, though only limited work of this kind exists. Furthermore, the potential of these methods to record ephemeral play experiences for preservation purposes has not been widely explored. We conducted an archaeological survey of five sites in Elden Ring, taking place directly before, during and after the release of a major expansion. We present what is, to our knowledge, the first collaborative autoethnography of an archaeological survey in a video game, reflecting on our recorded footage, notes and data.  Through a diffractive analysis, we demonstrate the value of video game archaeology as a form of hauntological practice that allows for a deeper reflection on the knowledge production process, and in doing so contribute to the development of new interdisciplinary methodologies in HCI, archaeology and games research.","type":"Papers","theme":["Games"]},{"activityId":3,"activityDate":"2026-04-14","startTime":"2026-04-14T09:00:00","endTime":"2026-04-14T10:30:00","title":"Player Discretion is Advised: Designing for Rule-Changing Play","url":"https://doi.org/10.1145/3772318.3791736","conferenceName":"CHI 2026","abstractText":"This paper uses research through game design to explore how we can make video games that invite players to invent their own personal play-practices through making and changing rules. Through a reflective process of designing and playtesting a multiplayer game in which changing rules and parameters is the central mechanic, we have identified how we can create opportunities for players to exert their own creative authority on the structure of their play-practices. As our contribution, we present three design themes which aim to invite player authorship on practices of gameplay: opening up digital rules and parameters, bringing internal rules to the surface, and leaving space for internal goals. We also bring a larger discussion of these design patterns in which we investigate the duality of responsibility and freedom in play when we design for player creativity, and the role of video games as tools to make metagames. ","type":"Papers","theme":["Games"]},{"activityId":4,"activityDate":"2026-04-15","startTime":"2026-04-15T11:15:00","endTime":"2026-04-15T12:45:00","title":"Effects of Haptic Feedback on Gaming Experiences: A Case Study Comparing Players and Spectators in FPS Games","url":"https://doi.org/10.1145/3772318.3791144","conferenceName":"CHI 2026","abstractText":"Haptic feedback has become a common feature in game experiences, yet little is known about how its effects differ between active players and passive spectators. This study investigated how haptic feedback influences user experience and technology acceptance in the context of first-person shooter (FPS) games, particularly by comparing its effects on active players and passive spectators. An experiment with 60 participants tested four conditions defined by two factors: haptic feedback (present vs. absent) and user role (player vs. spectator). The results showed that haptic feedback enhanced the intention to use games in both roles, with a stronger effect among spectators. Players’ intention was primarily driven by perceived enjoyment through a hedonic pathway, whereas spectators responded to both perceived enjoyment and perceived usefulness through both hedonic and eudaimonic pathways. These findings highlight the need for role-sensitive haptic design and validate two pathways of the Haptic-Augmented Game Technology Acceptance Model (HAG-TAM) for gaming experiences.","type":"Papers","theme":["Games"]},{"activityId":5,"activityDate":"2026-04-16","startTime":"2026-04-16T14:15:00","endTime":"2026-04-16T15:45:00","title":"How Players Recognize and Interpret Diegetic Visualizations – The Case of Fortnite’s Swarm Visualization","url":"https://doi.org/10.1145/3772363.3799313","conferenceName":"CHI 2026","abstractText":"Data visualization is a key part in many videogames as players need it to understand the current game state and react accordingly. While non-diegetic data visualizations in games have been widely studied, diegetic data visualizations have received little attention. In this work, we contribute to the latter by looking into the diegetic visualization used by Fortnite during Chapter 6: Season 4 to show how The Swarm spread over the map. Through an online survey with 80 participants, we explored how players recognized, interpreted, and acted upon this form of diegetic visualization. We found that participants were able to recognize and interpret the swarm areas through the diegetic indicators and that they adjusted their behavior based on them. However, the behavioral response varied based on the current in-game situation. We further reflect on some potential avenues for future research.","type":"Posters","theme":["Games"]},{"activityId":6,"activityDate":"2026-04-17","startTime":"2026-04-17T11:15:00","endTime":"2026-04-17T12:45:00","title":"MoveTogether: Exploring Physical Co-op Gameplay in Mixed-Reality","url":"https://doi.org/10.1145/3772318.3791957","conferenceName":"CHI 2026","abstractText":"Current co-op games keep collaboration virtual even when players are physically co-located in the same room, limiting embodied coordination in the shared space. We introduce MoveTogether, a novel physical co-op gameplay in which two players jointly operate a single, tracked prop, adding a shared physical communication channel on top of visual and audio cues.\r\nTo explore the design space in mixed reality, we conducted a workshop with 10 professional designers, generating a physical co-op design space that encompasses prop and interaction design patterns, and how they relate to affordance and cooperative experience. \r\nIn a within-subjects study of virtual vs. physical co-op experiences (n=16), we observed finer-grained task coordination, fewer collisions, and more strategy-focused communication. Players reported higher collaboration, sense of achievement, enjoyment, and overall preference for physical co-op. This work opens a new design space for co-located play and offers guidance for designing embodied co-op experiences.","type":"Papers","theme":["Games"]},{"activityId":7,"activityDate":"2026-04-13","startTime":"2026-04-13T11:15:00","endTime":"2026-04-13T12:45:00","title":"BearBubbles: Interactive Olfactory Enrichment to Encourage Foraging in Zoo Animals","url":"https://doi.org/10.1145/3772318.3790842","conferenceName":"CHI 2026","abstractText":"Enrichment is critical for zoo animal welfare. Commonly used food-based approaches have limitations in terms of sensory diversity, agency, redundancy, time budget, and nutrition. Building on research into agency-based technologies, choice-driven enrichment, and species relevant sensory engagement, we developed an interactive proximity activated scented bubble system for two American black bears (Ursus americanus). This project integrates behavioral intervention with HCI methodology to create animal-controlled olfactory enrichment. Over a three-week deployment, we assessed (1) enrichment potential through system use, behavioral diversity, and habitat use; (2) usership via engagement patterns with the bubbles; (3) sense-making and agency through anticipation behaviors; and (4) human stakeholder perspectives via visitor and staff surveys. Results show the intervention increased target foraging and locomotive behaviors compared to post-feeding baselines, generated rich multi-modal interactions, and received positive stakeholder feedback, illustrating how technology can promote animal agency while supporting zoo welfare and educational missions.","type":"Papers","theme":["Biologi"]},{"activityId":8,"activityDate":"2026-04-17","startTime":"2026-04-17T09:00:00","endTime":"2026-04-17T10:30:00","title":"Entangled Life and Code: A Computational Design Taxonomy for Synergistic Bio-Digital Systems","url":"https://doi.org/10.1145/3772318.3790657","conferenceName":"CHI 2026","abstractText":"Bio-digital systems that merge microbial life with technology promise new modes of computation, combining biological adaptability with digital precision. Yet realizing this potential symbiotically -- where biological and digital agents co-adapt and co-process -- remains elusive, largely due to the absence of a shared vocabulary bridging biology and computing. Consequently, microbes are often constrained to uni-directional roles, functioning as sensors or actuators rather than as active, computational partners in bio-digital systems. In response, we propose a taxonomy and pathways that articulate and expand the roles of biological and digital entities for synergetic bio-digital computation. Using this taxonomy, we analysed 70 systems across HCI, design, and engineering, identifying how biological mechanisms can be mapped onto computational abstractions. We argue that such mappings enable computationally actionable directions that foster richer and reciprocal relationships in bio-digital systems, supporting regenerative ecologies across time and scale while inspiring new paradigms for computation in HCI.","type":"Papers","theme":["Biologi"]},{"activityId":9,"activityDate":"2026-04-14","startTime":"2026-04-14T09:00:00","endTime":"2026-04-14T10:30:00","title":"When Plants Play: Rethinking Plant Materiality in Digital Games","url":"https://doi.org/10.1145/3772318.3791373","conferenceName":"CHI 2026","abstractText":"Plants are rarely positioned as active participants in digital games, serving as decorative elements or passive sensors. We present Plant.play(), a plant–digital game system that positions a living plant as the sole player in a pet-simulation game. Using bioelectrical signals, environmental data, and circadian rhythms, the plant autonomously performs caregiving actions while humans engage as observers. A workshop with five game experts informed the system's design, which was then implemented and deployed in a four-day exhibition. Observational fieldwork and interviews with twelve visitors revealed how people initially sought control, then gradually shifted toward interpreting the plant's slow, unpredictable, and impartial behaviors as meaningful play. Participants formed emotional connections with both the plant and the virtual pet, extending these reflections to their relationships with nonhuman beings. Our findings contribute empirical insights into interpretive engagement with nonhuman actors and offer design considerations for future plant–digital game systems that embrace materiality, perceived agency, and more-than-human perspectives.","type":"Papers","theme":["Biologi"]},{"activityId":10,"activityDate":"2026-04-13","startTime":"2026-04-13T14:15:00","endTime":"2026-04-13T15:45:00","title":"PlantWhisperer: Designing Conversational AI to Support Plant Care","url":"https://doi.org/10.1145/3772363.3799270","conferenceName":"CHI 2026","abstractText":"Research in Human-Computer Interaction (HCI) has shown that caring for others, including both humans (e.g., close friends) and computers (e.g., Tamagotchi), can have a positive effect on people’s wellbeing. However, we know less about the potential role of conversational AI in such settings. In this work, we explore how AI chatbots can support plant care and, in turn, positively influence people’s well-being. We developed a mobile application that allows users to `talk' to their plants via chatbots. We evaluated the application with ten participants and conducted semi-structured interviews based on Seligman’s PERMA model, which identifies pillars of psychological well-being. Our findings suggest positive effects, with participants reflecting on a sense of connection to their plants and corresponding feelings of accomplishment. While our findings suggest that participants were generally positive about the app, they also raised concerns about the diverse preferences and expectations of users regarding interactions with chatbots representing plants.","type":"Posters","theme":["Biologi"]},{"activityId":11,"activityDate":"2026-04-16","startTime":"2026-04-16T14:15:00","endTime":"2026-04-16T15:45:00","title":"LeafLink: Designing Plant-Mediated Multisensory Interaction for Non-Verbal Communication","url":"https://doi.org/10.1145/3772363.3798314","conferenceName":"CHI 2026","abstractText":"LeafLink is a plant-based multisensory interaction system designed to support non-verbal emotional expression for individuals with autism. Grounded in more-than-human HCI, alongside sensory design and art therapy, and informed by recent research that explores non-human and multispecies perspectives, this work investigates how plants can act as soft, living mediators that enable calm and inclusive communication. The system utilizes plant-mediated capacitive sensing to capture human-plant touch and proximity, mapping these interaction data to real-time visual, auditory, and textual feedback. This extended abstract presents the design rationale, system workflow, and insights from field research with an autism charity, co-creation workshops, and prototype evaluations with autistic and neurotypical participants. Preliminary findings indicate that plant-based interactive systems can enhance sensory engagement, promote non-verbal expression, and foster shared attention. Opportunities for future work include exploring lightweight adaptive mapping approaches to better interpret plant-mediated interaction patterns, expanding user studies, and developing adaptive multispecies communication environments.","type":"Posters","theme":["Biologi"]}],"endDate":"2026-04-17T17:00:00","session":[{"sessionId":1,"sessionDate":"2026-04-13","startTime":"11:15:00","endTime":"12:45:00","title":"AI & Timing Matters","speaker":"Swati Mishra","room":"P1 - Room 129","conferenceName":"CHI 2026","numberTalk":1,"activity":[{"activityId":1,"activityDate":"2026-04-13","startTime":"2026-04-13T11:15:00","endTime":"2026-04-13T11:27:00","title":"AI & Timing Matters","url":"","conferenceName":"CHI 2026","abstractText":"Responsiveness in large language model (LLM) applications is widely assumed to be critical, yet the impact of latency on user behavior and perception of output quality has not been systematically explored. We report a controlled experiment varying time-to-first-token latency (2, 9, 20 seconds) across two taxonomy-driven knowledge task types (Creation and Advice). Log analyses reveal that user interaction behaviors were robust to latency, yet varied by task type: Creation tasks elicited more frequent prompting than Advice tasks. In contrast, participants who experienced 2-second latencies rated the LLM's outputs less thoughtful and useful than those who experienced 9- or 20-second latencies. Participants attributed delays to Al deliberation, though long waits occasionally shifted this interpretation toward frustration or concerns about reliability. Overall, this work demonstrates that latency is not simply a cost to reduce but a tunable design variable with ethical implications. We offer design strategies for enhancing human-LLM interaction.\n","type":"Papers","theme":["Artificial intelligence"]}]}],"startDate":"2026-04-13T09:00:00"}},"template":[{"templateId":1,"title":"test","description":"test","theme":"Games","conferenceName":"CHI 2026","userEmailAddress":null,"templateUrl":null,"templateStatus":null,"templateSchedule":null},{"templateId":2,"title":"test2","description":"test2","theme":"Games","conferenceName":"CHI 2026","userEmailAddress":null,"templateUrl":null,"templateStatus":null,"templateSchedule":{"activity":[],"endDate":null,"startDate":null}},{"templateId":3,"title":"test","description":"test","theme":"Games","conferenceName":"CHI 2026","userEmailAddress":null,"templateUrl":null,"templateStatus":null,"templateSchedule":{"activity":[],"endDate":null,"startDate":null}},{"templateId":4,"title":"test","description":"test","theme":"Games","conferenceName":"CHI 2026","userEmailAddress":null,"templateUrl":null,"templateStatus":null,"templateSchedule":{"activity":[],"endDate":null,"startDate":null}}],"user":{"emailAddress":"test@example.com","firstName":"User","lastName":"LastName","uploadedTemplates":[{"templateId":4,"title":"test","description":"test","theme":"Games","conferenceName":"CHI 2026","userEmailAddress":null,"templateUrl":null,"templateStatus":null,"templateSchedule":{"activity":[],"endDate":null,"startDate":null}},{"templateId":3,"title":"test","description":"test","theme":"Games","conferenceName":"CHI 2026","userEmailAddress":null,"templateUrl":null,"templateStatus":null,"templateSchedule":{"activity":[],"endDate":null,"startDate":null}},{"templateId":1,"title":"test","description":"test","theme":"Games","conferenceName":"CHI 2026","userEmailAddress":null,"templateUrl":null,"templateStatus":null,"templateSchedule":null},{"templateId":2,"title":"test2","description":"test2","theme":"Games","conferenceName":"CHI 2026","userEmailAddress":null,"templateUrl":null,"templateStatus":null,"templateSchedule":{"activity":[],"endDate":null,"startDate":null}}],"favouriteTemplates":[],"personalSchedule":{"activity":[{"activityId":1,"activityDate":"2026-04-13","startTime":"2026-04-13T11:15:00","endTime":"2026-04-13T11:27:00","title":"AI & Timing Matters","url":"","conferenceName":"CHI 2026","abstractText":"Responsiveness in large language model (LLM) applications is widely assumed to be critical, yet the impact of latency on user behavior and perception of output quality has not been systematically explored. We report a controlled experiment varying time-to-first-token latency (2, 9, 20 seconds) across two taxonomy-driven knowledge task types (Creation and Advice). Log analyses reveal that user interaction behaviors were robust to latency, yet varied by task type: Creation tasks elicited more frequent prompting than Advice tasks. In contrast, participants who experienced 2-second latencies rated the LLM's outputs less thoughtful and useful than those who experienced 9- or 20-second latencies. Participants attributed delays to Al deliberation, though long waits occasionally shifted this interpretation toward frustration or concerns about reliability. Overall, this work demonstrates that latency is not simply a cost to reduce but a tunable design variable with ethical implications. We offer design strategies for enhancing human-LLM interaction.\n","type":"Papers","theme":["Games"]}],"endDate":"2026-04-17T17:00:00","startDate":"2026-04-13T09:00:00"}}}
+{
+  "conference": {
+    "conferenceId": 1,
+    "description": "Conference on Human-Computer Interaction",
+    "endDateTime": "2026-04-17T17:00:00",
+    "fullName": "Conference on Human Factors in Computing Systems",
+    "location": "Barcelona, Spain",
+    "name": "CHI 2026",
+    "programSchedule": {
+      "activity": [
+        {
+          "abstractText": "Video game archaeology is a relatively new field. This can involve studying players through the traces they leave in digital game worlds, though only limited work of this kind exists. Furthermore, the potential of these methods to record ephemeral play experiences for preservation purposes has not been widely explored. We conducted an archaeological survey of five sites in Elden Ring, taking place directly before, during and after the release of a major expansion. We present what is, to our knowledge, the first collaborative autoethnography of an archaeological survey in a video game, reflecting on our recorded footage, notes and data.  Through a diffractive analysis, we demonstrate the value of video game archaeology as a form of hauntological practice that allows for a deeper reflection on the knowledge production process, and in doing so contribute to the development of new interdisciplinary methodologies in HCI, archaeology and games research.",
+          "activityDate": "2026-04-13",
+          "activityId": 2,
+          "conferenceName": "CHI 2026",
+          "endTime": "2026-04-13T12:45:00",
+          "startTime": "2026-04-13T11:15:00",
+          "theme": [
+            "Games"
+          ],
+          "title": "Video Game Archaeology as Hauntological Practice: A Collaborative Autoethnography in Elden Ring Shadow of the Erdtree",
+          "type": "Papers",
+          "url": "https://doi.org/10.1145/3772318.3791526"
+        },
+        {
+          "abstractText": "This paper uses research through game design to explore how we can make video games that invite players to invent their own personal play-practices through making and changing rules. Through a reflective process of designing and playtesting a multiplayer game in which changing rules and parameters is the central mechanic, we have identified how we can create opportunities for players to exert their own creative authority on the structure of their play-practices. As our contribution, we present three design themes which aim to invite player authorship on practices of gameplay: opening up digital rules and parameters, bringing internal rules to the surface, and leaving space for internal goals. We also bring a larger discussion of these design patterns in which we investigate the duality of responsibility and freedom in play when we design for player creativity, and the role of video games as tools to make metagames. ",
+          "activityDate": "2026-04-14",
+          "activityId": 3,
+          "conferenceName": "CHI 2026",
+          "endTime": "2026-04-14T10:30:00",
+          "startTime": "2026-04-14T09:00:00",
+          "theme": [
+            "Games"
+          ],
+          "title": "Player Discretion is Advised: Designing for Rule-Changing Play",
+          "type": "Papers",
+          "url": "https://doi.org/10.1145/3772318.3791736"
+        },
+        {
+          "abstractText": "Haptic feedback has become a common feature in game experiences, yet little is known about how its effects differ between active players and passive spectators. This study investigated how haptic feedback influences user experience and technology acceptance in the context of first-person shooter (FPS) games, particularly by comparing its effects on active players and passive spectators. An experiment with 60 participants tested four conditions defined by two factors: haptic feedback (present vs. absent) and user role (player vs. spectator). The results showed that haptic feedback enhanced the intention to use games in both roles, with a stronger effect among spectators. Players’ intention was primarily driven by perceived enjoyment through a hedonic pathway, whereas spectators responded to both perceived enjoyment and perceived usefulness through both hedonic and eudaimonic pathways. These findings highlight the need for role-sensitive haptic design and validate two pathways of the Haptic-Augmented Game Technology Acceptance Model (HAG-TAM) for gaming experiences.",
+          "activityDate": "2026-04-15",
+          "activityId": 4,
+          "conferenceName": "CHI 2026",
+          "endTime": "2026-04-15T12:45:00",
+          "startTime": "2026-04-15T11:15:00",
+          "theme": [
+            "Games"
+          ],
+          "title": "Effects of Haptic Feedback on Gaming Experiences: A Case Study Comparing Players and Spectators in FPS Games",
+          "type": "Papers",
+          "url": "https://doi.org/10.1145/3772318.3791144"
+        },
+        {
+          "abstractText": "Data visualization is a key part in many videogames as players need it to understand the current game state and react accordingly. While non-diegetic data visualizations in games have been widely studied, diegetic data visualizations have received little attention. In this work, we contribute to the latter by looking into the diegetic visualization used by Fortnite during Chapter 6: Season 4 to show how The Swarm spread over the map. Through an online survey with 80 participants, we explored how players recognized, interpreted, and acted upon this form of diegetic visualization. We found that participants were able to recognize and interpret the swarm areas through the diegetic indicators and that they adjusted their behavior based on them. However, the behavioral response varied based on the current in-game situation. We further reflect on some potential avenues for future research.",
+          "activityDate": "2026-04-16",
+          "activityId": 5,
+          "conferenceName": "CHI 2026",
+          "endTime": "2026-04-16T15:45:00",
+          "startTime": "2026-04-16T14:15:00",
+          "theme": [
+            "Games"
+          ],
+          "title": "How Players Recognize and Interpret Diegetic Visualizations – The Case of Fortnite’s Swarm Visualization",
+          "type": "Posters",
+          "url": "https://doi.org/10.1145/3772363.3799313"
+        },
+        {
+          "abstractText": "Current co-op games keep collaboration virtual even when players are physically co-located in the same room, limiting embodied coordination in the shared space. We introduce MoveTogether, a novel physical co-op gameplay in which two players jointly operate a single, tracked prop, adding a shared physical communication channel on top of visual and audio cues.\r\nTo explore the design space in mixed reality, we conducted a workshop with 10 professional designers, generating a physical co-op design space that encompasses prop and interaction design patterns, and how they relate to affordance and cooperative experience. \r\nIn a within-subjects study of virtual vs. physical co-op experiences (n=16), we observed finer-grained task coordination, fewer collisions, and more strategy-focused communication. Players reported higher collaboration, sense of achievement, enjoyment, and overall preference for physical co-op. This work opens a new design space for co-located play and offers guidance for designing embodied co-op experiences.",
+          "activityDate": "2026-04-17",
+          "activityId": 6,
+          "conferenceName": "CHI 2026",
+          "endTime": "2026-04-17T12:45:00",
+          "startTime": "2026-04-17T11:15:00",
+          "theme": [
+            "Games"
+          ],
+          "title": "MoveTogether: Exploring Physical Co-op Gameplay in Mixed-Reality",
+          "type": "Papers",
+          "url": "https://doi.org/10.1145/3772318.3791957"
+        },
+        {
+          "abstractText": "Enrichment is critical for zoo animal welfare. Commonly used food-based approaches have limitations in terms of sensory diversity, agency, redundancy, time budget, and nutrition. Building on research into agency-based technologies, choice-driven enrichment, and species relevant sensory engagement, we developed an interactive proximity activated scented bubble system for two American black bears (Ursus americanus). This project integrates behavioral intervention with HCI methodology to create animal-controlled olfactory enrichment. Over a three-week deployment, we assessed (1) enrichment potential through system use, behavioral diversity, and habitat use; (2) usership via engagement patterns with the bubbles; (3) sense-making and agency through anticipation behaviors; and (4) human stakeholder perspectives via visitor and staff surveys. Results show the intervention increased target foraging and locomotive behaviors compared to post-feeding baselines, generated rich multi-modal interactions, and received positive stakeholder feedback, illustrating how technology can promote animal agency while supporting zoo welfare and educational missions.",
+          "activityDate": "2026-04-13",
+          "activityId": 7,
+          "conferenceName": "CHI 2026",
+          "endTime": "2026-04-13T12:45:00",
+          "startTime": "2026-04-13T11:15:00",
+          "theme": [
+            "Biology"
+          ],
+          "title": "BearBubbles: Interactive Olfactory Enrichment to Encourage Foraging in Zoo Animals",
+          "type": "Papers",
+          "url": "https://doi.org/10.1145/3772318.3790842"
+        },
+        {
+          "abstractText": "Bio-digital systems that merge microbial life with technology promise new modes of computation, combining biological adaptability with digital precision. Yet realizing this potential symbiotically -- where biological and digital agents co-adapt and co-process -- remains elusive, largely due to the absence of a shared vocabulary bridging biology and computing. Consequently, microbes are often constrained to uni-directional roles, functioning as sensors or actuators rather than as active, computational partners in bio-digital systems. In response, we propose a taxonomy and pathways that articulate and expand the roles of biological and digital entities for synergetic bio-digital computation. Using this taxonomy, we analysed 70 systems across HCI, design, and engineering, identifying how biological mechanisms can be mapped onto computational abstractions. We argue that such mappings enable computationally actionable directions that foster richer and reciprocal relationships in bio-digital systems, supporting regenerative ecologies across time and scale while inspiring new paradigms for computation in HCI.",
+          "activityDate": "2026-04-17",
+          "activityId": 8,
+          "conferenceName": "CHI 2026",
+          "endTime": "2026-04-17T10:30:00",
+          "startTime": "2026-04-17T09:00:00",
+          "theme": [
+            "Biology"
+          ],
+          "title": "Entangled Life and Code: A Computational Design Taxonomy for Synergistic Bio-Digital Systems",
+          "type": "Papers",
+          "url": "https://doi.org/10.1145/3772318.3790657"
+        },
+        {
+          "abstractText": "Plants are rarely positioned as active participants in digital games, serving as decorative elements or passive sensors. We present Plant.play(), a plant–digital game system that positions a living plant as the sole player in a pet-simulation game. Using bioelectrical signals, environmental data, and circadian rhythms, the plant autonomously performs caregiving actions while humans engage as observers. A workshop with five game experts informed the system's design, which was then implemented and deployed in a four-day exhibition. Observational fieldwork and interviews with twelve visitors revealed how people initially sought control, then gradually shifted toward interpreting the plant's slow, unpredictable, and impartial behaviors as meaningful play. Participants formed emotional connections with both the plant and the virtual pet, extending these reflections to their relationships with nonhuman beings. Our findings contribute empirical insights into interpretive engagement with nonhuman actors and offer design considerations for future plant–digital game systems that embrace materiality, perceived agency, and more-than-human perspectives.",
+          "activityDate": "2026-04-14",
+          "activityId": 9,
+          "conferenceName": "CHI 2026",
+          "endTime": "2026-04-14T10:30:00",
+          "startTime": "2026-04-14T09:00:00",
+          "theme": [
+            "Biology"
+          ],
+          "title": "When Plants Play: Rethinking Plant Materiality in Digital Games",
+          "type": "Papers",
+          "url": "https://doi.org/10.1145/3772318.3791373"
+        },
+        {
+          "abstractText": "Research in Human-Computer Interaction (HCI) has shown that caring for others, including both humans (e.g., close friends) and computers (e.g., Tamagotchi), can have a positive effect on people’s wellbeing. However, we know less about the potential role of conversational AI in such settings. In this work, we explore how AI chatbots can support plant care and, in turn, positively influence people’s well-being. We developed a mobile application that allows users to `talk' to their plants via chatbots. We evaluated the application with ten participants and conducted semi-structured interviews based on Seligman’s PERMA model, which identifies pillars of psychological well-being. Our findings suggest positive effects, with participants reflecting on a sense of connection to their plants and corresponding feelings of accomplishment. While our findings suggest that participants were generally positive about the app, they also raised concerns about the diverse preferences and expectations of users regarding interactions with chatbots representing plants.",
+          "activityDate": "2026-04-13",
+          "activityId": 10,
+          "conferenceName": "CHI 2026",
+          "endTime": "2026-04-13T15:45:00",
+          "startTime": "2026-04-13T14:15:00",
+          "theme": [
+            "Biology"
+          ],
+          "title": "PlantWhisperer: Designing Conversational AI to Support Plant Care",
+          "type": "Posters",
+          "url": "https://doi.org/10.1145/3772363.3799270"
+        },
+        {
+          "abstractText": "LeafLink is a plant-based multisensory interaction system designed to support non-verbal emotional expression for individuals with autism. Grounded in more-than-human HCI, alongside sensory design and art therapy, and informed by recent research that explores non-human and multispecies perspectives, this work investigates how plants can act as soft, living mediators that enable calm and inclusive communication. The system utilizes plant-mediated capacitive sensing to capture human-plant touch and proximity, mapping these interaction data to real-time visual, auditory, and textual feedback. This extended abstract presents the design rationale, system workflow, and insights from field research with an autism charity, co-creation workshops, and prototype evaluations with autistic and neurotypical participants. Preliminary findings indicate that plant-based interactive systems can enhance sensory engagement, promote non-verbal expression, and foster shared attention. Opportunities for future work include exploring lightweight adaptive mapping approaches to better interpret plant-mediated interaction patterns, expanding user studies, and developing adaptive multispecies communication environments.",
+          "activityDate": "2026-04-16",
+          "activityId": 11,
+          "conferenceName": "CHI 2026",
+          "endTime": "2026-04-16T15:45:00",
+          "startTime": "2026-04-16T14:15:00",
+          "theme": [
+            "Biology"
+          ],
+          "title": "LeafLink: Designing Plant-Mediated Multisensory Interaction for Non-Verbal Communication",
+          "type": "Posters",
+          "url": "https://doi.org/10.1145/3772363.3798314"
+        }
+      ],
+      "endDate": "2026-04-17T17:00:00",
+      "session": [
+        {
+          "activity": [
+            {
+              "abstractText": "Responsiveness in large language model (LLM) applications is widely assumed to be critical, yet the impact of latency on user behavior and perception of output quality has not been systematically explored. We report a controlled experiment varying time-to-first-token latency (2, 9, 20 seconds) across two taxonomy-driven knowledge task types (Creation and Advice). Log analyses reveal that user interaction behaviors were robust to latency, yet varied by task type: Creation tasks elicited more frequent prompting than Advice tasks. In contrast, participants who experienced 2-second latencies rated the LLM's outputs less thoughtful and useful than those who experienced 9- or 20-second latencies. Participants attributed delays to Al deliberation, though long waits occasionally shifted this interpretation toward frustration or concerns about reliability. Overall, this work demonstrates that latency is not simply a cost to reduce but a tunable design variable with ethical implications. We offer design strategies for enhancing human-LLM interaction.\n",
+              "activityDate": "2026-04-13",
+              "activityId": 1,
+              "conferenceName": "CHI 2026",
+              "endTime": "2026-04-13T11:27:00",
+              "startTime": "2026-04-13T11:15:00",
+              "theme": [
+                "Artificial intelligence"
+              ],
+              "title": "AI & Timing Matters",
+              "type": "Papers",
+              "url": ""
+            }
+          ],
+          "conferenceName": "CHI 2026",
+          "endTime": "12:45:00",
+          "numberTalk": 1,
+          "room": "P1 - Room 129",
+          "sessionDate": "2026-04-13",
+          "sessionId": 1,
+          "speaker": "Swati Mishra",
+          "startTime": "11:15:00",
+          "title": "AI & Timing Matters"
+        }
+      ],
+      "startDate": "2026-04-13T09:00:00"
+    },
+    "shortName": "CHI 2026",
+    "startDateTime": "2026-04-13T09:00:00",
+    "url": "https://chi2026.acm.org/"
+  },
+  "template": [
+    {
+      "conferenceName": "CHI 2026",
+      "description": "test",
+      "templateId": 1,
+      "templateSchedule": null,
+      "templateStatus": null,
+      "templateUrl": null,
+      "theme": "Games",
+      "title": "test",
+      "userEmailAddress": null
+    },
+    {
+      "conferenceName": "CHI 2026",
+      "description": "test2",
+      "templateId": 2,
+      "templateSchedule": {
+        "activity": [],
+        "endDate": null,
+        "startDate": null
+      },
+      "templateStatus": null,
+      "templateUrl": null,
+      "theme": "Games",
+      "title": "test2",
+      "userEmailAddress": null
+    },
+    {
+      "conferenceName": "CHI 2026",
+      "description": "test",
+      "templateId": 3,
+      "templateSchedule": {
+        "activity": [],
+        "endDate": null,
+        "startDate": null
+      },
+      "templateStatus": null,
+      "templateUrl": null,
+      "theme": "Games",
+      "title": "test",
+      "userEmailAddress": null
+    },
+    {
+      "conferenceName": "CHI 2026",
+      "description": "test",
+      "templateId": 4,
+      "templateSchedule": {
+        "activity": [],
+        "endDate": null,
+        "startDate": null
+      },
+      "templateStatus": null,
+      "templateUrl": null,
+      "theme": "Games",
+      "title": "test",
+      "userEmailAddress": null
+    }
+  ],
+  "user": {
+    "emailAddress": "test@example.com",
+    "favouriteTemplates": [],
+    "firstName": "User",
+    "lastName": "LastName",
+    "personalSchedule": {
+      "activity": [
+        {
+          "abstractText": "Responsiveness in large language model (LLM) applications is widely assumed to be critical, yet the impact of latency on user behavior and perception of output quality has not been systematically explored. We report a controlled experiment varying time-to-first-token latency (2, 9, 20 seconds) across two taxonomy-driven knowledge task types (Creation and Advice). Log analyses reveal that user interaction behaviors were robust to latency, yet varied by task type: Creation tasks elicited more frequent prompting than Advice tasks. In contrast, participants who experienced 2-second latencies rated the LLM's outputs less thoughtful and useful than those who experienced 9- or 20-second latencies. Participants attributed delays to Al deliberation, though long waits occasionally shifted this interpretation toward frustration or concerns about reliability. Overall, this work demonstrates that latency is not simply a cost to reduce but a tunable design variable with ethical implications. We offer design strategies for enhancing human-LLM interaction.\n",
+          "activityDate": "2026-04-13",
+          "activityId": 1,
+          "conferenceName": "CHI 2026",
+          "endTime": "2026-04-13T11:27:00",
+          "startTime": "2026-04-13T11:15:00",
+          "theme": [
+            "Games"
+          ],
+          "title": "AI & Timing Matters",
+          "type": "Papers",
+          "url": ""
+        }
+      ],
+      "endDate": "2026-04-17T17:00:00",
+      "startDate": "2026-04-13T09:00:00"
+    },
+    "uploadedTemplates": [
+      {
+        "conferenceName": "CHI 2026",
+        "description": "test",
+        "templateId": 4,
+        "templateSchedule": {
+          "activity": [],
+          "endDate": null,
+          "startDate": null
+        },
+        "templateStatus": null,
+        "templateUrl": null,
+        "theme": "Games",
+        "title": "test",
+        "userEmailAddress": null
+      },
+      {
+        "conferenceName": "CHI 2026",
+        "description": "test",
+        "templateId": 3,
+        "templateSchedule": {
+          "activity": [],
+          "endDate": null,
+          "startDate": null
+        },
+        "templateStatus": null,
+        "templateUrl": null,
+        "theme": "Games",
+        "title": "test",
+        "userEmailAddress": null
+      },
+      {
+        "conferenceName": "CHI 2026",
+        "description": "test",
+        "templateId": 1,
+        "templateSchedule": null,
+        "templateStatus": null,
+        "templateUrl": null,
+        "theme": "Games",
+        "title": "test",
+        "userEmailAddress": null
+      },
+      {
+        "conferenceName": "CHI 2026",
+        "description": "test2",
+        "templateId": 2,
+        "templateSchedule": {
+          "activity": [],
+          "endDate": null,
+          "startDate": null
+        },
+        "templateStatus": null,
+        "templateUrl": null,
+        "theme": "Games",
+        "title": "test2",
+        "userEmailAddress": null
+      }
+    ]
+  }
+}
