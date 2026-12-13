@@ -20,6 +20,7 @@
     <div class="template-info">
       <div class="conference">
         <h2>Conference:</h2>
+
         <button type="button"
                 (click)="templateform.conferenceName = templateform.conferenceName === 'CHI 2026'? '' : 'CHI 2026' "
                 [class]="templateform.conferenceName == 'CHI 2026'? 'active' : ''">CHI 2026
@@ -30,8 +31,12 @@
       <div class="theme">
         <h2>Theme:</h2>
         <button type="button"
+                (click)="templateform.theme = templateform.theme === 'Games'? '' : 'Games' "
+                [class]="templateform.theme == 'Games'? 'active' : ''"> Games
+        </button>
+        <button type="button"
                 (click)="templateform.theme = templateform.theme === 'Biologi' ? '' : 'Biologi'"
-                [class]="templateform.theme === 'Biologi' ? 'active' : ''">Biologi
+                [class]="templateform.theme === 'Biologi' ? 'active' : ''"> Biologi
         </button>
         <p class="required-text">*Required field</p>
       </div>

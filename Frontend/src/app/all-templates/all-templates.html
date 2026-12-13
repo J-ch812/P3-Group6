@@ -24,11 +24,11 @@
 
   <section class="categories">
     <h2>Games</h2>
-
     <!--(click)="$event.stopPropagation()" fortæller Angular at klikket ikke skal sendes videre til det template siden -->
-    <div class="templates">
-      @for (item of templateList(); track $index) {
-        <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
+      <div class="templates">
+        @for (item of getTemplatesByTheme('Games'); track item.templateId) {
+
+          <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
           <div class="template-header">
             <h3>{{ item.title }}</h3>
             <button class="share-button" aria-label="Share" (click)="$event.stopPropagation()">
@@ -121,14 +121,16 @@
     <h2>Biology</h2>
 
     <div class="templates">
+      @for (item of getTemplatesByTheme('Biologi'); track item.templateId) {
+      <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
 
-      <div class="template-rectangle" routerLink="/published-template">
         <div class="template-header">
-          <h3>Human Biology</h3>
+          <h3>{{item.title}}</h3>
           <button class="share-button" aria-label="Share">
             <img src="share-dark.png" alt=""/>
           </button>
         </div>
+
 
         <div class="schedule-preview"></div>
 
@@ -140,6 +142,7 @@
           </button>
         </div>
       </div>
+        }
 
       <div class="template-rectangle" routerLink="/published-template">
         <div class="template-header">
@@ -208,6 +211,8 @@
 
         <img class="horizontal-line" src="horizontal-line.png" alt=""/>
       </div>
-    </div>
-  </section>
+        </div>
+        </section>
+
+
 </div>

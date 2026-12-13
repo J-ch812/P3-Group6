@@ -27,6 +27,7 @@ export interface ConferenceData {
   // Contains the conference program and its sessions.
   programSchedule: {
     session: Session[];
+    activity: any [];
   };
 }
 

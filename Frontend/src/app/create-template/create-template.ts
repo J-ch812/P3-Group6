@@ -31,7 +31,6 @@ export class CreateTemplate implements OnInit {
     this.template.createTemplates(this.templateform).subscribe({
       next: (result) => {
         this.message.set("Template created successfully.");
-
         setTimeout(() => {
           this.router.navigate(['/favorite']);
         }, 4000);
@@ -46,3 +45,4 @@ export class CreateTemplate implements OnInit {
   }
 
 }
+

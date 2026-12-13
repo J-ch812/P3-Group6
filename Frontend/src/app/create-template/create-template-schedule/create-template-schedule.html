@@ -1,5 +1,4 @@
-
-<div class="schedule">
+<div class="schedule" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
   <div class="time-column">
     <div class="time-header">Time</div>
     <div class="time-labels">
@@ -21,104 +20,48 @@
       <div>Thu</div>
       <div>Fri</div>
     </div>
-    <!-- Schedule grid -->
+
     <div class="schedule-grid">
-      <!-- Row 1 -->
-      <div class="schedule-cell">
-        <button class="add-activity" (click)="openAddActivityPopup(0)">+ Add Activity </button> </div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell">
-        <div class="activity">
-          <div class="activity-info">
-            <span class="speaker">Speaker</span>
-            <strong>Activity</strong>
-          </div>
-          <button class="delete-activity">X</button>
-        </div>
-      </div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <!-- Row 2 -->
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <!-- Row 3 -->
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <!-- Row 4 -->
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <!-- Row 5 -->
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <!-- Row 6 -->
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <!-- Row 7 -->
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell">
-        <div class="activity"><div class="activity-info"><span class="speaker">Speaker</span><strong>Activity</strong></div><button class="delete-activity">X</button></div>
-      </div>
-      <!-- Row 8 -->
-      <div class="schedule-cell">
-        <button class="add-activity" (click)="openAddActivityPopup(0)">+ Add Activity </button> </div>
-      <div class="schedule-cell"><button class="add-activity"> + Add Activity</button></div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-      <div class="schedule-cell"><button class="add-activity">+ Add Activity</button></div>
-    </div>
-  </div>
+      @for (slot of selectedActivities; track $index) {
+        <div class="schedule-cell">
+          @if (slot.length === 0) {
+            <button
+              class="add-activity"
+              type="button"
+              (click)="openAddActivityPopup($index)">
+              + Add Activity
+            </button>
+          } @else {
+            @for (activity of slot; track activity.activityId) {
+              <div class="activity small-activity">
+                <div class="activity-info">
+                <span class="speaker">
+               {{ activity.speaker }}
+               </span>
+                  <strong>
+                    {{ activity.title }}
+                  </strong>
+                </div>
+                <button
+                  class="delete-activity"
+                  type="button"
+                  (click)="removeActivity($index, activity.activityId)">
+                  X
+                </button>
+
+              </div>
+                 }
+                }
+              </div>
+              }
+              </div>
+              </div>
 </div>
 
 
 @if (addActivityPopupVisible) {
   <app-add-activity
     (close)="closeAddActivityPopup()"
-
+    (save)="saveActivities($event)"
   />
-}
+ }
