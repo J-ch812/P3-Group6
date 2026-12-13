@@ -129,5 +129,7 @@ app-my-schedule{
   flex: 1;
   min-width: 0;
 }
-
+.template-submenu-item{
+  padding-left: 55px;
+}
 

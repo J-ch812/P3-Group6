@@ -18,7 +18,7 @@ export class Addactivity implements OnInit {
   searchQuery = "";
   loading = false;
   errorMessage = "";
-  selectedActivity: any = null;
+  selectedActivities: any[] = [];
   activities: any[] = [];
 
   constructor(private conference: Conference) {}
@@ -28,14 +28,8 @@ export class Addactivity implements OnInit {
 
     this.conference.getConference().subscribe({
       next: (data) => {
-        const sessions = data.programSchedule.session;
+        this.activities = data.programSchedule.activity??[];
 
-        this.activities = sessions.flatMap((session: any) =>
-          session.activity.map((activity: any) => ({
-            ...activity,
-            speaker: session.speaker
-          }))
-        );
 
         this.loading = false;
       },
@@ -53,9 +47,25 @@ export class Addactivity implements OnInit {
     );
   }
 
-  selectActivity(activity: any): void {
-    this.selectedActivity = activity;
+
+  isSelected(activity: any): boolean {
+    return this.selectedActivities.some(
+    selected=> selected.activity.Id==activity.activityID
+  ) ;
   }
+  toggleActivity(activity:any,checked:boolean):void{
+    if(checked){
+      if(checked){
+        if(!this.isSelected(activity)){
+          this.selectedActivities.push(activity);
+        }
+      } else{
+        this.selectedActivities= this.selectedActivities.filter(
+          selected=> selected.activityId!==activity.activity.id
+        );
+      }
+    }
+}
 
   formatTime(time: string): string {
     return new Date(time).toLocaleTimeString("en-GB", {
@@ -65,8 +75,10 @@ export class Addactivity implements OnInit {
   }
 
   saveActivity(): void {
-   if (this.selectedActivity){
-     this.save.emit(this.selectedActivity);
+   if (this.selectedActivities.length > 0){
+     this.save.emit(this.selectedActivities);
     }
-  }
+
+}
+
 }

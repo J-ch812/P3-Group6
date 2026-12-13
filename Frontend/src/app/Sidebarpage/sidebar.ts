@@ -11,5 +11,8 @@ import { MatIconModule } from '@angular/material/icon';
 
 })
 export class Sidebar{
-
+templatesExpanded=false;
+toggleTemplates() {
+  this.templatesExpanded=!this.templatesExpanded;
+}
 }

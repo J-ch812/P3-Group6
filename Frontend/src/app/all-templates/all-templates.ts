@@ -32,7 +32,14 @@ export class AllTemplates implements OnInit {
     this.template.getAllTemplates().subscribe((result: any) => {
       this.templateList.set(result);
       console.log(result);
-    })
+
+    });
+
+    }
+  getTemplatesByTheme (theme: string){
+    return this.templateList().filter(
+      item => item.theme===theme
+    );
   }
 
   getFavorite() {

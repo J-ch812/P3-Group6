@@ -36,13 +36,13 @@
         @for (activity of filteredActivities; track activity.activityId) {
           <label
             class="activity-option"
-            [class.selected]="selectedActivity?.activityId === activity.activityId"
+            [class.selected]="isSelected(activity)"
           >
             <input
-              type="radio"
+              type="checkbox"
               name="conferenceActivity"
-              [checked]="selectedActivity?.activityId === activity.activityId"
-              (change)="selectActivity(activity)"
+              [checked]="isSelected(activity)"
+              (change)="toggleActivity(activity,$any($event.target).checked)"
             />
 
             <span class="activity-text">
@@ -71,7 +71,7 @@
       <button
         type="button"
         class="save-button"
-        [disabled]="!selectedActivity"
+        [disabled]="selectedActivities.length=== 0"
         (click)="saveActivity()"
       >
         Save change

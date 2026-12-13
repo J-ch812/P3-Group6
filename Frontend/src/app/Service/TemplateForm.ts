@@ -10,4 +10,7 @@ export class TemplateForm {
   description: string = "";
   theme: string = "";
   conferenceName: string = "";
+  templateSchedule:any ={
+    activity:[]
+  };
 }
