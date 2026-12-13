@@ -22,16 +22,6 @@
   object-fit: contain;
 }
 
-.back-button {
-  background: none;
-  border: none;
-  color: #465372;
-  font-size: 24px;
-  cursor: pointer;
-  padding: 0;
-  margin-bottom: 35px;
-}
-
 .time {
   display: flex;
   align-items: center;
@@ -211,6 +201,7 @@ h3 {
   height: auto;
   flex-shrink: 0;
 }
+
 .author-rectangle h4 {
   font-size: 18px;
   font-weight: 400;
@@ -301,6 +292,7 @@ h3 {
   justify-content: center;
   padding: 30px;
 }
+
 .no-comments img {
   width: 294px;
   max-width: 100%;

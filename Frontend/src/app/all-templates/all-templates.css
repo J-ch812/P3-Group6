@@ -1,370 +1,224 @@
 .template-header-buttons {
-
   display: flex;
-
   align-items: center;
-
   justify-content: flex-end;
-
   gap: 35px;
-
   padding: 8px 45px 12px 45px;
-
   background-color: #ffffff;
-
 }
 
 .buttons {
-
   display: flex;
-
   align-items: center;
-
   justify-content: center;
-
   gap: 10px;
-
   background-color: #ffffff;
-
   border: 1px solid #757E89;
-
   border-radius: 20px;
-
   padding: 4px 10px;
-
   color: #757E89;
-
   font-size: 20px;
-
   font-family: Inter, sans-serif;
-
   font-weight: 400;
-
   cursor: pointer;
-
 }
 
 .buttons img {
-
   width: 18px;
-
   height: 17px;
-
   object-fit: contain;
-
 }
 
 .templates-page {
-
   padding: 40px;
-
   font-family: Inter, sans-serif;
-
 }
 
 h1 {
-
   color: black;
-
   font-size: 48px;
-
   font-weight: 700;
-
 }
 
 .categories {
-
   margin-top: 37px;
-
 }
 
 h2 {
-
   color: #292B3B;
-
   font-size: 24px;
-
   font-weight: 700;
-
 }
 
 .templates {
-
   display: flex;
-
   flex-wrap: wrap;
-
   gap: 40px;
-
 }
 
+/* Template cards */
+
 .template-rectangle {
-
   width: 330px;
-
   height: 258px;
-
   background: white;
-
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-
   border-radius: 20px;
-
   overflow: hidden;
-
   display: flex;
-
   flex-direction: column;
-
 }
 
 .choosen-template-rectangle {
-
   width: 330px;
-
   height: 258px;
-
   background: white;
-
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-
   border-radius: 20px;
-
   overflow: hidden;
-
   display: flex;
-
   flex-direction: column;
-
   cursor: pointer;
-
 }
 
+/* Template header */
+
 .template-header {
-
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
-
   padding: 12px;
-
 }
 
 .template-header h3 {
-
   font-size: 20px;
-
   font-weight: 700;
-
   margin: 0;
-
 }
 
 .template-header .share-button {
-
   background: transparent;
-
   border: none;
-
   cursor: pointer;
-
 }
 
 .share-button img {
-
   width: 24px;
-
   height: 24px;
-
   display: flex;
-
 }
 
-/* Schedule preview */
+/* Schedule preview container */
 
 .schedule-preview {
-
   width: 257px;
-
   max-width: 90%;
-
   height: 130px;
-
-  background: white;
-
-  border: 1px solid #757E89;
-
-  border-radius: 20px;
-
   margin: 10px auto;
-
-  padding: 8px;
-
   box-sizing: border-box;
-
-  overflow-y: auto;
-
-  overflow-x: hidden;
-
 }
 
-/* Activities inside schedule preview */
-
-.preview-activity {
-
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 3px;
-
-  padding: 7px 9px;
-
-  margin-bottom: 6px;
-
-  background-color: #168BFF;
-
-  color: white;
-
-  border-radius: 6px;
-
-  font-size: 11px;
-
-  overflow: hidden;
-
+.schedule-preview app-schedule-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.activity-time {
-
-  font-weight: 600;
-
-  white-space: nowrap;
-
-}
-
-.activity-title {
-
-  font-weight: 400;
-
-  overflow: hidden;
-
-  text-overflow: ellipsis;
-
-  white-space: nowrap;
-
-}
-
-.no-activities {
-
-  color: #8A8A8A;
-
-  font-size: 12px;
-
-  text-align: center;
-
-  margin-top: 20px;
-
-}
+/* Template footer */
 
 .template-footer {
-
   background: #313A52;
-
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
-
   padding: 6px 12px;
-
   margin-top: auto;
-
 }
 
 .template-footer button {
-
   background: #465372;
-
   color: #F5F6FA;
-
   border: none;
-
   border-radius: 20px;
-
   font-size: 20px;
-
   padding: 4px 12px;
-
   cursor: pointer;
-
 }
 
 .template-footer .star-button {
-
   background: transparent;
-
   border: none;
-
   cursor: pointer;
-
   padding: 0;
-
 }
 
 .star-button img {
-
   width: 35px;
-
   height: 32px;
-
 }
 
+/* Show more and divider */
+
 .divider {
-
   display: flex;
-
   flex-direction: column;
-
   align-items: center;
-
   gap: 12px;
-
   margin-top: 20px;
-
   margin-bottom: 15px;
-
 }
 
 .arrow-button {
-
   background: transparent;
-
   border: none;
-
   cursor: pointer;
-
   padding: 0;
-
 }
 
 .arrow-button img {
-
   width: 20px;
-
   height: 34px;
-
   object-fit: contain;
-
 }
 
 .horizontal-line {
-
   width: 100%;
-
   height: 3px;
-
 }
 
+/* Responsive layout for mobile devices */
+@media (max-width: 700px) {
+  .templates-page {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .templates {
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .template-rectangle,
+  .choosen-template-rectangle {
+    width: 100%;
+    max-width: 330px;
+  }
+
+  .template-header-buttons {
+    padding: 10px 15px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .buttons {
+    font-size: 16px;
+  }
+
+  .divider {
+    width: 100%;
+  }
+
+}

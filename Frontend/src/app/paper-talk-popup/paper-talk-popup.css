@@ -1,0 +1,83 @@
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: white;
+  width: 90%;
+  max-width: 1165px;
+  max-height: 80vh;
+  border-radius: 20px;
+  overflow-y: auto;
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 40px 40px 0;
+}
+
+.full-page-button {
+  background: none;
+  border: none;
+  color: #465372;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: #465372;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+:host ::ng-deep .paper-talk {
+  background: white !important;
+  padding: 40px;
+  min-height: auto;
+}
+
+:host ::ng-deep .section {
+  border: 1px solid #757E89;
+  border-radius: 20px;
+}
+
+
+@media (max-width: 700px) {
+  .popup-content {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  :host ::ng-deep .paper-talk {
+    padding: 15px;
+  }
+
+  :host ::ng-deep .section {
+    padding: 15px;
+  }
+
+  :host ::ng-deep .back-button {
+    font-size: 16px;
+    margin: 15px;
+  }
+
+  :host ::ng-deep .authors {
+    grid-template-columns: 1fr;
+  }
+}

@@ -152,31 +152,184 @@
       "endDate": "2026-04-17T17:00:00",
       "session": [
         {
+          "sessionId": 1,
+          "title": "Games",
+          "conferenceName": "CHI 2026",
+          "sessionDate": "2026-04-13",
+          "startTime": "11:15:00",
+          "endTime": "12:45:00",
+          "numberTalk": 6,
+          "room": "P1 - Room 129",
+          "speaker": "Swati Mishra",
           "activity": [
             {
-              "abstractText": "Responsiveness in large language model (LLM) applications is widely assumed to be critical, yet the impact of latency on user behavior and perception of output quality has not been systematically explored. We report a controlled experiment varying time-to-first-token latency (2, 9, 20 seconds) across two taxonomy-driven knowledge task types (Creation and Advice). Log analyses reveal that user interaction behaviors were robust to latency, yet varied by task type: Creation tasks elicited more frequent prompting than Advice tasks. In contrast, participants who experienced 2-second latencies rated the LLM's outputs less thoughtful and useful than those who experienced 9- or 20-second latencies. Participants attributed delays to Al deliberation, though long waits occasionally shifted this interpretation toward frustration or concerns about reliability. Overall, this work demonstrates that latency is not simply a cost to reduce but a tunable design variable with ethical implications. We offer design strategies for enhancing human-LLM interaction.\n",
-              "activityDate": "2026-04-13",
               "activityId": 1,
-              "conferenceName": "CHI 2026",
-              "endTime": "2026-04-13T11:27:00",
+              "activityDate": "2026-04-13",
               "startTime": "2026-04-13T11:15:00",
-              "theme": [
-                "Artificial intelligence"
-              ],
-              "title": "AI & Timing Matters",
+              "endTime": "2026-04-13T11:27:00",
+              "title": "Game & Timing Matters",
+              "conferenceName": "CHI 2026",
+              "abstractText": "Responsiveness in large language model (LLM) applications is widely assumed to be critical, yet the impact of latency on user behavior and perception of output quality has not been systematically explored. We report a controlled experiment varying time-to-first-token latency (2, 9, 20 seconds) across two taxonomy-driven knowledge task types (Creation and Advice). Log analyses reveal that user interaction behaviors were robust to latency, yet varied by task type: Creation tasks elicited more frequent prompting than Advice tasks. In contrast, participants who experienced 2-second latencies rated the LLM's outputs less thoughtful and useful than those who experienced 9- or 20-second latencies. Participants attributed delays to Al deliberation, though long waits occasionally shifted this interpretation toward frustration or concerns about reliability. Overall, this work demonstrates that latency is not simply a cost to reduce but a tunable design variable with ethical implications. We offer design strategies for enhancing human-LLM interaction.",
               "type": "Papers",
+              "theme": [
+                "Games"
+              ],
               "url": ""
+            },
+            {
+              "activityId": 2,
+              "activityDate": "2026-04-13",
+              "startTime": "2026-04-13T11:15:00",
+              "endTime": "2026-04-13T12:45:00",
+              "title": "Video Game Archaeology as Hauntological Practice: A Collaborative Autoethnography in Elden Ring Shadow of the Erdtree",
+              "conferenceName": "CHI 2026",
+              "abstractText": "Explores video game archaeology through an archaeological survey of five sites in Elden Ring.",
+              "type": "Papers",
+              "theme": [
+                "Games"
+              ],
+              "url": "https://doi.org/10.1145/3772318.3791526"
+            },
+            {
+              "activityId": 3,
+              "activityDate": "2026-04-14",
+              "startTime": "2026-04-14T09:00:00",
+              "endTime": "2026-04-14T10:30:00",
+              "title": "Player Discretion is Advised: Designing for Rule-Changing Play",
+              "conferenceName": "CHI 2026",
+              "abstractText": "Explores how video games can encourage players to create and change their own rules.",
+              "type": "Papers",
+              "theme": [
+                "Games"
+              ],
+              "url": "https://doi.org/10.1145/3772318.3791736"
+            },
+            {
+              "activityId": 4,
+              "activityDate": "2026-04-15",
+              "startTime": "2026-04-15T11:15:00",
+              "endTime": "2026-04-15T12:45:00",
+              "title": "Effects of Haptic Feedback on Gaming Experiences: A Case Study Comparing Players and Spectators in FPS Games",
+              "conferenceName": "CHI 2026",
+              "abstractText": "Investigates how haptic feedback influences players and spectators in first-person shooter games.",
+              "type": "Papers",
+              "theme": [
+                "Games"
+              ],
+              "url": "https://doi.org/10.1145/3772318.3791144"
+            },
+            {
+              "activityId": 5,
+              "activityDate": "2026-04-16",
+              "startTime": "2026-04-16T14:15:00",
+              "endTime": "2026-04-16T15:45:00",
+              "title": "How Players Recognize and Interpret Diegetic Visualizations – The Case of Fortnite’s Swarm Visualization",
+              "conferenceName": "CHI 2026",
+              "abstractText": "Explores how Fortnite players recognize and interpret in-game visualizations.",
+              "type": "Posters",
+              "theme": [
+                "Games"
+              ],
+              "url": "https://doi.org/10.1145/3772363.3799313"
+            },
+            {
+              "activityId": 6,
+              "activityDate": "2026-04-17",
+              "startTime": "2026-04-17T11:15:00",
+              "endTime": "2026-04-17T12:45:00",
+              "title": "MoveTogether: Exploring Physical Co-op Gameplay in Mixed-Reality",
+              "conferenceName": "CHI 2026",
+              "abstractText": "Explores physical cooperative gameplay and collaboration in mixed reality.",
+              "type": "Papers",
+              "theme": [
+                "Games"
+              ],
+              "url": "https://doi.org/10.1145/3772318.3791957"
             }
-          ],
+          ]
+        },
+        {
+          "sessionId": 2,
+          "title": "Biology",
           "conferenceName": "CHI 2026",
-          "endTime": "12:45:00",
-          "numberTalk": 1,
-          "room": "P1 - Room 129",
           "sessionDate": "2026-04-13",
-          "sessionId": 1,
-          "speaker": "Swati Mishra",
-          "startTime": "11:15:00",
-          "title": "AI & Timing Matters"
+          "startTime": "09:00:00",
+          "endTime": "17:00:00",
+          "numberTalk": 5,
+          "room": null,
+          "speaker": null,
+          "activity": [
+            {
+              "activityId": 7,
+              "activityDate": "2026-04-13",
+              "startTime": "2026-04-13T11:15:00",
+              "endTime": "2026-04-13T12:45:00",
+              "title": "BearBubbles: Interactive Olfactory Enrichment to Encourage Foraging in Zoo Animals",
+              "conferenceName": "CHI 2026",
+              "abstractText": "Investigates interactive scent-based technology to improve animal welfare and encourage foraging.",
+              "type": "Papers",
+              "theme": [
+                "Biology"
+              ],
+              "url": "https://doi.org/10.1145/3772318.3790842"
+            },
+            {
+              "activityId": 8,
+              "activityDate": "2026-04-17",
+              "startTime": "2026-04-17T09:00:00",
+              "endTime": "2026-04-17T10:30:00",
+              "title": "Entangled Life and Code: A Computational Design Taxonomy for Synergistic Bio-Digital Systems",
+              "conferenceName": "CHI 2026",
+              "abstractText": "Explores computational systems that combine biological organisms and digital technologies.",
+              "type": "Papers",
+              "theme": [
+                "Biology"
+              ],
+              "url": "https://doi.org/10.1145/3772318.3790657"
+            },
+            {
+              "activityId": 9,
+              "activityDate": "2026-04-14",
+              "startTime": "2026-04-14T09:00:00",
+              "endTime": "2026-04-14T10:30:00",
+              "title": "When Plants Play: Rethinking Plant Materiality in Digital Games",
+              "conferenceName": "CHI 2026",
+              "abstractText": "Explores how living plants can become active participants in digital games.",
+              "type": "Papers",
+              "theme": [
+                "Biology"
+              ],
+              "url": "https://doi.org/10.1145/3772318.3791373"
+            },
+            {
+              "activityId": 10,
+              "activityDate": "2026-04-13",
+              "startTime": "2026-04-13T14:15:00",
+              "endTime": "2026-04-13T15:45:00",
+              "title": "PlantWhisperer: Designing Conversational AI to Support Plant Care",
+              "conferenceName": "CHI 2026",
+              "abstractText": "Investigates how conversational AI can support plant care and human well-being.",
+              "type": "Posters",
+              "theme": [
+                "Biology"
+              ],
+              "url": "https://doi.org/10.1145/3772363.3799270"
+            },
+            {
+              "activityId": 11,
+              "activityDate": "2026-04-16",
+              "startTime": "2026-04-16T14:15:00",
+              "endTime": "2026-04-16T15:45:00",
+              "title": "LeafLink: Designing Plant-Mediated Multisensory Interaction for Non-Verbal Communication",
+              "conferenceName": "CHI 2026",
+              "abstractText": "Explores plant-based interactive technology to support non-verbal emotional expression.",
+              "type": "Posters",
+              "theme": [
+                "Biology"
+              ],
+              "url": "https://doi.org/10.1145/3772363.3798314"
+            }
+          ]
         }
       ],
       "startDate": "2026-04-13T09:00:00"

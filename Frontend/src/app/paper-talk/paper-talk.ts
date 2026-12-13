@@ -1,42 +1,47 @@
 // Importerer Angular-funktionalitet
-import { Component } from '@angular/core';
+import {Component, Input, OnInit, signal, TemplateRef} from '@angular/core';
+import {ActivatedRoute, RouterLink} from '@angular/router';
+import {DatePipe} from '@angular/common';
+import {PersonalSchedule} from '../Service/PersonalSchedule';
 
-import { PersonalSchedule } from '../Service/PersonalSchedule';
 // Importerer servicen, der henter konferencedata fra backenden.
-import { Conference } from '../Service/conference';
-//bruger du de interfaces, som allerede er lavet i program-page.ts
-import type { Activity, Session } from '../program-page/program-page';
+import {Conference} from '../Service/conference';
 
 @Component({
-  imports: [],
+  imports: [DatePipe],
   selector: 'app-paper-talk',
   styleUrl: './paper-talk.css',
   templateUrl: './paper-talk.html',
 })
 // implements: Klassen skal overholde OnInit-interfacet.
-export class PaperTalk {
+export class PaperTalk implements OnInit {
+  activityList = signal<any[]>([]);
+
 
   // Dependency injection: Angular leverer automatisk Conference-servicen.
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
   //giver adgang til PersonalSchedule.ts
-  constructor(private personalschedule: PersonalSchedule) {
+  constructor(private personalschedule: PersonalSchedule, private route: ActivatedRoute, private conference: Conference) {
   }
 
-currentbg = "import.png"
+  ngOnInit() {
 
+    //henter Activity id
+    this.route.paramMap.subscribe(params => {
+      let id = Number(params.get('id'));
+      this.getActivity(id);
+    })
+  }
+
+  //henter Activities fra backend go gemmer den i signal
+  getActivity(id: number) {
+    this.conference.getActivityById(id).subscribe((result: any) => {
+      this.activityList.set([result]);
+    })
+  }
+
+  currentbg = "import.png"
   isToggled = false;
-
-  activity = {
-    activityId: 1,
-    activityDate: "2026-04-13",
-    startTime: "2026-04-13T11:15:00",
-    endTime: "2026-04-13T11:27:00",
-    title: "AI & Timing Matters",
-    speaker: "Swati Mishra",
-    url: "",
-    conferenceName: "CHI 2026",
-    tag: ["AI"]
-  };
 
   toggleButton(activity: object) {
 

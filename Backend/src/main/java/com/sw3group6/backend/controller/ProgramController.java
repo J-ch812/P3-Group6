@@ -1,11 +1,15 @@
 package com.sw3group6.backend.controller;
 
+import com.sw3group6.backend.model.Activity;
+import com.sw3group6.backend.model.Template;
 import com.sw3group6.backend.repository.Repository;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 import com.sw3group6.backend.model.Conference;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
 
 // Tillader Angular-frontenden at kommunikere med backenden.
 @CrossOrigin(origins = "http://localhost:4200")
@@ -18,6 +22,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 @RequestMapping("/api/v1/")
 public class ProgramController {
 
+    @Autowired
     // Gemmer en reference til Repository, så controlleren
     // kan hente konferencedata.
     // final betyder, at referencen ikke kan ændres efter initialisering.
@@ -38,4 +43,24 @@ public class ProgramController {
         // Returnerer konferencen, som Spring Boot konverterer til JSON.
         return repository.findConference();
     }
+
+    // finder en activty ufra dens id
+    @GetMapping("/Activities/{id}")
+    public Activity getTActivityById(@PathVariable int id) {
+        for (Activity activity : repository.findAllActivities()) {
+            if (activity.getActivityId() == id) {
+                return activity;
+            }
+        }
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+    }
+
+    // get all activty
+    @GetMapping("/Activities")
+    public List<Activity> getAllActivities() {
+
+        //henter metoden findAllActivities() fra repository
+        return repository.findAllActivities();
+    }
+
 }

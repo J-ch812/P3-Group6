@@ -8,9 +8,10 @@ import {ProgramHeader} from '../program-page/program-header/program-header';
 import {SearchBar} from '../program-page/search-bar/search-bar';
 import {Template} from '../Service/template';
 import {TemplateFilter} from './template-filter/template-filter';
+import {SchedulePreview} from './schedule-preview/schedule-preview';
 
 @Component({
-  imports: [RouterLink, ProgramHeader, SearchBar, TemplateFilter],
+  imports: [RouterLink, ProgramHeader, SearchBar, TemplateFilter, SchedulePreview],
   selector: 'app-all-templates',
   styleUrl: './all-templates.css',
   templateUrl: './all-templates.html',

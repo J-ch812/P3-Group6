@@ -39,7 +39,9 @@
                 </button>
               </div>
 
-              <div class="schedule-preview"></div>
+              <div class="schedule-preview">
+                <app-schedule-preview [item]="item"></app-schedule-preview>
+              </div>
 
               <div class="template-footer">
                 <button (click)="$event.stopPropagation()">+ Import</button>
@@ -83,7 +85,9 @@
                 </button>
               </div>
 
-              <div class="schedule-preview"></div>
+              <div class="schedule-preview">
+                <app-schedule-preview [item]="item"></app-schedule-preview>
+              </div>
 
               <div class="template-footer">
                 <button (click)="$event.stopPropagation()">+ Import</button>

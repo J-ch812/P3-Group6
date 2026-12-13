@@ -2,13 +2,11 @@
 package com.sw3group6.backend.repository;
 
 
-import com.sw3group6.backend.model.Conference;
-import com.sw3group6.backend.model.ConferenceJsonData;
-import com.sw3group6.backend.model.Template;
-import com.sw3group6.backend.model.User;
+import com.sw3group6.backend.model.*;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 @org.springframework.stereotype.Repository
@@ -50,6 +48,18 @@ public class Repository {
 
         templates.removeIf(template -> template.getTemplateId() == templateId);
         objectMapper.writeValue(ConferenceJsonfile, data);
+    }
+
+    // henter alle activteterrne fra session
+    public List<Activity> findAllActivities() {
+        ConferenceJsonData data = objectMapper.readValue(ConferenceJsonfile, ConferenceJsonData.class);
+
+        List<Activity> activities = new ArrayList<>();
+
+        for (Session session : data.getConference().getProgramSchedule().getSession()) {
+            activities.addAll(session.getActivity());
+        }
+        return activities;
     }
 
 

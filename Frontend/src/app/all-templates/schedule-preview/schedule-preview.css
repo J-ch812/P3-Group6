@@ -1,0 +1,42 @@
+.mini-schedule {
+  width: 100%;
+  height: 130px;
+  border: 1px solid #757E89;
+  border-radius: 10px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.schedule-header {
+  height: 18px;
+  background: #465372;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  height: calc(100% - 18px);
+}
+
+.schedule-cell {
+  border-right: 1px solid #757E89;
+  border-bottom: 1px solid #757E89;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  gap: 2px;
+  padding: 2px;
+}
+
+.activity {
+  width: 90%;
+  height: 8px;
+  background: #E5EEFF;
+  border: 1px solid #465372;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
