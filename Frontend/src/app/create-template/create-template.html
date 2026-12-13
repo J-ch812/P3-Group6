@@ -30,9 +30,15 @@
       <div class="theme">
         <h2>Theme:</h2>
         <button type="button"
-                (click)="templateform.theme = templateform.theme === 'Biologi' ? '' : 'Biologi'"
-                [class]="templateform.theme === 'Biologi' ? 'active' : ''">Biologi
+                (click)="templateform.theme = templateform.theme === 'Games' ? '' : 'Games'"
+                [class]="templateform.theme === 'Games' ? 'active' : ''">Games
         </button>
+
+        <button type="button"
+                (click)="templateform.theme = templateform.theme === 'Biology' ? '' : 'Biology'"
+                [class]="templateform.theme === 'Biology' ? 'active' : ''">Biology
+        </button>
+
         <p class="required-text">*Required field</p>
       </div>
     </div>

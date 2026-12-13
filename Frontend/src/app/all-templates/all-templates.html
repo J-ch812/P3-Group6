@@ -25,9 +25,10 @@
   <section class="categories">
     <h2>Games</h2>
 
-    <!--(click)="$event.stopPropagation()" fortæller Angular at klikket ikke skal sendes videre til det template siden -->
     <div class="templates">
-      @for (item of templateList(); track $index) {
+
+      <!--(click)="$event.stopPropagation()" fortæller Angular at klikket ikke skal sendes videre til det template siden -->
+      @for (item of filteredGames(); track item.templateid) {
         <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
           <div class="template-header">
             <h3>{{ item.title }}</h3>
@@ -122,6 +123,27 @@
 
     <div class="templates">
 
+      <!--(click)="$event.stopPropagation()" fortæller Angular at klikket ikke skal sendes videre til det template siden -->
+      @for (item of filteredBiology(); track item.templateid) {
+        <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
+          <div class="template-header">
+            <h3>{{ item.title }}</h3>
+            <button class="share-button" aria-label="Share" (click)="$event.stopPropagation()">
+              <img src="share-dark.png" alt=""/>
+            </button>
+          </div>
+
+          <div class="schedule-preview"></div>
+
+          <div class="template-footer">
+            <button (click)="$event.stopPropagation()">+ Import</button>
+            <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()" aria-label="Favorite">
+              <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
+            </button>
+          </div>
+        </div>
+      }
+
       <div class="template-rectangle" routerLink="/published-template">
         <div class="template-header">
           <h3>Human Biology</h3>
@@ -200,7 +222,7 @@
         </div>
       }
 
-      <div class="category-divider">
+      <div class="divider">
 
         <button class="arrow-button" aria-label="Show more templates" (click)="toggleShowMore()">
           <img [src]="currentar" alt=""/>
