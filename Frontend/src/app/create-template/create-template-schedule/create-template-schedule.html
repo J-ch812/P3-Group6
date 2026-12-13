@@ -65,3 +65,12 @@
     (save)="saveActivities($event)"
   />
  }
+@if (addActivityPopupVisible) {
+  <app-add-activity
+    [dayIndex]="selectedDayIndex"
+    [rowIndex]="selectedRowIndex"
+    [excludedIds]="addedActivityIds"
+    (close)="closeAddActivityPopup()"
+    (save)="saveActivities($event)"
+  />
+}

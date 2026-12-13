@@ -1,0 +1,94 @@
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.confirm {
+  width: 460px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  font-family: Inter, sans-serif;
+  color: black;
+}
+
+.confirm h2 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.confirm p {
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+
+.confirm-card {
+  position: relative;
+  padding: 10px 12px 10px 28px;
+  margin-bottom: 16px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.confirm-card strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.confirm-card span:not(.bar) {
+  font-size: 14px;
+}
+
+.confirm-card .bar {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  bottom: 6px;
+  width: 5px;
+  border-radius: 5px;
+}
+
+.confirm-card.shared { background: #FCEBDD; color: #A95717; }
+.confirm-card.shared .bar { background: #FF963E; }
+.confirm-card.conflict { background: #FADDDD; color: #B3262D; }
+.confirm-card.conflict .bar { background: #FF4050; }
+
+.confirm-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.confirm-buttons button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 15px;
+  font-family: Inter, sans-serif;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: white;
+  border: 1px solid #465372;
+  color: #465372;
+}
+
+.add-btn {
+  background: #465372;
+  border: 1px solid #465372;
+  color: white;
+}

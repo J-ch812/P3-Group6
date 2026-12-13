@@ -1,6 +1,7 @@
 import {Component, EventEmitter, Input, Output, OnInit} from "@angular/core";
 import { DatePipe } from "@angular/common";
 import { Conference } from "../Service/conference";
+import { dayIndexFor, mondayOf, rowIndexFor } from "../Service/schedule-slots";
 
 @Component({
   selector: "app-add-activity",
@@ -13,6 +14,12 @@ import { Conference } from "../Service/conference";
 export class Addactivity implements OnInit {
   @Input() initialSelected: any[] = [];
   @Input() maxSelection = 2;
+  // The schedule cell that was clicked (0 = Monday, 0 = first row). null = show all activities
+  @Input() dayIndex: number | null = null;
+  @Input() rowIndex: number | null = null;
+
+  // Activities already added elsewhere in the schedule, so they can't be picked again
+  @Input() excludedIds: number[] = [];
 
   @Output() close = new EventEmitter<void>();
   @Output() save = new EventEmitter<any>();
@@ -25,7 +32,13 @@ export class Addactivity implements OnInit {
 
   constructor(private conference: Conference) {}
 
-  ngOnInit(): void {
+
+  private findSpeaker(activity: any, sessions: any[]): string {
+    const session = sessions.find(s =>
+      (s.activity ?? []).some((a: any) => a.activityId === activity.activityId)
+    );
+    return session?.speaker ?? "";
+  }  ngOnInit(): void {
     this.selectedActivities = [...this.initialSelected];
     this.loading = true;
 
@@ -33,11 +46,27 @@ export class Addactivity implements OnInit {
       next: (data) => {
         const sessions: any[] = data.programSchedule.session ?? [];
 
-        // Tilføjer speaker på hver aktivitet (fra aktiviteten selv eller dens session)
-        this.activities = (data.programSchedule.activity ?? []).map(activity => ({
+        const allActivities = (data.programSchedule.activity ?? []).map(activity => ({
           ...activity,
           speaker: activity.speaker || this.findSpeaker(activity, sessions)
         }));
+
+        // Monday of the conference week
+        const monday = mondayOf(data.startDateTime);
+
+        // Only activities not already added, on the clicked day and time
+        this.activities = allActivities.filter(activity => {
+          if (this.excludedIds.includes(activity.activityId)) {
+            return false;
+          }
+          if (this.dayIndex !== null && dayIndexFor(activity.activityDate, monday) !== this.dayIndex) {
+            return false;
+          }
+          if (this.rowIndex !== null && rowIndexFor(activity.startTime) !== this.rowIndex) {
+            return false;
+          }
+          return true;
+        });
 
         this.loading = false;
       },
@@ -47,13 +76,6 @@ export class Addactivity implements OnInit {
         this.loading = false;
       }
     });
-  }
-
-  private findSpeaker(activity: any, sessions: any[]): string {
-    const session = sessions.find(s =>
-      (s.activity ?? []).some((a: any) => a.activityId === activity.activityId)
-    );
-    return session?.speaker ?? "";
   }
 
   get filteredActivities() {

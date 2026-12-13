@@ -13,6 +13,7 @@
 </div>
 <div class="templates-page">
   <h1>All Templates</h1>
+
   <section class="categories">
     <h2>Games</h2>
     <div class="templates">
@@ -31,13 +32,13 @@
             @if (item.templateSchedule?.activity?.length > 0) {
               @for (activity of item.templateSchedule.activity; track $index) {
                 <div class="preview-activity">
-<span class="activity-time">
-                   {{ activity.startTime?.substring(11, 16) }} -
-  {{ activity.endTime?.substring(11, 16) }}
-</span>
+                  <span class="activity-time">
+                    {{ activity.startTime?.substring(11, 16) }} -
+                    {{ activity.endTime?.substring(11, 16) }}
+                  </span>
                   <span class="activity-title">
-                   {{ activity.title }}
-</span>
+                    {{ activity.title }}
+                  </span>
                 </div>
               }
             } @else {
@@ -53,68 +54,20 @@
             </button>
           </div>
         </div>
+      } @empty {
+        <p class="no-activities">No templates yet.</p>
       }
-      <div class="template-rectangle">
-        <div class="template-header">
-          <h3>Cozy Video Games</h3>
-          <button class="share-button" aria-label="Share">
-            <img src="share-dark.png" alt=""/>
-          </button>
-        </div>
-        <div class="schedule-preview"></div>
-        <div class="template-footer">
-          <button>+ Import</button>
-          <button class="star-button" aria-label="FavoritePage">
-            <img src="star.png" alt=""/>
-          </button>
-        </div>
-      </div>
-      <div class="template-rectangle">
-        <div class="template-header">
-          <h3>Sports Video Games</h3>
-          <button class="share-button" aria-label="Share">
-            <img src="share-dark.png" alt=""/>
-          </button>
-        </div>
-        <div class="schedule-preview"></div>
-        <div class="template-footer">
-          <button>+ Import</button>
-          <button class="star-button" aria-label="FavoritePage">
-            <img src="star.png" alt=""/>
-          </button>
-        </div>
-      </div>
-      @if (showMore) {
-        <div class="template-rectangle">
-          <div class="template-header">
-            <h3>Video Games</h3>
-            <button class="share-button" aria-label="Share">
-              <img src="share-dark.png" alt=""/>
-            </button>
-          </div>
-          <div class="schedule-preview"></div>
-          <div class="template-footer">
-            <button>+ Import</button>
-            <button class="star-button" aria-label="FavoritePage">
-              <img src="star.png" alt=""/>
-            </button>
-          </div>
-        </div>
-      }
-      <div class="divider">
-        <button class="arrow-button"
-                aria-label="Show more templates"
-                (click)="toggleShowMore()">
-          <img [src]="currentar" alt=""/>
-        </button>
-        <img class="horizontal-line" src="horizontal-line.png" alt=""/>
-      </div>
     </div>
   </section>
+
+  <div class="divider">
+    <img class="horizontal-line" src="horizontal-line.png" alt=""/>
+  </div>
+
   <section class="categories">
     <h2>Biology</h2>
     <div class="templates">
-      @for (item of getTemplatesByTheme('Biologi'); track item.templateId) {
+      @for (item of getTemplatesByTheme('Biology'); track item.templateId) {
         <div class="choosen-template-rectangle"
              [routerLink]="['/published-template', item.templateId]">
           <div class="template-header">
@@ -129,13 +82,13 @@
             @if (item.templateSchedule?.activity?.length > 0) {
               @for (activity of item.templateSchedule.activity; track $index) {
                 <div class="preview-activity">
-<span class="activity-time">
-                   {{ activity.startTime?.substring(11, 16) }} -
-  {{ activity.endTime?.substring(11, 16) }}
-</span>
+                  <span class="activity-time">
+                    {{ activity.startTime?.substring(11, 16) }} -
+                    {{ activity.endTime?.substring(11, 16) }}
+                  </span>
                   <span class="activity-title">
-                   {{ activity.title }}
-</span>
+                    {{ activity.title }}
+                  </span>
                 </div>
               }
             } @else {
@@ -145,68 +98,15 @@
           <div class="template-footer">
             <button (click)="$event.stopPropagation()">+ Import</button>
             <button class="star-button"
-                    aria-label="FavoritePage"
+                    aria-label="Favorite"
                     (click)="toggleButton(item); $event.stopPropagation()">
               <img [src]="isFavorite(item.templateId) ? 'star-selected.png' : 'star.png'" alt=""/>
             </button>
           </div>
         </div>
+      } @empty {
+        <p class="no-activities">No templates yet.</p>
       }
-      <div class="template-rectangle" routerLink="/published-template">
-        <div class="template-header">
-          <h3>Genetics and DNA</h3>
-          <button class="share-button" aria-label="Share">
-            <img src="share-dark.png" alt=""/>
-          </button>
-        </div>
-        <div class="schedule-preview"></div>
-        <div class="template-footer">
-          <button>+ Import</button>
-          <button class="star-button" aria-label="FavoritePage">
-            <img src="star.png" alt=""/>
-          </button>
-        </div>
-      </div>
-      <div class="template-rectangle">
-        <div class="template-header">
-          <h3>Marine Biology</h3>
-          <button class="share-button" aria-label="Share">
-            <img src="share-dark.png" alt=""/>
-          </button>
-        </div>
-        <div class="schedule-preview"></div>
-        <div class="template-footer">
-          <button>+ Import</button>
-          <button class="star-button" aria-label="FavoritePage">
-            <img src="star.png" alt=""/>
-          </button>
-        </div>
-      </div>
-      @if (showMore) {
-        <div class="template-rectangle">
-          <div class="template-header">
-            <h3>Neuroscience</h3>
-            <button class="share-button" aria-label="Share">
-              <img src="share-dark.png" alt=""/>
-            </button>
-          </div>
-          <div class="schedule-preview"></div>
-          <div class="template-footer">
-            <button>+ Import</button>
-            <button class="star-button" aria-label="FavoritePage">
-              <img src="star.png" alt=""/>
-            </button>
-          </div>
-        </div>
-      }
-      <div class="category-divider">
-        <button class="arrow-button"
-                aria-label="Show more templates"
-                (click)="toggleShowMore()">
-          <img [src]="currentar" alt=""/>
-        </button>
-        <img class="horizontal-line" src="horizontal-line.png" alt=""/>
-      </div>
     </div>
   </section>
 </div>

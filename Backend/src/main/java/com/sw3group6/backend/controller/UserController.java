@@ -1,12 +1,15 @@
 package com.sw3group6.backend.controller;
 
 import com.sw3group6.backend.model.Activity;
+
+import java.util.List;
 import java.util.Set;
 import com.sw3group6.backend.model.Template;
 import com.sw3group6.backend.model.User;
 import com.sw3group6.backend.repository.Repository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
 
 @CrossOrigin(origins = "http://localhost:4200")
 @RestController
@@ -61,4 +64,13 @@ public class UserController {
         return Repository.saveUser(user);
     }
 
+
+    @GetMapping("/MyPersonalSchedule")
+    public List<Activity> getPersonalSchedule() {
+        User user = Repository.findUser();
+        return user.getPersonalSchedule().getActivity();
+    }
+    
 }
+
+

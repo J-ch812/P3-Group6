@@ -504,3 +504,11 @@
 
 }
 
+.published-schedule .activity {
+  cursor: pointer;
+}
+.published-schedule .activity.added {
+  background: #168BFF;
+  border-color: #168BFF;
+}
+
