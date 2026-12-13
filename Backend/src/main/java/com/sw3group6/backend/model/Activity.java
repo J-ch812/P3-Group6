@@ -22,6 +22,8 @@ public class Activity {
     private String url;
     private String conferenceName;
     private String abstractText;
+    private String speaker;
+    private String slot;
 
     // Gemmer aktivitetens type, fx Paper, Workshop eller Poster.
     // String anvendes, da vi antager, at hver aktivitet kun har én type,

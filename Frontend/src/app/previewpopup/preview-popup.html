@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+
+</body>
+</html>
+<div class="popup-overlay">
+  <div class="preview-popup">
+    <div class="popup-header">
+      <h1>{{ templateTitle }}</h1>
+      <button
+
+        class="close-button"
+
+        type="button"
+
+        (click)="closePopup()">
+
+        ×
+      </button>
+    </div>
+    <div class="popup-legend">
+      <div class="legend-item">
+        <span class="legend-color my-schedule"></span>
+        <span>My Schedule</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color shared-activity"></span>
+        <span>Shared Activities</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color conflict"></span>
+        <span>Conflicts</span>
+      </div>
+    </div>
+    <div class="schedule-container">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>
+

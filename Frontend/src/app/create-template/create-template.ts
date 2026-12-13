@@ -26,8 +26,20 @@ export class CreateTemplate implements OnInit {
 
   message = signal("");
 
+  // Kaldes hver gang en aktivitet tilføjes eller fjernes i skemaet
+  onScheduleChange(activities: any[]) {
+    this.templateform.templateSchedule = {activity: activities};
+  }
+
   onSubmit() {
-    console.log(this.templateform);
+    if (this.templateform.templateSchedule.activity.length === 0) {
+      this.message.set("At least one activity has to be added to the schedule.");
+      setTimeout(() => {
+        this.message.set("");
+      }, 5000);
+      return;
+    }
+
     this.template.createTemplates(this.templateform).subscribe({
       next: (result) => {
         this.message.set("Template created successfully.");
@@ -45,4 +57,3 @@ export class CreateTemplate implements OnInit {
   }
 
 }
-

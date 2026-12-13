@@ -40,12 +40,12 @@
     <div class="template-schedule">
       <h2>Schedule for week 42</h2>
       <p class="required-text">*At least one activity have to be added.</p>
-      <app-create-template-schedule></app-create-template-schedule>
-    </div>
+      <app-create-template-schedule (scheduleChange)="onScheduleChange ($event)"> </app-create-template-schedule>
+      </div>
 
-    <div class="template-buttons">
+<div class="template-buttons">
 
-      <button class="cancel-button" routerLink="/all-templates">Cancel</button>
+      <button type="button" class="cancel-button" routerLink="/all-templates">Cancel</button>
       <button class="upload-button">+ Upload Template</button>
 
     </div>

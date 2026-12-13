@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, OnInit } from "@angular/core";
+import {Component, EventEmitter, Input, Output, OnInit} from "@angular/core";
 import { DatePipe } from "@angular/common";
 import { Conference } from "../Service/conference";
 
@@ -11,9 +11,11 @@ import { Conference } from "../Service/conference";
 })
 
 export class Addactivity implements OnInit {
+  @Input() initialSelected: any[] = [];
+  @Input() maxSelection = 2;
 
   @Output() close = new EventEmitter<void>();
-  @Output() save= new EventEmitter<any>();
+  @Output() save = new EventEmitter<any>();
 
   searchQuery = "";
   loading = false;
@@ -24,12 +26,18 @@ export class Addactivity implements OnInit {
   constructor(private conference: Conference) {}
 
   ngOnInit(): void {
+    this.selectedActivities = [...this.initialSelected];
     this.loading = true;
 
     this.conference.getConference().subscribe({
       next: (data) => {
-        this.activities = data.programSchedule.activity??[];
+        const sessions: any[] = data.programSchedule.session ?? [];
 
+        // Tilføjer speaker på hver aktivitet (fra aktiviteten selv eller dens session)
+        this.activities = (data.programSchedule.activity ?? []).map(activity => ({
+          ...activity,
+          speaker: activity.speaker || this.findSpeaker(activity, sessions)
+        }));
 
         this.loading = false;
       },
@@ -41,31 +49,40 @@ export class Addactivity implements OnInit {
     });
   }
 
+  private findSpeaker(activity: any, sessions: any[]): string {
+    const session = sessions.find(s =>
+      (s.activity ?? []).some((a: any) => a.activityId === activity.activityId)
+    );
+    return session?.speaker ?? "";
+  }
+
   get filteredActivities() {
     return this.activities.filter(activity =>
       activity.title.toLowerCase().includes(this.searchQuery.toLowerCase())
     );
   }
 
-
   isSelected(activity: any): boolean {
     return this.selectedActivities.some(
-    selected=> selected.activity.Id==activity.activityID
-  ) ;
+      selected => selected.activityId === activity.activityId
+    );
   }
-  toggleActivity(activity:any,checked:boolean):void{
-    if(checked){
-      if(checked){
-        if(!this.isSelected(activity)){
-          this.selectedActivities.push(activity);
-        }
-      } else{
-        this.selectedActivities= this.selectedActivities.filter(
-          selected=> selected.activityId!==activity.activity.id
-        );
+
+  get limitReached(): boolean {
+    return this.selectedActivities.length >= this.maxSelection;
+  }
+
+  toggleActivity(activity: any, checked: boolean): void {
+    if (checked) {
+      if (!this.isSelected(activity) && !this.limitReached) {
+        this.selectedActivities = [...this.selectedActivities, activity];
       }
+    } else {
+      this.selectedActivities = this.selectedActivities.filter(
+        selected => selected.activityId !== activity.activityId
+      );
     }
-}
+  }
 
   formatTime(time: string): string {
     return new Date(time).toLocaleTimeString("en-GB", {
@@ -75,10 +92,6 @@ export class Addactivity implements OnInit {
   }
 
   saveActivity(): void {
-   if (this.selectedActivities.length > 0){
-     this.save.emit(this.selectedActivities);
-    }
-
-}
-
+    this.save.emit(this.selectedActivities);
+  }
 }
