@@ -22,4 +22,12 @@ export class PersonalSchedule {
       "http://localhost:8080/api/v1/MyPersonalSchedule"
     );
   }
+
+  //fjerrner en acitivty
+  removeActivity(activityId: number) {
+    return this.http.post<object>(
+      "http://localhost:8080/api/v1/removePersonalActivity",
+      {activityId}
+    );
+  }
 }

@@ -52,11 +52,14 @@
 
             <div class="activity">
               <div class="activity-info">
-                <span class="speaker">{{ activity.speaker }}</span>
                 <strong>{{ activity.title }}</strong>
+                <span class="time">
+                {{ activity.startTime.substring(11, 16) }} - {{ activity.endTime.substring(11, 16) }}
+              </span>
               </div>
 
-              <button class="delete-activity">X</button>
+
+              <button class="delete-activity" (click)="removeActivity(activity)">X</button>
             </div>
 
           }

@@ -71,6 +71,11 @@ export class PersonalSchedulePage implements OnInit {
     return slots;
   }
 
-
+  removeActivity(activity: any) {
+    this.personalSchedule.removeActivity(activity.activityId).subscribe((result: any) => {
+      console.log("Activity clicked:", activity);
+      this.getPersonalSchedule();
+    })
+  }
 }
 

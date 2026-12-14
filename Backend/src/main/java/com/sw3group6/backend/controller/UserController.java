@@ -4,6 +4,7 @@ import com.sw3group6.backend.model.Activity;
 
 import java.util.List;
 import java.util.Set;
+
 import com.sw3group6.backend.model.Template;
 import com.sw3group6.backend.model.User;
 import com.sw3group6.backend.repository.Repository;
@@ -30,19 +31,21 @@ public class UserController {
     public record FavoriteRequest(
             User user,
             Template template
-    ) {}
+    ) {
+    }
 
     @PostMapping("/removeFavorite")
     public User removeFavorite(@RequestBody UserController.RemoveFavoriteRequest request) {
         User user = Repository.findUser();
         user.removeFavorite(request.templateId);
-    return Repository.saveUser(user);
+        return Repository.saveUser(user);
     }
 
     public record RemoveFavoriteRequest(
             User user,
             int templateId
-    ) {}
+    ) {
+    }
 
     // @GetMapping: Definerer et endpoint, der håndterer HTTP GET-anmodninger.
     // GET anvendes, fordi vi ønsker at hente data uden at ændre dem.
@@ -56,12 +59,27 @@ public class UserController {
         return user.getFavouriteTemplates();
     }
 
-    //Import
+    //Activity
     @PostMapping("/importPersonalActivity")
     public User importActivty(@RequestBody Activity activity) {
         User user = Repository.findUser();
         user.getPersonalSchedule().importActivity(activity);
         return Repository.saveUser(user);
+    }
+
+    @PostMapping("/removePersonalActivity")
+    public User removePersonalActivity(@RequestBody UserController.RemoveActivtyRequest request) {
+        User user = Repository.findUser();
+        user.getPersonalSchedule().removeActivity(request.activityId);
+
+        // gemmer og retunere den opadatere bruger
+        return Repository.saveUser(user);
+    }
+
+    public record RemoveActivtyRequest(
+            User user,
+            int activityId
+    ) {
     }
 
 
@@ -70,7 +88,7 @@ public class UserController {
         User user = Repository.findUser();
         return user.getPersonalSchedule().getActivity();
     }
-    
+
 }
 
 
