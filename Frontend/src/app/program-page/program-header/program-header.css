@@ -64,3 +64,35 @@
   color: #000000;
   margin: 0;
 }
+
+/* Responsive header til mindre skærme. */
+@media (max-width: 1000px) {
+
+  .program-header {
+    padding: 15px 10px 12px;
+    gap: 10px;
+  }
+
+  /* Gør konferencelogoet mindre. */
+  .conference-logo {
+    width: 75px;
+    height: 60px;
+    flex-shrink: 0;
+  }
+
+  /* Reducerer afstanden mellem titel og tidszone. */
+  .conference-info {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  /* Gør tidszonen mindre. */
+  .timezone {
+    font-size: 12px;
+  }
+
+  /* Gør programtitlen mindre. */
+  .conference-info h1 {
+    font-size: 22px;
+  }
+}

@@ -35,7 +35,7 @@
   color: var(--grey);
   font-size: 40px;
   width: 40px;
-  height:40px;
+  height: 40px;
   flex-shrink: 0;
 
 }
@@ -71,14 +71,12 @@
 }
 
 
-
-  .chi-logo{
-    width: 39px;
-    height: auto;
-    flex-shrink: 0;
-    margin-right: -14px;
-  }
-
+.chi-logo {
+  width: 39px;
+  height: auto;
+  flex-shrink: 0;
+  margin-right: -14px;
+}
 
 
 nav {
@@ -122,14 +120,82 @@ nav button:hover {
   background-color: var(--light-blue);
 
 }
-:host{
+
+:host {
   display: flex;
 }
-app-my-schedule{
+
+app-my-schedule {
   flex: 1;
   min-width: 0;
 }
-.template-submenu-item{
+
+.template-submenu-item {
   padding-left: 55px;
+}
+
+/* Responsive sidebar til telefoner og mindre skærme. */
+@media (max-width: 1000px) {
+
+  /* Gør sidebaren smallere. */
+  .header {
+    width: 65px;
+    flex-shrink: 0;
+  }
+
+  /* Centrerer logoet. */
+  .logo {
+    justify-content: center;
+    padding: 20px 0;
+    gap: 0;
+    font-size: 0;
+  }
+
+  .logo img {
+    display: none;
+  }
+
+  .logo mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Skjuler profilteksten. */
+  .profile {
+    justify-content: center;
+    font-size: 0;
+    gap: 0;
+    padding: 15px 0;
+  }
+
+  .profile button {
+    display: none;
+  }
+
+  /* Skjuler teksten og centrerer ikonerne. */
+  nav button {
+    justify-content: center;
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+  }
+
+  nav button mat-icon,
+  .profile mat-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .chi-logo {
+    width: 30px;
+    margin-right: 0;
+  }
+
+  .template-submenu-item {
+    padding-left: 0;
+  }
 }
 

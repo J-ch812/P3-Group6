@@ -1,6 +1,6 @@
 import {Routes} from '@angular/router';
 import {ProgramPage} from './program-page/program-page';
-import {Myschedule} from './myschedule/myschedule';
+import {PersonalSchedulePage} from './personal-schedule-page/personal-schedule-page';
 import {AllTemplates} from './all-templates/all-templates';
 import {PaperTalk} from './paper-talk/paper-talk';
 import {PublishedTemplate} from './published-template/published-template';
@@ -13,9 +13,9 @@ import {PaperTalkPopupPage} from './paper-talk-popup-page/paper-talk-popup-page'
 
 
 export const routes: Routes = [
-  {path: '', component: Myschedule},
+  {path: '', component: PersonalSchedulePage},
   {path: 'program', component: ProgramPage},
-  {path: 'my-schedule', component: Myschedule},
+  {path: 'my-schedule', component: PersonalSchedulePage},
   {path: 'all-templates', component: AllTemplates},
   {path: 'paper-talk/:id', component: PaperTalk},
   {path: 'published-template/:id', component: PublishedTemplate},

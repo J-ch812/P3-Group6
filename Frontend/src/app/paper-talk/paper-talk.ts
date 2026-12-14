@@ -20,7 +20,7 @@ export class PaperTalk implements OnInit {
 
   // Dependency injection: Angular leverer automatisk Conference-servicen.
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
-  //giver adgang til PersonalSchedule.ts
+  //giver adgang til PersonalSchedulePage.ts
   constructor(private personalschedule: PersonalSchedule, private route: ActivatedRoute, private conference: Conference) {
   }
 

@@ -1,6 +1,6 @@
-export const SLOT_FIRST_MINUTE = 9 * 60 + 30;
-export const SLOT_LENGTH = 90;
-export const SLOT_ROWS = 8;
+export const SLOT_FIRST_MINUTE = 8 * 60;
+export const SLOT_LENGTH = 30;
+export const SLOT_ROWS = 16;
 
 export function toMinutes(time: string): number {
   const hhmm = time.length > 5 ? time.substring(11, 16) : time;
@@ -10,7 +10,7 @@ export function toMinutes(time: string): number {
 
 // Row (0-7) an activity belongs to. 09:00 -> row 0, 11:15 -> row 1, 14:15 -> row 3
 export function rowIndexFor(startTime: string): number {
-  const row = Math.round((toMinutes(startTime) - SLOT_FIRST_MINUTE) / SLOT_LENGTH);
+  const row = Math.floor((toMinutes(startTime) - SLOT_FIRST_MINUTE) / SLOT_LENGTH);
   return Math.min(Math.max(row, 0), SLOT_ROWS - 1);
 }
 

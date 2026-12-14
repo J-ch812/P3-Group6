@@ -5,10 +5,10 @@ import {Template} from '../Service/template';
 import {Favorite} from '../Service/favorite';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {rowIndexFor} from '../Service/schedule-slots';
-import {Sharedschedulepopup,SharedScheduleItem} from '../SharedSchedulePopup/sharedschedule';
+import {Sharedschedulepopup, SharedScheduleItem} from '../SharedSchedulePopup/sharedschedule';
 
 @Component({
-  imports: [RouterLink,Sharedschedulepopup],
+  imports: [RouterLink, Sharedschedulepopup],
   selector: 'app-published-template',
   styleUrl: './published-template.css',
   templateUrl: './published-template.html',
@@ -17,7 +17,7 @@ export class PublishedTemplate implements OnInit {
   templateList = signal<any[]>([]);
   favoriteList = signal<any[]>([]);
 
-//giver adgang til favorite-page.ts
+//giver adgang til favorite-page.ts ++++
   constructor(private favorite: Favorite, private template: Template, private route: ActivatedRoute,
               private personalSchedule: PersonalSchedule) {
   }
@@ -40,7 +40,7 @@ export class PublishedTemplate implements OnInit {
   }
 
   getScheduleSlots(item: any): any[][] {
-    const slots: any[][] = Array.from({ length: 40 }, () => []);
+    const slots: any[][] = Array.from({length: 40}, () => []);
     const activities = item.templateSchedule?.activity ?? [];
 
     // If the template has no startDate, use the Monday of the earliest activity's week
@@ -152,25 +152,30 @@ export class PublishedTemplate implements OnInit {
       this.favoriteList.set(result);
     })
   }
+
   weekdays: any[] = [];
   timeLabels: string[] = [
     '09:30', '11:00', '12:30', '14:00',
     '15:30', '17:00', '18:30', '20:00'
   ];
+
   get activities(): any[] {
     return this.templateList()[0]?.templateSchedule?.activity ?? [];
   }
+
   activitiesForDay(date: string): any[] {
     return this.activities.filter((activity: any) =>
       activity.activityDate === date
     );
   }
+
   formatDate(date: string): string {
     return new Date(date).toLocaleDateString('en-GB', {
       day: '2-digit',
       month: 'short'
     });
   }
+
   formatTime(time: string): string {
     return time?.slice(0, 5) ?? '';
   }
@@ -181,6 +186,7 @@ export class PublishedTemplate implements OnInit {
     const end = this.toMinutes(activity.endTime);
     return ((end - start) / (8 * 90)) * 100;
   }
+
   private toMinutes(time: string): number {
     const [hours, minutes] = time.split(':').map(Number);
     return hours * 60 + minutes;

@@ -85,3 +85,32 @@
   /* Roterer håndtaget 45 grader. */
   transform: rotate(45deg);
 }
+
+/* Responsive søgefelt til mindre skærme. */
+@media (max-width: 1000px) {
+
+  /* Reducerer afstanden til sidens kanter. */
+  .search-bar {
+    padding: 0 10px 10px;
+  }
+
+  /* Gør søgefeltet og teksten mindre. */
+  .search-bar input {
+    height: 40px;
+    font-size: 14px;
+    padding: 8px 10px 8px 40px;
+  }
+
+  /* Tilpasser søgeikonets placering og størrelse. */
+  .search-icon {
+    left: 23px;
+    top: 11px;
+    width: 12px;
+    height: 12px;
+  }
+
+  /* Gør søgeikonets håndtag mindre. */
+  .search-icon::after {
+    width: 6px;
+  }
+}
