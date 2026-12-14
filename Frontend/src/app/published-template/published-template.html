@@ -1,0 +1,110 @@
+<div class="template-page">
+  <a class="back-button" routerLink="/all-templates">← Back to All Templates</a>
+
+  @for (item of templateList(); track item.templateId) {
+    <div class="template-header">
+      <h1>{{ item.title }}</h1>
+      <p>{{ item.description }}</p>
+    </div>
+    <div class="template-info">
+      <div class="conference">
+
+        Conference: <strong>{{ item.conferenceName }}</strong>
+      </div>
+      <div class="theme">
+
+        Theme: <span class="theme-tag">{{ item.theme }}</span>
+      </div>
+    </div>
+
+    <p class="schedule-hint">
+      Click on an activity to know more about it
+    </p>
+
+    <!-- Read-only schedule -->
+    <div class="schedule published-schedule">
+      <div class="time-column">
+        <div class="time-header">Time</div>
+        <div class="time-labels">
+          <span>08:30</span>
+          <span>09:00</span>
+          <span>09:30</span>
+          <span>10:00</span>
+          <span>10:30</span>
+          <span>11:00</span>
+          <span>11:30</span>
+          <span>12:00</span>
+          <span>12:30</span>
+          <span>13:00</span>
+          <span>13:30</span>
+          <span>14:00</span>
+          <span>14:30</span>
+          <span>15:00</span>
+          <span>15:30</span>
+        </div>
+      </div>
+      <div class="schedule-content">
+        <div class="schedule-header">
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+        </div>
+        <div class="schedule-grid">
+
+          @for (slot of getScheduleSlots(item); track $index) {
+            <div class="schedule-cell">
+
+              @for (activity of slot; track activity.activityId) {
+                <div class="activity" [routerLink]="['/paper-talk-popup', activity.activityId]">
+                  <div class="activity-info">
+                    <strong>{{ activity.title }}</strong>
+
+                    <span class="time">
+                      {{ activity.startTime.substring(11, 16) }} -
+                      {{ activity.endTime.substring(11, 16) }}
+                    </span>
+                  </div>
+                </div>
+              }
+            </div>
+
+          }
+        </div>
+      </div>
+    </div>
+    <div class="template-buttons">
+      <!-- Åbner pop-up'en, hvor templaten sammenlignes med mit skema -->
+      <button aria-label="Import template" (click)="openPopup(item)">
+        <img src="import-template.png" alt="">
+        <span>Import whole template</span>
+      </button>
+      <button (click)="toggleButton(item)" aria-label="Favorite">
+        <img
+
+          [src]="isFavorite(item.templateId) ? 'star-selected.png' : 'star-dark.png'"
+
+          alt="">
+        <span>Save to favorites</span>
+      </button>
+      <button aria-label="Share template">
+        <img src="share-dark.png" alt="">
+        <span>Share template</span>
+      </button>
+    </div>
+
+  }
+
+  <!-- Shared schedule pop-up (kun én, uden for @for) -->
+  @if (selectedTemplate()) {
+    <app-sharedschedulepopup
+      [title]="selectedTemplate()?.title"
+      [sharedBy]="selectedTemplate()?.userEmailAddress ?? ''"
+      [items]="popupItems()"
+      (close)="closePopup()"
+      (addActivity)="addToMySchedule($event)"
+      [templateId]="selectedTemplate()?.templateId"
+    />
+  }
+</div>

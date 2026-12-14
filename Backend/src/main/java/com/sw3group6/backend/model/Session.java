@@ -18,11 +18,13 @@ public class Session {
     private LocalTime startTime;
     private LocalTime endTime;
     private String title;
-    private String description;
     private String speaker;
+    private String room;
     //Conference Id? skal den være connected med conference klassen
     private String conferenceName;
     private int numberTalk;
     private List<Activity> activity; //List to store activities
 
+    // Gemmer lokalet, hvor sessionen finder sted.
+    private String location;
 }

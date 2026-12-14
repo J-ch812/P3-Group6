@@ -25,3 +25,4 @@ public abstract class Schedule {
 //        this.activities = activities;
 //    }
 }
+

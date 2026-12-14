@@ -1,0 +1,73 @@
+<!-- Displays the reusable conference header component. -->
+<app-program-header></app-program-header>
+
+<!-- Receives search input from SearchBar to filter sessions. -->
+<!-- VENTER -- (searchChange) listens for events from SearchBar.
+   onSearchChange() calls the method in ProgramPage.
+   $event contains the user's search query. -->
+<app-search-bar></app-search-bar>
+
+<p class="schedule-hint">Scroll down to view more activities</p>
+
+<div class="schedule">
+  <div class="time-column">
+    <div class="time-header">Time</div>
+    <div class="time-labels">
+      <span>08:30</span>
+      <span>09:00</span>
+      <span>09:30</span>
+      <span>10:00</span>
+      <span>10:30</span>
+      <span>11:00</span>
+      <span>11:30</span>
+      <span>12:00</span>
+      <span>12:30</span>
+      <span>13:00</span>
+      <span>13:30</span>
+      <span>14:00</span>
+      <span>14:30</span>
+      <span>15:00</span>
+      <span>15:30</span>
+    </div>
+  </div>
+  <div class="schedule-content">
+    <!-- Header -->
+    <div class="schedule-header">
+      <div>Mon</div>
+      <div>Tue</div>
+      <div>Wed</div>
+      <div>Thu</div>
+      <div>Fri</div>
+    </div>
+
+    <div class="schedule-grid">
+
+      <!-- laver 40 felter -->
+      @for (slot of getScheduleSlots(); track $index) {
+
+        <div class="schedule-cell">
+
+          <!-- viser aktiviteterne  på den plads de skal være på-->
+          @for (activity of slot; track activity.activityId) {
+
+            <div class="activity">
+              <div class="activity-info">
+                <strong>{{ activity.title }}</strong>
+                <span class="time">
+                {{ activity.startTime.substring(11, 16) }} - {{ activity.endTime.substring(11, 16) }}
+              </span>
+              </div>
+
+
+              <button class="delete-activity" (click)="removeActivity(activity)">X</button>
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+  </div>
+</div>

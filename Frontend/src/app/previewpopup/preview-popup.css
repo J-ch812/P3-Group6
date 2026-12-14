@@ -1,0 +1,147 @@
+.popup-overlay {
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 2000;
+
+  padding: 20px;
+
+  box-sizing: border-box;
+
+}
+
+.preview-popup {
+
+  width: 100%;
+
+  max-width: 1100px;
+
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 30px;
+
+  box-sizing: border-box;
+
+  font-family: Inter, sans-serif;
+
+  color: #465372;
+
+}
+
+.popup-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+
+}
+
+.popup-header h1 {
+
+  font-size: 36px;
+
+  font-weight: 700;
+
+  margin: 0;
+
+  color: #465372;
+
+}
+
+.close-button {
+
+  border: none;
+
+  background: none;
+
+  font-size: 32px;
+
+  color: #465372;
+
+  cursor: pointer;
+
+}
+
+.popup-legend {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 30px;
+
+  margin-bottom: 25px;
+
+  flex-wrap: wrap;
+
+}
+
+.legend-item {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-size: 16px;
+
+  color: #465372;
+
+}
+
+.legend-color {
+
+  width: 14px;
+
+  height: 14px;
+
+  border-radius: 50%;
+
+}
+
+.my-schedule {
+
+  background: #D7EAFC;
+
+}
+
+.shared-activity {
+
+  background: #FF963E;
+
+}
+
+.conflict {
+
+  background: #FF4050;
+
+}
+
+.schedule-container {
+
+  width: 100%;
+
+  overflow-x: auto;
+
+}

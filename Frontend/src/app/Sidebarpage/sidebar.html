@@ -1,7 +1,7 @@
 <header class="header">
   <div class="logo">
     <mat-icon>apps</mat-icon>
-    <img src="sigchilogo.png" alt="SIGCHI logo">
+    <img src="/sigchilogo.png" alt="SIGCHI logo">
     <span>SIGCHI</span>
   </div>
   <div class="profile">
@@ -13,13 +13,16 @@
   </div>
   <nav>
     <button>
-      <img src="chilogo.png" class="chi-logo" alt="Chi logo">
+      <img src="/chilogo.png" class="chi-logo" alt="Chi logo">
       CHI 2026 Home
     </button>
+
+    <!-- Navigerer til Program Page. -->
     <button routerLink="/program">
       <mat-icon>format_list_bulleted</mat-icon>
       Program
     </button>
+
     <button>
       <mat-icon>people:outline</mat-icon>
       Shared to me
@@ -28,10 +31,21 @@
       <mat-icon>event_available</mat-icon>
       My Schedule
     </button>
-    <button>
+    <button (click)="toggleTemplates()">
       <mat-icon>web_asset</mat-icon>
       Templates
     </button>
+    @if (templatesExpanded) {
+      <button class="template-submenu-item" routerLink="/favorite">
+        Personal Templates
+      </button>
+      <button class="template-submenu-item" routerLink="/all-templates">
+        All Templates
+      </button>
+      <button class="template-submenu-item" routerLink="create-template">
+        Create Template
+      </button>
+    }
   </nav>
 </header>
 <router-outlet></router-outlet>

@@ -1,0 +1,81 @@
+<div class="popup-backdrop" (click)="close.emit()">
+
+  <section
+    class="popup"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="add-activity-title"
+    (click)="$event.stopPropagation()"
+  >
+
+    <div class="popup-header">
+      <h1 id="add-activity-title">Add an activity</h1>
+      <p>Choose a conference programme.</p>
+    </div>
+
+    <div class="search-function">
+      <span class="search-icon">⌕</span>
+
+      <input
+        type="search"
+        placeholder="Search a talk by name"
+        aria-label="Search activities by name"
+        [value]="searchQuery"
+        (input)="searchQuery = $any($event.target).value"
+      />
+    </div>
+
+    <div class="activity-list">
+      @if (loading) {
+        <p class="message">Loading conference programme...</p>
+      } @else if (errorMessage) {
+        <p class="message error">{{ errorMessage }}</p>
+      } @else if (filteredActivities.length === 0) {
+        <p class="message">No activities found.</p>
+      } @else {
+        @for (activity of filteredActivities; track activity.activityId) {
+          <label
+            class="activity-option"
+            [class.selected]="isSelected(activity)"
+          >
+            <input
+              type="checkbox"
+              name="conferenceActivity"
+              [checked]="isSelected(activity)"
+              (change)="toggleActivity(activity,$any($event.target).checked)"
+            />
+
+            <span class="activity-text">
+              <strong>{{ activity.title }}</strong>
+              <span>
+                {{ activity.activityDate | date:'EEE, d MMM' }} |
+                {{ formatTime(activity.startTime) }} -
+                {{ formatTime(activity.endTime) }}
+              </span>
+            </span>
+          </label>
+        }
+      }
+    </div>
+
+    <div class="button-container">
+      <button
+        type="button"
+        class="cancel-button"
+        (click)="close.emit()"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="save-button"
+        [disabled]="selectedActivities.length=== 0"
+        (click)="saveActivity()"
+      >
+        Save change
+      </button>
+    </div>
+
+  </section>
+</div>

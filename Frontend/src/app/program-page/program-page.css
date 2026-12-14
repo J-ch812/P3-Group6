@@ -1,0 +1,30 @@
+/* Gør selve Angular-komponenten lige så bred som dens parent. */
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* Udnytter hele den tilgængelige bredde på programsiden. */
+.program-page {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* Centrerer beskeden og skaber afstand omkring den. */
+.no-results {
+  text-align: center;
+  padding: 40px;
+  color: #788291;
+}
+
+/* Styler beskedens overskrift. */
+.no-results h3 {
+  font-size: 18px;
+  font-weight: normal;
+}
+
+/* Styler den forklarende tekst. */
+.no-results p {
+  font-size: 14px;
+}

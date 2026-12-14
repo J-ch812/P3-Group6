@@ -1,0 +1,129 @@
+<!-- Displays the reusable conference header component. -->
+<app-program-header></app-program-header>
+
+<!-- Receives search input from SearchBar to filter sessions. -->
+<!-- VENTER -- (searchChange) listens for events from SearchBar.
+   onSearchChange() calls the method in ProgramPage.
+   $event contains the user's search query. -->
+<app-search-bar></app-search-bar>
+
+<div class="template-header-buttons">
+
+  <app-template-filter
+    [themes]="themes"
+    (themesChange)="onThemesChange($event)">
+  </app-template-filter>
+
+  <button class="buttons" aria-label="Create Templates" routerLink="/create-template">+ Create Template</button>
+
+</div>
+
+
+<div class="templates-page">
+
+  <h1>All Templates</h1>
+
+  @if (selectedThemes.includes('Games') || selectedThemes.length === 0) {
+    <section class="categories">
+      <h2>Games</h2>
+
+      <div class="templates">
+
+        <!--(click)="$event.stopPropagation()" fortæller Angular at klikket ikke skal sendes videre til det template siden -->
+        @for (item of filteredGames(); track item.templateId) {
+          @if ($index < 3 || showMoreGames) {
+            <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
+              <div class="template-header">
+                <h3>{{ item.title }}</h3>
+                <button class="share-button" aria-label="Share" (click)="$event.stopPropagation()">
+                  <img src="share-dark.png" alt=""/>
+                </button>
+              </div>
+
+              <div class="schedule-preview">
+                <app-schedule-preview [item]="item"></app-schedule-preview>
+              </div>
+
+              <div class="template-footer">
+                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Import template">
+                  + Import
+                </button>
+                <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"
+                        aria-label="Favorite">
+                  <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
+                </button>
+              </div>
+            </div>
+          }
+
+        }
+
+        <div class="divider">
+
+          <button class="arrow-button" aria-label="Show more templates" (click)="toggleShowMoreGames()">
+            <img [src]="showMoreGames ? 'arrow-up.png' : 'arrow-down.png'" alt=""/>
+          </button>
+
+          <img class="horizontal-line" src="horizontal-line.png" alt=""/>
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (selectedThemes.includes('Biology') || selectedThemes.length === 0) {
+    <section class="categories">
+
+      <h2>Biology</h2>
+
+      <div class="templates">
+
+        <!--(click)="$event.stopPropagation()" fortæller Angular at klikket ikke skal sendes videre til det template siden -->
+        @for (item of filteredBiology(); track item.templateId) {
+          @if ($index < 3 || showMoreBiolgy) {
+            <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
+              <div class="template-header">
+                <h3>{{ item.title }}</h3>
+                <button class="share-button" aria-label="Share" (click)="$event.stopPropagation()">
+                  <img src="share-dark.png" alt=""/>
+                </button>
+              </div>
+
+              <div class="schedule-preview">
+                <app-schedule-preview [item]="item"></app-schedule-preview>
+              </div>
+
+              <div class="template-footer">
+                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Import template">
+                  + Import
+                </button>
+
+                <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"
+                        aria-label="Favorite">
+                  <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
+                </button>
+              </div>
+            </div>
+          }
+        }
+
+        <div class="divider">
+
+          <button class="arrow-button" aria-label="Show more templates" (click)="toggleShowMoreBiolgy()">
+            <img [src]="showMoreBiolgy ? 'arrow-up.png' : 'arrow-down.png'" alt=""/>
+          </button>
+
+          <img class="horizontal-line" src="horizontal-line.png" alt=""/>
+        </div>
+      </div>
+    </section>
+  }
+  <!-- Shared schedule pop-up (kun én, uden for @for) -->
+  @if (selectedTemplate()) {
+    <app-sharedschedulepopup
+      [title]="selectedTemplate()?.title"
+      [sharedBy]="selectedTemplate()?.userEmailAddress ?? ''"
+      [templateId]="selectedTemplate()?.templateId"
+      (close)="closePopup()"
+    />
+  }
+</div>

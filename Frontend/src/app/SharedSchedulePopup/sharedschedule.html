@@ -1,0 +1,112 @@
+<div class="popup-backdrop" (click)="close.emit()">
+
+  <section
+    class="popup"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shared-schedule-title"
+    (click)="$event.stopPropagation()"
+  >
+
+    <div class="popup-header">
+      <div class="title-row">
+        <h1 id="shared-schedule-title">{{ title }}</h1>
+        <button type="button" class="close-button" aria-label="Close" (click)="close.emit()">X</button>
+      </div>
+      @if (sharedBy) {
+        <p class="shared-by">Shared by: {{ sharedBy }}</p>
+      }
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="legend">
+      <div class="legend-item mine"><span class="dot">●</span> My schedule</div>
+      <div class="legend-item shared"><span class="dot">●</span> Shared activities</div>
+      <div class="legend-item conflict"><span class="dot">●</span> Conflicts</div>
+    </div>
+
+    <div class="hint-row">
+      <p class="hint">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#202124" stroke-width="2"
+             aria-hidden="true">
+          <rect x="3" y="3" width="18" height="12"/>
+          <rect x="7" y="7" width="10" height="7"/>
+          <path d="M12 14 L12 28 L16 24 L19 30 L22 29 L19 23 L25 23 Z"/>
+        </svg>
+        Click an activity to add it to your schedule.
+      </p>
+
+      <button
+        type="button"
+        class="conflict-button"
+        [class.active]="showConflicts"
+        [disabled]="conflictCount === 0"
+        (click)="toggleConflicts()"
+      >
+        {{ showConflicts ? 'Show all' : 'Show conflicts (' + conflictCount + ')' }}
+      </button>
+    </div>
+
+    <div class="schedule">
+
+      <div class="time-column">
+        <div class="time-header">Time</div>
+
+        <div class="time-labels">
+          @for (time of timeSlots; track time) {
+            <span>{{ time }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="schedule-content">
+
+        <div class="schedule-header">
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+        </div>
+
+        <div class="schedule-grid">
+
+          @for (slot of getScheduleSlots(); track $index) {
+            <div class="schedule-cell">
+
+              @for (activity of slot; track activity.activityId) {
+                <div class="activity"
+                     [class.mine]="isImported(activity.activityId)"
+                     [class.shared]="!isImported(activity.activityId) && activity.type === 'shared'"
+                     [class.conflict]="!isImported(activity.activityId) && activity.type === 'conflict'"
+                     [class.dimmed]="showConflicts && activity.type !== 'conflict'"
+                     [class.selected]="isSelected(activity)"
+                     (click)="selectItem(activity)">
+
+                  <div class="activity-info">
+                    <strong>{{ activity.title }}</strong>
+
+                    <span class="time">
+                      {{ activity.startTime }} -
+                      {{ activity.endTime }}
+                    </span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+@if (selectedItem) {
+  <app-sharedactivitypopup
+    [item]="selectedItem"
+    (cancelAdd)="cancelAdd()"
+    (confirmAdd)="importActivity()"
+  />
+}

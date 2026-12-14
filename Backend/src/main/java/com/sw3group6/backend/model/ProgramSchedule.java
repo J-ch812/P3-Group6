@@ -6,40 +6,60 @@ import java.util.List;
 public class ProgramSchedule extends Schedule {
     private List<Session> session; //List to store sessions
 
+    //returnere listen af sessioner i en conference program
+    public List<Session> getSession() {
+        return session;
+    }
+
+    // Tildeler en liste af sessions til konferenceprogrammet.
+    // this.session refererer til klassens instansvariabel,
+    // mens session refererer til metodens parameter.
+    public void setSession(List<Session> session) {
+        this.session = session;
+    }
+
+
+
     //importActivity()
 
 
-    // List<String> allows the user to select multiple tags.
-    public List<Activity> tagFilter(List<String> selectedTags) {
+    // List<String> allows the user to select multiple themes.
+    public List<Activity> themeFilter(List<String> selectedThemes) {
 
-        // Avoids unnecessary filtering when no tags are selected.
-        if (selectedTags.isEmpty()) {
+        // isEmpty(): Checks whether the list contains no elements.
+        // Returns all activities when no themes are selected.
+        if (selectedThemes.isEmpty()) {
             return getActivity();
         }
 
-        // A new list keeps the original activity list unchanged.
+        // Creates a new list to keep the original activity list unchanged.
         List<Activity> filteredActivities = new ArrayList<>();
 
-        // Goes through all activities in the program.
+        // Enhanced for-loop: Iterates through all activities.
         for (Activity currentActivity : getActivity()) {
 
-            // Checks each activity against the selected tags.
-            for (String selectedTag : selectedTags) {
+            // Skips activities without a theme list.
+            // continue: Moves to the next iteration of the loop.
+            if (currentActivity.getTheme() == null) {
+                continue;
+            }
 
-                // contains() makes it easy to check for matching tags.
-                if (currentActivity.getTag().contains(selectedTag)) {
+            // Checks each activity against the selected themes.
+            for (String selectedTheme : selectedThemes) {
 
-                    // add() stores the entire matching activity in the new list
-                    // without changing the original conference program.
+                // contains(): Checks whether the activity has the selected theme.
+                if (currentActivity.getTheme().contains(selectedTheme)) {
+
+                    // add(): Stores the matching activity in the new list.
                     filteredActivities.add(currentActivity);
 
-                    // Prevents the same activity from being added twice.
+                    // break: Exits the inner loop to prevent duplicates.
                     break;
                 }
             }
         }
-        // Returns the activities that match at least one selected tag.
+
+        // Returns activities matching at least one selected theme.
         return filteredActivities;
     }
-
 }

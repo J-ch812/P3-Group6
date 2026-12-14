@@ -1,0 +1,104 @@
+/* Bestemmer dato-navigationens placering og layout. */
+.date-navigation {
+
+  /* Placerer datoknapperne ved siden af hinanden. */
+  display: flex;
+
+  /* Tillader knapperne at fortsætte på næste linje ved pladsmangel. */
+  flex-wrap: wrap;
+
+  /* Giver navigationen en hvid baggrund. */
+  background-color: #ffffff;
+
+  /* Justerer navigationen med headeren og søgefeltet. */
+  padding: 0 45px;
+
+  /* Fjerner udvendig afstand. */
+  margin: 0;
+
+  /* Tilføjer en tynd kant under navigationen. */
+  border-bottom: 1px solid #788291;
+}
+
+/* Bestemmer datoknappernes udseende. */
+.date-navigation button {
+
+  /* Bestemmer knappernes minimumsbredde. */
+  min-width: 140px;
+
+  /* Bestemmer knappernes højde. */
+  height: 44px;
+
+  background-color: transparent;
+
+  /* Fjerner knappernes almindelige kant. */
+  border: none;
+
+  /* Reserverer plads til den blå understregning. */
+  border-bottom: 3px solid transparent;
+
+  padding: 10px 20px;
+
+  font-size: 16px;
+  font-weight: 400;
+  color: #000000;
+
+  /* Ændrer musemarkøren til en hånd. */
+  cursor: pointer;
+}
+
+/* Ændrer tekstfarven, når musen holdes over en knap. */
+.date-navigation button:hover {
+  color: #5279ff;
+}
+
+/* Fremhæver den dato, som brugeren har valgt. */
+.date-navigation button.active {
+
+  /* Giver den valgte dato blå tekst. */
+  color: #5279ff;
+
+  /* Tilføjer en blå understregning. */
+  border-bottom-color: #5279ff;
+}
+
+/* Placerer Gallery og List ved siden af hinanden. */
+.view-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  /* Skubber knapperne mod højre. */
+  margin-left: auto;
+}
+
+/* Styler Gallery- og List-knapperne. */
+.date-navigation .view-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 115px;
+  height: 34px;
+
+  background-color: white;
+  border: 1px solid #435273;
+  border-radius: 25px;
+
+  color: #435273;
+  font-size: 16px;
+  padding: 5px 15px;
+}
+
+/* Fremhæver den valgte visning (List). */
+.date-navigation .selected-view {
+  background-color: #e4ecfc;
+}
+
+/* Bestemmer ikonernes størrelse. */
+.view-button mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}

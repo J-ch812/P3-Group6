@@ -1,0 +1,219 @@
+
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.popup {
+  width: 661px;
+  height: 657px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  transform: scale(0.85);
+  transform-origin: center;
+  box-sizing: border-box;
+  position: relative;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  font-family: Inter, sans-serif;
+}
+
+.popup-header {
+  position: absolute;
+  left: 33px;
+  top: 30px;
+  padding: 10px;
+}
+
+.popup-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: black;
+  margin: 0;
+}
+
+.popup-header p {
+  position: absolute;
+  left: 10px;
+  top: 59px;
+  width: 400px;
+  font-size: 20px;
+  font-weight: 400;
+  color: black;
+  margin: 0;
+}
+
+.search-function {
+  position: absolute;
+  left: 43px;
+  top: 168px;
+  width: 575px;
+  height: 43px;
+  box-sizing: border-box;
+  background: white;
+  border: 1px solid #757E89;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  padding: 7px 17px;
+}
+
+.search-icon {
+  font-size: 25px;
+  color: #757E89;
+}
+
+.search-function input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-family: Inter, sans-serif;
+  font-size: 24px;
+  color: #465372;
+}
+
+.search-function input::placeholder {
+  color: #757E89;
+}
+
+.activity-list {
+  position: absolute;
+  left: 43px;
+  top: 246px;
+  width: 575px;
+  height: 300px;
+  overflow-y: auto;
+}
+
+.activity-option {
+  width: 575px;
+  min-height: 86px;
+  box-sizing: border-box;
+  background: white;
+  border: 1px solid #465372;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 22px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  color: #465372;
+}
+
+.activity-option.selected {
+  background: #F5F6FA;
+  border: 2px solid #465372;
+}
+
+.activity-option input {
+  width: 31px;
+  height: 31px;
+  accent-color: #465372;
+  flex-shrink: 0;
+}
+
+.activity-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.activity-text strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #465372;
+}
+
+.activity-text span {
+  font-size: 14px;
+  font-weight: 400;
+  color: #465372;
+}
+
+.message {
+  color: #465372;
+  font-size: 15px;
+}
+
+.error {
+  color: red;
+}
+
+.button-container {
+  position: absolute;
+  left: 43px;
+  top: 567px;
+  width: 575px;
+  display: flex;
+  gap: 27px;
+}
+
+.button-container button {
+  height: 60px;
+  border-radius: 20px;
+  font-family: Inter, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.cancel-button {
+  width: 274px;
+  flex: none;
+  background: white;
+  color: #465372;
+  border: 1px solid #465372;
+}
+
+.save-button {
+  width: 280px;
+  flex: none;
+  background: #465372;
+  color: #F5F6FA;
+  border: none;
+}
+
+.save-button:disabled {
+
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .popup {
+    width: calc(100vw - 32px);
+    height: min(657px, calc(100vh - 32px));
+  }
+
+  .search-function,
+  .activity-list,
+  .button-container {
+    left: 20px;
+    width: calc(100% - 40px);
+  }
+
+  .activity-option {
+    width: 100%;
+  }
+
+  .button-container {
+    gap: 12px;
+  }
+
+  .button-container button {
+    width: 50%;
+    font-size: 18px;
+  }
+
+  .activity-text strong {
+    font-size: 13px;
+  }
+}

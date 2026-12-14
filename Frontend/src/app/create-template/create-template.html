@@ -1,0 +1,60 @@
+<div class="create-template-page">
+
+  <h1>Create Template</h1>
+
+  <form (ngSubmit)="onSubmit()">
+
+    <div class="template-title">
+      <label for="title">Title:</label>
+      <input id="title" type="text" placeholder="Enter title" [(ngModel)]="templateform.title" name="title">
+      <p class="required-text">*Required field</p>
+    </div>
+
+    <div class="template-description">
+      <label for="description">Description:</label>
+      <input id="description" type="text" placeholder="Enter description" [(ngModel)]="templateform.description"
+             name="description">
+      <p class="required-text">*Required field</p>
+    </div>
+
+    <div class="template-info">
+      <div class="conference">
+        <h2>Conference:</h2>
+        <button type="button"
+                (click)="templateform.conferenceName = templateform.conferenceName === 'CHI 2026'? '' : 'CHI 2026' "
+                [class]="templateform.conferenceName == 'CHI 2026'? 'active' : ''">CHI 2026
+        </button>
+        <p class="required-text">*Required field</p>
+      </div>
+
+      <div class="theme">
+        <h2>Theme:</h2>
+        <button type="button"
+                (click)="templateform.theme = templateform.theme === 'Biology' ? '' : 'Biology'"
+                [class]="templateform.theme === 'Biology' ? 'active' : ''">Biology
+        </button>
+        <button type="button"
+                (click)="templateform.theme = templateform.theme === 'Games' ? '' : 'Games'"
+                [class]="templateform.theme === 'Games' ? 'active' : ''">Games
+        </button>
+        <p class="required-text">*Required field</p>
+      </div>
+    </div>
+
+    <div class="template-schedule">
+      <h2>Schedule for week 16</h2>
+      <p class="required-text">*At least one activity have to be added.</p>
+      <app-create-template-schedule (scheduleChange)="onScheduleChange ($event)"></app-create-template-schedule>
+    </div>
+
+    <div class="template-buttons">
+
+      <button type="button" class="cancel-button" routerLink="/all-templates">Cancel</button>
+      <button class="upload-button">+ Upload Template</button>
+
+    </div>
+  </form>
+  @if (message()) {
+    <app-notification-popup [message]="message()"></app-notification-popup>
+  }
+</div>
