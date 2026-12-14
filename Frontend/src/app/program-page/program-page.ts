@@ -33,16 +33,23 @@ export interface Activity {
 // Definerer strukturen for en session modtaget fra backenden.
 export interface Session {
   sessionId: number;
-  sessionDate: string;
-  startTime: string;
-  endTime: string;
+
+  // | null: Tillader både en string og værdien null.
+  // En session kan indeholde aktiviteter på forskellige datoer.
+  sessionDate: string | null;
+  startTime: string | null;
+  endTime: string | null;
+
   title: string;
   room: string;
   speaker: string;
   conferenceName: string;
   numberTalk: number;
 
-  // Activity[]: Et array med Activity-objekter, der tilhører sessionen.
+  // Modtager sessionens lokale fra backenden.
+  location: string;
+
+  // Indeholder alle aktiviteter, der tilhører sessionen.
   activity: Activity[];
 }
 
@@ -81,11 +88,16 @@ export class ProgramPage implements OnInit {
   // En tom string betyder, at alle konferencens datoer vises (Index).
   selectedDate: string = '';
 
+  // Bestemmer, om konflikter skal fremhæves.
+  // false: Konflikter fremhæves ikke som standard.
+  showConflicts: boolean = false;
+
   // Gemmer det, brugeren skriver i søgefeltet.
   searchQuery: string = '';
 
   // Gemmer alle sessioner modtaget fra backenden.
   sessions: Session[] = [];
+
 
   // Dependency injection: Angular leverer automatisk Conference-servicen.
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
@@ -104,6 +116,10 @@ export class ProgramPage implements OnInit {
       // Gemmer alle konferencens sessioner.
       this.sessions = data.programSchedule.session;
 
+      // Tester, om konferencedata og sessioner modtages.
+      console.log('Conference:', data);
+      console.log('Sessions:', this.sessions);
+
       // Genererer konferencens datoer ud fra start- og slutdatoen.
       this.generateConferenceDays(
         data.startDateTime,
@@ -115,6 +131,7 @@ export class ProgramPage implements OnInit {
 
       // Indlæser aktivitetstyperne fra konferencens data.
       this.loadActivityTypes();
+
     });
   }
 
@@ -220,6 +237,79 @@ export class ProgramPage implements OnInit {
     this.selectedDate = date;
   }
 
+  // Modtager knappens tilstand fra DateNavigation.
+  // Opdaterer, om konflikter skal vises i programmet.
+  onConflictsChange(showConflicts: boolean): void {
+    this.showConflicts = showConflicts;
+
+      // Tester, om knappens tilstand modtages.
+      console.log(this.showConflicts);
+
+      // Tester, hvilke aktiviteter der har konflikter.
+      console.log(this.getConflictingActivityIds());
+    }
+
+
+  //Vores aktiviteter er lige nu opdelt i sessioner
+  //Ved at samle dem i ét array kan vi nemmere sammenligne aktiviteter på tværs af sessioner.
+  // Samler alle konferencens aktiviteter i ét array.
+  getAllActivities(): Activity[] {
+
+    // Opretter et tomt array til aktiviteterne.
+    const activities: Activity[] = [];
+
+    // Gennemgår alle konferencens sessioner.
+    for (const session of this.sessions) {
+
+      // Gennemgår aktiviteterne i den aktuelle session.
+      for (const activity of session.activity) {
+
+        // push(): Tilføjer aktiviteten til arrayet.
+        activities.push(activity);
+      }
+    }
+
+    // Returnerer alle konferencens aktiviteter.
+    return activities;
+  }
+
+
+  // Finder ID'er på aktiviteter, der overlapper hinanden.
+  getConflictingActivityIds(): number[] {
+
+    const activities = this.getAllActivities();
+
+    // Gemmer ID'er på aktiviteter med konflikter.
+    const conflictingIds: number[] = [];
+
+    // Gennemgår alle aktiviteter.
+    for (const activity of activities) {
+
+      // Sammenligner aktiviteten med de øvrige aktiviteter.
+      for (const otherActivity of activities) {
+
+        // Sikrer, at aktiviteten ikke sammenlignes med sig selv.
+        if (activity.activityId !== otherActivity.activityId) {
+
+          // Undersøger, om aktiviteterne overlapper på samme dato.
+          if (activity.activityDate === otherActivity.activityDate &&
+            activity.startTime < otherActivity.endTime &&
+            otherActivity.startTime < activity.endTime) {
+
+            // Gemmer ID'et på aktiviteten med en konflikt.
+            conflictingIds.push(activity.activityId);
+
+            // break: Stopper den indre løkke,
+            // da aktiviteten allerede har en konflikt.
+            break;
+          }
+        }
+      }
+    }
+
+    return conflictingIds;
+  }
+
 
   // Modtager og gemmer de valgte aktivitetstyper fra TemplateFilter.
   onTypesChange(types: string[]): void {
@@ -233,128 +323,132 @@ export class ProgramPage implements OnInit {
   }
 
 
-  // Undersøger, om en session indeholder mindst ét af de valgte temaer.
-  // boolean: Metoden returnerer enten true eller false.
-  matchesSelectedThemes(session: Session): boolean {
-
-    // length: Angiver antallet af elementer i arrayet.
-    // ===: Sammenligner både værdi og datatype.
-    if (this.selectedThemes.length === 0) {
-
-      // Hvis ingen temaer er valgt, skal sessionen ikke filtreres fra.
-      return true;
-    }
-
-    // Gennemgår alle aktiviteter i sessionen.
-    for (const activity of session.activity) {
-
-      // Kontrollerer, at aktiviteten har et tema-array.
-      if (activity.theme != null) {
-
-        // Gennemgår alle temaer, som brugeren har valgt.
-        for (const theme of this.selectedThemes) {
-
-          // Undersøger, om aktiviteten indeholder det valgte tema.
-          if (activity.theme.includes(theme)) {
-
-            // Afslutter metoden, når et match er fundet.
-            return true;
-          }
-        }
-      }
-    }
-
-    // Returnerer false, hvis ingen af temaerne matcher.
-    return false;
-  }
-
-  // Undersøger, om en session indeholder en aktivitet,
-  // der matcher både de valgte typer og temaer.
-  matchesSelectedTypesAndThemes(session: Session): boolean {
-
-    // Hvis ingen filtre er valgt, vises alle sessioner.
-    if (this.selectedTypes.length === 0 &&
-      this.selectedThemes.length === 0) {
-      return true;
-    }
-
-    // Gennemgår alle aktiviteter i sessionen.
-    for (const activity of session.activity) {
-
-      // Undersøger, om aktivitetens type matcher.
-      let matchesType = false;
-
-      if (this.selectedTypes.length === 0 ||
-        this.selectedTypes.includes(activity.type)) {
-        matchesType = true;
-      }
-
-      // Undersøger, om aktivitetens tema matcher.
-      let matchesTheme = false;
-
-      if (this.selectedThemes.length === 0) {
-        matchesTheme = true;
-      } else if (activity.theme) {
-
-        for (const theme of this.selectedThemes) {
-          if (activity.theme.includes(theme)) {
-            matchesTheme = true;
-            break;
-          }
-        }
-      }
-
-      // &&: Begge betingelser skal være sande.
-      if (matchesType && matchesTheme) {
-        return true;
-      }
-    }
-
-    // Ingen aktiviteter matcher begge filtre.
-    return false;
-  }
-
-
-  // Returnerer sessioner, der matcher søgning, dato og temaer.
-  // get: En getter gør det muligt at tilgå resultatet som en property.
+  // Returnerer sessioner med aktiviteter, der matcher brugerens valg.
+  // get: Gør det muligt at tilgå resultatet som en property.
   get filteredSessions(): Session[] {
 
-    // trim(): Fjerner mellemrum i starten og slutningen af teksten.
-    // toLowerCase(): Konverterer teksten til små bogstaver.
-    // Dette gør søgningen uafhængig af store og små bogstaver.
+    // Fjerner mellemrum og konverterer søgningen til små bogstaver.
     const query = this.searchQuery.trim().toLowerCase();
 
-    // Opretter et tomt array til de matchende sessioner.
+    // Gemmer de sessioner, der matcher filtreringen.
     const result: Session[] = [];
 
     // Gennemgår alle konferencens sessioner.
     for (const session of this.sessions) {
 
-      // Undersøger, om søgningen matcher titel, taler eller beskrivelse.
-      // includes(): Kontrollerer, om teksten indeholder søgeordet.
-      // ||: Logisk OR. Mindst én betingelse skal være true.
-      const matchesSearch =
-        session.title.toLowerCase().includes(query) ||
-        session.speaker.toLowerCase().includes(query);
+      // Gemmer de matchende aktiviteter i den aktuelle session.
+      const matchingActivities: Activity[] = [];
 
-      // Undersøger, om Index er valgt, eller om datoerne matcher.
-      const matchesDate =
-        this.selectedDate === '' ||
-        session.sessionDate === this.selectedDate;
+      // Gennemgår alle aktiviteter i sessionen.
+      for (const activity of session.activity) {
 
-      // Undersøger, om sessionen matcher de valgte typer og temaer.
-      const matchesFilters = this.matchesSelectedTypesAndThemes(session);
+        // Undersøger, om aktivitetens eller sessionens titel
+        // Undersøger, om aktiviteten matcher brugerens søgning.
+        let matchesSearch = false;
 
-      // &&: Logisk AND. Alle tre betingelser skal være true.
-      if (matchesSearch && matchesDate && matchesFilters) {
+// En tom søgning betyder, at alle aktiviteter accepteres.
+        if (query === '') {
+          matchesSearch = true;
 
-        // Tilføjer den matchende session til resultatet.
-        result.push(session);
+        } else {
+
+          // Undersøger, om sessionens titel matcher søgningen.
+          if (session.title != null &&
+            session.title.toLowerCase().includes(query)) {
+            matchesSearch = true;
+          }
+
+          // Undersøger, om aktivitetens titel matcher søgningen.
+          if (activity.title != null &&
+            activity.title.toLowerCase().includes(query)) {
+            matchesSearch = true;
+          }
+
+          // Undersøger, om aktivitetens abstract matcher søgningen.
+          if (activity.abstractText != null &&
+            activity.abstractText.toLowerCase().includes(query)) {
+            matchesSearch = true;
+          }
+
+          // Undersøger, om sessionens taler matcher søgningen.
+          if (session.speaker != null &&
+            session.speaker.toLowerCase().includes(query)) {
+            matchesSearch = true;
+          }
+        }
+
+        // Filtrerer efter aktivitetens dato frem for sessionens dato.
+        const matchesDate =
+          this.selectedDate === '' ||
+          activity.activityDate === this.selectedDate;
+
+        // Undersøger, om aktivitetens type matcher.
+        const matchesType =
+          this.selectedTypes.length === 0 ||
+          this.selectedTypes.includes(activity.type);
+
+        // Undersøger, om aktivitetens tema matcher.
+        let matchesTheme = false;
+
+        // Hvis ingen temaer er valgt, accepteres alle temaer.
+        if (this.selectedThemes.length === 0) {
+          matchesTheme = true;
+
+        } else if (activity.theme != null) {
+
+          // Gennemgår brugerens valgte temaer.
+          for (const theme of this.selectedThemes) {
+
+            // includes(): Undersøger, om temaet findes i arrayet.
+            if (activity.theme.includes(theme)) {
+              matchesTheme = true;
+
+              // break: Afslutter løkken, når et match er fundet.
+              break;
+            }
+          }
+        }
+
+        // &&: Alle betingelser skal være true.
+        if (matchesSearch && matchesDate &&
+          matchesType && matchesTheme) {
+
+          // Tilføjer den matchende aktivitet.
+          matchingActivities.push(activity);
+        }
+      }
+
+      // Viser kun sessioner med mindst én matchende aktivitet.
+      if (matchingActivities.length > 0) {
+
+        // sort(): Sorterer aktiviteterne efter deres starttidspunkt.
+        // function: Angiver, hvordan to aktiviteter sammenlignes.
+        matchingActivities.sort(function(firstActivity, secondActivity) {
+
+          // -1: Første aktivitet placeres før den anden.
+          if (firstActivity.startTime < secondActivity.startTime) {
+            return -1;
+
+            // 1: Første aktivitet placeres efter den anden.
+          } else if (firstActivity.startTime > secondActivity.startTime) {
+            return 1;
+
+            // 0: Aktiviteterne starter på samme tidspunkt.
+          } else {
+            return 0;
+          }
+        });
+
+        // Opretter en kopi af sessionen med de sorterede aktiviteter.
+        // ...session: Kopierer alle sessionens eksisterende properties.
+        result.push({
+          ...session,
+          activity: matchingActivities
+        });
       }
     }
 
-    // Returnerer alle sessioner, der matcher filtrene.
-    // Det oprindelige array this.sessions ændres ikke.
+    // Returnerer de filtrerede og sorterede sessioner.
     return result;
   }
 }

@@ -23,7 +23,7 @@ public class User {
     private Set<Template> favouriteTemplates  = new HashSet<>(); //IDK
     private PersonalSchedule personalSchedule = new PersonalSchedule();
 
-
+    
     public void addFavorite(Template template){
         favouriteTemplates.add(template);
     }

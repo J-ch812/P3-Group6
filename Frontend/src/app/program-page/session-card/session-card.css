@@ -1,126 +1,272 @@
-/* Indeholder sessionen og dens aktiviteter. */
+/* Skaber afstand omkring sessionen. */
 .session-card {
   padding: 20px 30px;
   margin-bottom: 20px;
 }
 
-/* Skaber afstand mellem sessionens information og aktiviteterne. */
-.session-info {
-  margin-bottom: 25px;
+/* Styler datoen over sessionskortet. */
+.session-date {
+  font-size: 18px;
+  font-weight: normal;
+  margin: 0 0 20px;
 }
 
-/* Styler sessionens tidspunkt. */
+/* Placerer tidspunktet og sessionskortet ved siden af hinanden. */
+.session-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* Viser sessionens tidspunkt til venstre for kortet. */
 .session-time {
-  font-size: 14px;
+  width: 130px;
+  flex-shrink: 0;
+  font-size: 12px;
   color: #788291;
+}
+
+/* Det store hvide sessionskort. */
+.session-container {
+  flex: 1;
+  min-width: 0;
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Placerer sessionens informationer og knap på samme linje. */
+.session-header {
+  display: flex;
+  align-items: center;
+  padding: 20px 30px 20px 0;
+  gap: 25px;
+}
+
+/* Den blå markering i venstre side af sessionskortet. */
+.session-indicator {
+  background-color: #2066c3;
+  width: 8px;
+  height: 85px;
+  border-radius: 0 8px 8px 0;
+  flex-shrink: 0;
+}
+
+/* Udfylder den resterende plads i sessionens header. */
+.session-info {
+  flex: 1;
 }
 
 /* Styler sessionens titel. */
 .session-info h3 {
   font-size: 18px;
   font-weight: normal;
-  margin: 10px 0;
+  margin: 0 0 12px;
 }
 
-/* Styler sessionens taler. */
-.session-speaker {
-  font-size: 14px;
-  color: #435273;
+/* Styler antallet af aktiviteter. */
+.session-items {
+  font-size: 13px;
+  color: #788291;
 }
 
-/* Styler sessionens beskrivelse. */
+/* Styler sessionens taler og beskrivelse. */
+.session-speaker,
 .session-description {
-  font-size: 14px;
-  color: #666666;
+  font-size: 13px;
+  color: #435273;
+  margin: 8px 0;
+}
+
+/* Adskiller sessionens header fra dens aktiviteter. */
+.activity-list {
+  border-top: 1px dashed #d5dbe3;
+  padding: 15px 30px 25px;
 }
 
 /* Skaber afstand mellem aktiviteterne. */
-.activity-list {
-  margin-top: 20px;
-}
-
-/* Placerer tidspunktet og aktivitetskortet ved siden af hinanden. */
 .activity-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  margin-bottom: 30px;
+  margin-bottom: 15px;
 }
 
-/* Styler tidspunktet til venstre for aktivitetskortet. */
+/* Viser aktivitetens tidspunkt over aktivitetskortet. */
 .activity-time {
-  width: 130px;
   font-size: 12px;
-  color: #788291;
-  padding-top: 10px;
-
-  /* Forhindrer tidspunktets område i at blive mindre. */
-  flex-shrink: 0;
+  margin-bottom: 10px;
 }
 
-/* Styler det enkelte aktivitetskort. */
+/* Det mindre aktivitetskort inde i sessionskortet. */
 .activity-card {
   display: flex;
   align-items: center;
-  background-color: white;
+  gap: 15px;
+  border: 1px solid #e1e6ef;
   border-radius: 20px;
-  min-height: 110px;
-
-  /* Gør, at kortet udfylder den resterende plads. */
-  flex: 1;
-
-  /* Tilføjer en diskret skygge omkring kortet. */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  padding: 12px 20px;
 }
 
-/* Den blå markering i venstre side af aktivitetskortet. */
-.activity-indicator {
-  background-color: #2066c3;
-  width: 8px;
-  height: 75px;
-  border-radius: 0 8px 8px 0;
-  flex-shrink: 0;
-}
-
-/* Skaber afstand omkring aktivitetens information. */
+/* Giver aktivitetens informationer den resterende plads. */
 .activity-info {
-  padding: 18px 25px;
+  flex: 1;
 }
 
 /* Styler aktivitetens titel. */
 .activity-info h3 {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: normal;
-  margin: 0 0 12px;
+  margin: 8px 0;
 }
 
-/* Placerer aktivitetens temaer ved siden af hinanden. */
+/* Placerer type og temaer ved siden af hinanden. */
 .activity-themes {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 10px;
 }
 
-/* Styler hvert tema som en afrundet etiket. */
+/* Styler type og temaer som afrundede etiketter. */
 .theme-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   background-color: #e9edf3;
-  color: #272938;
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: 20px;
-  font-size: 13px;
+  font-size: 12px;
+}
+
+/* Den lille blå cirkel ved aktivitetens type. */
+.type-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #2066c3;
+  border-radius: 50%;
 }
 
 /* Styler aktivitetens taler. */
 .activity-speaker {
   font-size: 13px;
   color: #435273;
-  margin: 10px 0 0;
+  margin: 5px 0;
 }
 
-/* Styler datoen over sessionens information. */
-.session-date {
+/* Styler knapperne med de tre lodrette prikker. */
+.more-button {
+  background: none;
+  border: none;
+  font-size: 30px;
+  color: #78828e;
+  cursor: pointer;
+}
+
+/* Ændrer farven, når musen holdes over knappen. */
+.more-button:hover {
+  color: #333333;
+}
+
+/* Placerer lokationsikonet og lokationen ved siden af hinanden. */
+.session-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  /* Adskiller lokationen fra resten af sessionskortet. */
+  border-left: 1px dashed #d5dbe3;
+
+  /* Skaber afstand omkring lokationen. */
+  padding-left: 25px;
+  min-height: 85px;
+  min-width: 140px;
+
+  font-size: 13px;
+  color: #435273;
+}
+
+/* Bestemmer størrelsen på lokationsikonet. */
+.location-icon {
   font-size: 18px;
+}
+
+/* Placerer ikonerne ved siden af hinanden. */
+.activity-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Bestemmer ikonernes størrelse og lysegrå farve. */
+.activity-icons svg {
+  width: 22px;
+  height: 22px;
+  color: #d1d5df;
+}
+
+/* Bestemmer størrelse og farve på sessionens ur-ikon. */
+.session-clock {
+  width: 22px;
+  height: 22px;
+  color: #788291;
+  flex-shrink: 0;
+}
+
+/* Styler aktivitetens individuelle dato. */
+.activity-date {
+  font-size: 13px;
   font-weight: normal;
-  margin: 0 0 20px;
+  color: #435273;
+  margin-bottom: 5px;
+}
+
+/* Forhindrer lange aktivitetstitler i at skubbe kortet ud. */
+.activity-info {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Viser, at deaktiverede knapper endnu ikke kan anvendes. */
+.more-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* Bestemmer størrelsen på ikonet med de tre prikker. */
+.more-button svg {
+  width: 24px;
+  height: 30px;
+  display: block;
+  color: #78828e;
+}
+
+/* Forhindrer knappen i at blive klemt sammen. */
+.more-button {
+  flex-shrink: 0;
+  padding: 4px;
+}
+
+/* Tilpasser lokationsikonets størrelse til Figma. */
+.location-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #d1d5df;
+}
+
+/* Reducerer afstanden mellem sessionskortene. */
+.session-card {
+  padding: 15px 30px;
+  margin-bottom: 5px;
+}
+
+/* Placerer aktivitetstyper og antal aktiviteter på samme linje. */
+.session-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Fremhæver aktiviteter med overlappende tidspunkter. */
+.activity-conflict {
+  border: 2px solid #dc2626;
+  background-color: #fff1f1;
 }
