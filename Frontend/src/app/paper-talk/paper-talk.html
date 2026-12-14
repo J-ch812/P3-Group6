@@ -16,7 +16,7 @@
 
         <div class="time">
           <button class="icon-button" (click)="toggleButton(item)" aria-label="Import activity">
-            <img [src]="currentbg" alt="">
+            <img [src]="isImported(item.activityId)? 'import-selected.png': 'import.png'" alt=""/>
           </button>
           <span>12 min</span>
         </div>
@@ -52,7 +52,7 @@
 
         <div class="session-icons">
           <button class="icon-button" (click)="toggleButton(item)" aria-label="Import activity">
-            <img [src]="currentbg" alt="">
+            <img [src]="isImported(item.activityId)? 'import-selected.png': 'import.png'" alt=""/>
           </button>
           <button class="icon-button" aria-label="More options">:</button>
         </div>
@@ -78,61 +78,20 @@
 
       <div class="authors">
 
-        <div class="author-rectangle">
-          <img src="Author.png" class="author-icon" alt="">
+        @for (author of item.authors; track $index) {
 
-          <div class="author-info">
-            <h4>Felicia Fang-Yi Tan</h4>
+          <div class="author-rectangle">
+            <img src="Author.png" class="author-icon" alt="">
 
-            <p>New York University
-              <span>| United States, New York, New York</span>
-            </p>
+            <div class="author-info">
+              <h4>{{ author.name }}n</h4>
 
-            <span>Engineering</span>
+              <p>{{ author.university }}
+                <span>| {{ author.location }}</span>
+              </p>
+            </div>
           </div>
-        </div>
-
-        <div class="author-rectangle">
-          <img src="Author.png" class="author-icon" alt=""/>
-
-          <div class="author-info">
-            <h4>Moritz Alexander Messerschmidt</h4>
-
-            <p>National University of Singapore
-              <span>| Singapore, Augmented</span>
-            </p>
-
-            <span>Engineering</span>
-          </div>
-        </div>
-
-        <div class="author-rectangle">
-          <img src="Author.png" class="author-icon" alt=""/>
-
-          <div class="author-info">
-            <h4>Wen Yin</h4>
-
-            <p>New York University
-              <span>| United States, New York, New York</span>
-            </p>
-
-            <span>Engineering</span>
-          </div>
-        </div>
-
-        <div class="author-rectangle">
-          <img src="Author.png" class="author-icon" alt=""/>
-
-          <div class="author-info">
-            <h4>Oded Nov</h4>
-
-            <p>New York University
-              <span>| United States, New York, New York</span>
-            </p>
-
-            <span>Engineering</span>
-          </div>
-        </div>
+        }
       </div>
     </div>
 

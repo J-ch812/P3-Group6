@@ -1,11 +1,14 @@
 {
   "conference": {
     "conferenceId": 1,
-    "description": "Conference on Human-Computer Interaction",
+    "startDateTime": "2026-04-13T09:00:00",
     "endDateTime": "2026-04-17T17:00:00",
+    "name": "CHI 2026",
+    "description": "Conference on Human-Computer Interaction",
+    "url": null,
+    "shortName": "CHI 2026",
     "fullName": "Conference on Human Factors in Computing Systems",
     "location": "Barcelona, Spain",
-    "name": "CHI 2026",
     "programSchedule": {
       "activity": [
         {
@@ -17,8 +20,18 @@
           "url": null,
           "conferenceName": "CHI 2026",
           "abstractText": "Responsiveness in large language model (LLM) applications is widely assumed to be critical, yet the impact of latency on user behavior and perception of output quality has not been systematically explored. We report a controlled experiment varying time-to-first-token latency (2, 9, 20 seconds) across two taxonomy-driven knowledge task types (Creation and Advice). Log analyses reveal that user interaction behaviors were robust to latency, yet varied by task type: Creation tasks elicited more frequent prompting than Advice tasks. In contrast, participants who experienced 2-second latencies rated the LLM's outputs less thoughtful and useful than those who experienced 9- or 20-second latencies. Participants attributed delays to Al deliberation, though long waits occasionally shifted this interpretation toward frustration or concerns about reliability. Overall, this work demonstrates that latency is not simply a cost to reduce but a tunable design variable with ethical implications. We offer design strategies for enhancing human-LLM interaction.",
-          "speaker": null,
-          "slot": null,
+          "authors": [
+            {
+              "name": "Emily Carter",
+              "university": "New York University",
+              "location": "New York, United States"
+            },
+            {
+              "name": "Daniel Lee",
+              "university": "National University of Singapore",
+              "location": "Singapore"
+            }
+          ],
           "type": "Papers",
           "theme": [
             "Games"
@@ -33,8 +46,18 @@
           "url": null,
           "conferenceName": "CHI 2026",
           "abstractText": "Explores video game archaeology through an archaeological survey of five sites in Elden Ring.",
-          "speaker": null,
-          "slot": null,
+          "authors": [
+            {
+              "name": "Oliver Bennett",
+              "university": "University of Sheffield",
+              "location": "Sheffield, United Kingdom"
+            },
+            {
+              "name": "Sofia Martin",
+              "university": "University of Barcelona",
+              "location": "Barcelona, Spain"
+            }
+          ],
           "type": "Papers",
           "theme": [
             "Games"
@@ -49,8 +72,18 @@
           "url": null,
           "conferenceName": "CHI 2026",
           "abstractText": "Explores how video games can encourage players to create and change their own rules.",
-          "speaker": null,
-          "slot": null,
+          "authors": [
+            {
+              "name": "Emma Wilson",
+              "university": "Aalborg University",
+              "location": "Copenhagen, Denmark"
+            },
+            {
+              "name": "Lucas Anderson",
+              "university": "University of Toronto",
+              "location": "Toronto, Canada"
+            }
+          ],
           "type": "Papers",
           "theme": [
             "Games"
@@ -65,8 +98,23 @@
           "url": null,
           "conferenceName": "CHI 2026",
           "abstractText": "Investigates how haptic feedback influences players and spectators in first-person shooter games.",
-          "speaker": null,
-          "slot": null,
+          "authors": [
+            {
+              "name": "Minji Park",
+              "university": "Seoul National University",
+              "location": "Seoul, South Korea"
+            },
+            {
+              "name": "James Miller",
+              "university": "University of California",
+              "location": "California, United States"
+            },
+            {
+              "name": "Hannah Fischer",
+              "university": "Technical University of Munich",
+              "location": "Munich, Germany"
+            }
+          ],
           "type": "Papers",
           "theme": [
             "Games"
@@ -81,8 +129,18 @@
           "url": null,
           "conferenceName": "CHI 2026",
           "abstractText": "Explores how Fortnite players recognize and interpret in-game visualizations.",
-          "speaker": null,
-          "slot": null,
+          "authors": [
+            {
+              "name": "Noah Thompson",
+              "university": "University of Edinburgh",
+              "location": "Edinburgh, United Kingdom"
+            },
+            {
+              "name": "Yuna Kim",
+              "university": "Yonsei University",
+              "location": "Seoul, South Korea"
+            }
+          ],
           "type": "Posters",
           "theme": [
             "Games"
@@ -97,8 +155,18 @@
           "url": null,
           "conferenceName": "CHI 2026",
           "abstractText": "Explores physical cooperative gameplay and collaboration in mixed reality.",
-          "speaker": null,
-          "slot": null,
+          "authors": [
+            {
+              "name": "Isabella Rossi",
+              "university": "University of Milan",
+              "location": "Milan, Italy"
+            },
+            {
+              "name": "Ethan Brown",
+              "university": "University of Melbourne",
+              "location": "Melbourne, Australia"
+            }
+          ],
           "type": "Papers",
           "theme": [
             "Games"
@@ -113,8 +181,18 @@
           "url": null,
           "conferenceName": "CHI 2026",
           "abstractText": "Investigates interactive scent-based technology to improve animal welfare and encourage foraging.",
-          "speaker": null,
-          "slot": null,
+          "authors": [
+            {
+              "name": "Amelia Scott",
+              "university": "University of Oxford",
+              "location": "Oxford, United Kingdom"
+            },
+            {
+              "name": "William Jensen",
+              "university": "University of Copenhagen",
+              "location": "Copenhagen, Denmark"
+            }
+          ],
           "type": "Papers",
           "theme": [
             "Biology"
@@ -129,8 +207,18 @@
           "url": null,
           "conferenceName": "CHI 2026",
           "abstractText": "Explores computational systems that combine biological organisms and digital technologies.",
-          "speaker": null,
-          "slot": null,
+          "authors": [
+            {
+              "name": "Maya Patel",
+              "university": "Stanford University",
+              "location": "California, United States"
+            },
+            {
+              "name": "Leo Dubois",
+              "university": "Sorbonne University",
+              "location": "Paris, France"
+            }
+          ],
           "type": "Papers",
           "theme": [
             "Biology"
@@ -145,8 +233,18 @@
           "url": null,
           "conferenceName": "CHI 2026",
           "abstractText": "Explores how living plants can become active participants in digital games.",
-          "speaker": null,
-          "slot": null,
+          "authors": [
+            {
+              "name": "Chloe Williams",
+              "university": "University of Amsterdam",
+              "location": "Amsterdam, Netherlands"
+            },
+            {
+              "name": "Akira Tanaka",
+              "university": "University of Tokyo",
+              "location": "Tokyo, Japan"
+            }
+          ],
           "type": "Papers",
           "theme": [
             "Biology"
@@ -161,8 +259,18 @@
           "url": null,
           "conferenceName": "CHI 2026",
           "abstractText": "Investigates how conversational AI can support plant care and human well-being.",
-          "speaker": null,
-          "slot": null,
+          "authors": [
+            {
+              "name": "Aisha Ahmed",
+              "university": "University College London",
+              "location": "London, United Kingdom"
+            },
+            {
+              "name": "Benjamin Clark",
+              "university": "University of Sydney",
+              "location": "Sydney, Australia"
+            }
+          ],
           "type": "Posters",
           "theme": [
             "Biology"
@@ -177,8 +285,18 @@
           "url": null,
           "conferenceName": "CHI 2026",
           "abstractText": "Explores plant-based interactive technology to support non-verbal emotional expression.",
-          "speaker": null,
-          "slot": null,
+          "authors": [
+            {
+              "name": "Lina Hansen",
+              "university": "Aarhus University",
+              "location": "Aarhus, Denmark"
+            },
+            {
+              "name": "Alexander Schmidt",
+              "university": "University of Berlin",
+              "location": "Berlin, Germany"
+            }
+          ],
           "type": "Posters",
           "theme": [
             "Biology"
@@ -206,9 +324,19 @@
               "title": "Game & Timing Matters",
               "url": null,
               "conferenceName": "CHI 2026",
-              "abstractText": "Responsiveness in large language model (LLM) applications is widely assumed to be critical, yet the impact of latency on user behavior and perception of output quality has not been systematically explored. We report a controlled experiment varying time-to-first-token latency (2, 9, 20 seconds) across two taxonomy-driven knowledge task types (Creation and Advice). Log analyses reveal that user interaction behaviors were robust to latency, yet varied by task type: Creation tasks elicited more frequent prompting than Advice tasks. In contrast, participants who experienced 2-second latencies rated the LLM's outputs less thoughtful and useful than those who experienced 9- or 20-second latencies. Participants attributed delays to Al deliberation, though long waits occasionally shifted their interpretation toward frustration or concerns about reliability. Overall, this work demonstrates that latency is not simply a cost to reduce but a tunable design variable with ethical implications. We offer design strategies for enhancing human-LLM interaction.",
-              "speaker": null,
-              "slot": null,
+              "abstractText": "Responsiveness in large language model (LLM) applications is widely assumed to be critical, yet the impact of latency on user behavior and perception of output quality has not been systematically explored. We report a controlled experiment varying time-to-first-token latency (2, 9, 20 seconds) across two taxonomy-driven knowledge task types (Creation and Advice). Log analyses reveal that user interaction behaviors were robust to latency, yet varied by task type: Creation tasks elicited more frequent prompting than Advice tasks. In contrast, participants who experienced 2-second latencies rated the LLM's outputs less thoughtful and useful than those who experienced 9- or 20-second latencies. Participants attributed delays to Al deliberation, though long waits occasionally shifted this interpretation toward frustration or concerns about reliability. Overall, this work demonstrates that latency is not simply a cost to reduce but a tunable design variable with ethical implications. We offer design strategies for enhancing human-LLM interaction.",
+              "authors": [
+                {
+                  "name": "Emily Carter",
+                  "university": "New York University",
+                  "location": "New York, United States"
+                },
+                {
+                  "name": "Daniel Lee",
+                  "university": "National University of Singapore",
+                  "location": "Singapore"
+                }
+              ],
               "type": "Papers",
               "theme": [
                 "Games"
@@ -223,8 +351,18 @@
               "url": null,
               "conferenceName": "CHI 2026",
               "abstractText": "Explores video game archaeology through an archaeological survey of five sites in Elden Ring.",
-              "speaker": null,
-              "slot": null,
+              "authors": [
+                {
+                  "name": "Oliver Bennett",
+                  "university": "University of Sheffield",
+                  "location": "Sheffield, United Kingdom"
+                },
+                {
+                  "name": "Sofia Martin",
+                  "university": "University of Barcelona",
+                  "location": "Barcelona, Spain"
+                }
+              ],
               "type": "Papers",
               "theme": [
                 "Games"
@@ -239,8 +377,18 @@
               "url": null,
               "conferenceName": "CHI 2026",
               "abstractText": "Explores how video games can encourage players to create and change their own rules.",
-              "speaker": null,
-              "slot": null,
+              "authors": [
+                {
+                  "name": "Emma Wilson",
+                  "university": "Aalborg University",
+                  "location": "Copenhagen, Denmark"
+                },
+                {
+                  "name": "Lucas Anderson",
+                  "university": "University of Toronto",
+                  "location": "Toronto, Canada"
+                }
+              ],
               "type": "Papers",
               "theme": [
                 "Games"
@@ -255,8 +403,23 @@
               "url": null,
               "conferenceName": "CHI 2026",
               "abstractText": "Investigates how haptic feedback influences players and spectators in first-person shooter games.",
-              "speaker": null,
-              "slot": null,
+              "authors": [
+                {
+                  "name": "Minji Park",
+                  "university": "Seoul National University",
+                  "location": "Seoul, South Korea"
+                },
+                {
+                  "name": "James Miller",
+                  "university": "University of California",
+                  "location": "California, United States"
+                },
+                {
+                  "name": "Hannah Fischer",
+                  "university": "Technical University of Munich",
+                  "location": "Munich, Germany"
+                }
+              ],
               "type": "Papers",
               "theme": [
                 "Games"
@@ -271,8 +434,18 @@
               "url": null,
               "conferenceName": "CHI 2026",
               "abstractText": "Explores how Fortnite players recognize and interpret in-game visualizations.",
-              "speaker": null,
-              "slot": null,
+              "authors": [
+                {
+                  "name": "Noah Thompson",
+                  "university": "University of Edinburgh",
+                  "location": "Edinburgh, United Kingdom"
+                },
+                {
+                  "name": "Yuna Kim",
+                  "university": "Yonsei University",
+                  "location": "Seoul, South Korea"
+                }
+              ],
               "type": "Posters",
               "theme": [
                 "Games"
@@ -287,8 +460,18 @@
               "url": null,
               "conferenceName": "CHI 2026",
               "abstractText": "Explores physical cooperative gameplay and collaboration in mixed reality.",
-              "speaker": null,
-              "slot": null,
+              "authors": [
+                {
+                  "name": "Isabella Rossi",
+                  "university": "University of Milan",
+                  "location": "Milan, Italy"
+                },
+                {
+                  "name": "Ethan Brown",
+                  "university": "University of Melbourne",
+                  "location": "Melbourne, Australia"
+                }
+              ],
               "type": "Papers",
               "theme": [
                 "Games"
@@ -317,8 +500,18 @@
               "url": null,
               "conferenceName": "CHI 2026",
               "abstractText": "Investigates interactive scent-based technology to improve animal welfare and encourage foraging.",
-              "speaker": null,
-              "slot": null,
+              "authors": [
+                {
+                  "name": "Amelia Scott",
+                  "university": "University of Oxford",
+                  "location": "Oxford, United Kingdom"
+                },
+                {
+                  "name": "William Jensen",
+                  "university": "University of Copenhagen",
+                  "location": "Copenhagen, Denmark"
+                }
+              ],
               "type": "Papers",
               "theme": [
                 "Biology"
@@ -333,8 +526,18 @@
               "url": null,
               "conferenceName": "CHI 2026",
               "abstractText": "Explores computational systems that combine biological organisms and digital technologies.",
-              "speaker": null,
-              "slot": null,
+              "authors": [
+                {
+                  "name": "Maya Patel",
+                  "university": "Stanford University",
+                  "location": "California, United States"
+                },
+                {
+                  "name": "Leo Dubois",
+                  "university": "Sorbonne University",
+                  "location": "Paris, France"
+                }
+              ],
               "type": "Papers",
               "theme": [
                 "Biology"
@@ -349,8 +552,18 @@
               "url": null,
               "conferenceName": "CHI 2026",
               "abstractText": "Explores how living plants can become active participants in digital games.",
-              "speaker": null,
-              "slot": null,
+              "authors": [
+                {
+                  "name": "Chloe Williams",
+                  "university": "University of Amsterdam",
+                  "location": "Amsterdam, Netherlands"
+                },
+                {
+                  "name": "Akira Tanaka",
+                  "university": "University of Tokyo",
+                  "location": "Tokyo, Japan"
+                }
+              ],
               "type": "Papers",
               "theme": [
                 "Biology"
@@ -365,8 +578,18 @@
               "url": null,
               "conferenceName": "CHI 2026",
               "abstractText": "Investigates how conversational AI can support plant care and human well-being.",
-              "speaker": null,
-              "slot": null,
+              "authors": [
+                {
+                  "name": "Aisha Ahmed",
+                  "university": "University College London",
+                  "location": "London, United Kingdom"
+                },
+                {
+                  "name": "Benjamin Clark",
+                  "university": "University of Sydney",
+                  "location": "Sydney, Australia"
+                }
+              ],
               "type": "Posters",
               "theme": [
                 "Biology"
@@ -381,8 +604,18 @@
               "url": null,
               "conferenceName": "CHI 2026",
               "abstractText": "Explores plant-based interactive technology to support non-verbal emotional expression.",
-              "speaker": null,
-              "slot": null,
+              "authors": [
+                {
+                  "name": "Lina Hansen",
+                  "university": "Aarhus University",
+                  "location": "Aarhus, Denmark"
+                },
+                {
+                  "name": "Alexander Schmidt",
+                  "university": "University of Berlin",
+                  "location": "Berlin, Germany"
+                }
+              ],
               "type": "Posters",
               "theme": [
                 "Biology"
@@ -393,111 +626,270 @@
         }
       ],
       "startDate": "2026-04-13T09:00:00"
-    },
-    "shortName": "CHI 2026",
-    "startDateTime": "2026-04-13T09:00:00",
-    "url": null
+    }
   },
   "template": [
     {
-      "conferenceName": "CHI 2026",
-      "description": "How first-person shooter games affect the psyche",
       "templateId": 1,
-      "templateSchedule": null,
-      "templateStatus": null,
-      "templateUrl": null,
-      "theme": "Games",
       "title": "Shooter Video Games",
-      "userEmailAddress": null
+      "description": "How first-person shooter games affect the psyche",
+      "theme": "Games",
+      "conferenceName": "CHI 2026",
+      "userEmailAddress": null,
+      "templateUrl": null,
+      "templateStatus": null,
+      "templateSchedule": null
     },
     {
-      "conferenceName": "CHI 2026",
-      "description": "Explore relaxing and cozy video games.",
       "templateId": 8,
-      "templateSchedule": null,
-      "templateStatus": null,
-      "templateUrl": null,
-      "theme": "Games",
       "title": "Cozy Video Games",
-      "userEmailAddress": null
+      "description": "Explore relaxing and cozy video games.",
+      "theme": "Games",
+      "conferenceName": "CHI 2026",
+      "userEmailAddress": null,
+      "templateUrl": null,
+      "templateStatus": null,
+      "templateSchedule": null
     },
     {
-      "conferenceName": "CHI 2026",
-      "description": "Explore sports and competitive video games.",
       "templateId": 2,
-      "templateSchedule": null,
-      "templateStatus": null,
-      "templateUrl": null,
-      "theme": "Games",
       "title": "Sports Video Games",
-      "userEmailAddress": null
-    },
-    {
-      "conferenceName": "CHI 2026",
-      "description": "Discover research about video games.",
-      "templateId": 3,
-      "templateSchedule": null,
-      "templateStatus": null,
-      "templateUrl": null,
+      "description": "Explore sports and competitive video games.",
       "theme": "Games",
+      "conferenceName": "CHI 2026",
+      "userEmailAddress": null,
+      "templateUrl": null,
+      "templateStatus": null,
+      "templateSchedule": null
+    },
+    {
+      "templateId": 3,
       "title": "Video Games",
-      "userEmailAddress": null
+      "description": "Discover research about video games.",
+      "theme": "Games",
+      "conferenceName": "CHI 2026",
+      "userEmailAddress": null,
+      "templateUrl": null,
+      "templateStatus": null,
+      "templateSchedule": null
     },
     {
-      "conferenceName": "CHI 2026",
-      "description": "Explore the human body and its biological functions.",
       "templateId": 4,
-      "templateSchedule": null,
-      "templateStatus": null,
-      "templateUrl": null,
-      "theme": "Biology",
       "title": "Human Biology",
-      "userEmailAddress": null
+      "description": "Explore the human body and its biological functions.",
+      "theme": "Biology",
+      "conferenceName": "CHI 2026",
+      "userEmailAddress": null,
+      "templateUrl": null,
+      "templateStatus": null,
+      "templateSchedule": null
     },
     {
-      "conferenceName": "CHI 2026",
-      "description": "Explore genetics, DNA and inheritance.",
       "templateId": 5,
-      "templateSchedule": null,
-      "templateStatus": null,
-      "templateUrl": null,
-      "theme": "Biology",
       "title": "Genetics and DNA",
-      "userEmailAddress": null
+      "description": "Explore genetics, DNA and inheritance.",
+      "theme": "Biology",
+      "conferenceName": "CHI 2026",
+      "userEmailAddress": null,
+      "templateUrl": null,
+      "templateStatus": null,
+      "templateSchedule": null
     },
     {
-      "conferenceName": "CHI 2026",
-      "description": "Discover marine organisms and ocean ecosystems.",
       "templateId": 6,
-      "templateSchedule": null,
-      "templateStatus": null,
-      "templateUrl": null,
-      "theme": "Biology",
       "title": "Marine Biology",
-      "userEmailAddress": null
+      "description": "Discover marine organisms and ocean ecosystems.",
+      "theme": "Biology",
+      "conferenceName": "CHI 2026",
+      "userEmailAddress": null,
+      "templateUrl": null,
+      "templateStatus": null,
+      "templateSchedule": null
     },
     {
-      "conferenceName": "CHI 2026",
-      "description": "Explore the brain and nervous system.",
       "templateId": 7,
-      "templateSchedule": null,
-      "templateStatus": null,
-      "templateUrl": null,
-      "theme": "Biology",
       "title": "Neuroscience",
-      "userEmailAddress": null
+      "description": "Explore the brain and nervous system.",
+      "theme": "Biology",
+      "conferenceName": "CHI 2026",
+      "userEmailAddress": null,
+      "templateUrl": null,
+      "templateStatus": null,
+      "templateSchedule": null
     }
   ],
   "user": {
     "emailAddress": "test@example.com",
-    "favouriteTemplates": [],
     "firstName": "User",
     "lastName": "LastName",
+    "uploadedTemplates": [],
+    "favouriteTemplates": [],
     "personalSchedule": {
-      "activity": [],
+      "activity": [
+        {
+          "activityId": 3,
+          "activityDate": "2026-04-14",
+          "startTime": "2026-04-14T09:05:00",
+          "endTime": "2026-04-14T09:25:00",
+          "title": "Player Discretion is Advised: Designing for Rule-Changing Play",
+          "url": null,
+          "conferenceName": "CHI 2026",
+          "abstractText": "Explores how video games can encourage players to create and change their own rules.",
+          "authors": [
+            {
+              "name": "Emma Wilson",
+              "university": "Aalborg University",
+              "location": "Copenhagen, Denmark"
+            },
+            {
+              "name": "Lucas Anderson",
+              "university": "University of Toronto",
+              "location": "Toronto, Canada"
+            }
+          ],
+          "type": "Papers",
+          "theme": [
+            "Games"
+          ]
+        },
+        {
+          "activityId": 2,
+          "activityDate": "2026-04-13",
+          "startTime": "2026-04-13T11:35:00",
+          "endTime": "2026-04-13T11:55:00",
+          "title": "Video Game Archaeology as Hauntological Practice: A Collaborative Autoethnography in Elden Ring Shadow of the Erdtree",
+          "url": null,
+          "conferenceName": "CHI 2026",
+          "abstractText": "Explores video game archaeology through an archaeological survey of five sites in Elden Ring.",
+          "authors": [
+            {
+              "name": "Oliver Bennett",
+              "university": "University of Sheffield",
+              "location": "Sheffield, United Kingdom"
+            },
+            {
+              "name": "Sofia Martin",
+              "university": "University of Barcelona",
+              "location": "Barcelona, Spain"
+            }
+          ],
+          "type": "Papers",
+          "theme": [
+            "Games"
+          ]
+        },
+        {
+          "activityId": 4,
+          "activityDate": "2026-04-15",
+          "startTime": "2026-04-15T11:35:00",
+          "endTime": "2026-04-15T11:55:00",
+          "title": "Effects of Haptic Feedback on Gaming Experiences: A Case Study Comparing Players and Spectators in FPS Games",
+          "url": null,
+          "conferenceName": "CHI 2026",
+          "abstractText": "Investigates how haptic feedback influences players and spectators in first-person shooter games.",
+          "authors": [
+            {
+              "name": "Minji Park",
+              "university": "Seoul National University",
+              "location": "Seoul, South Korea"
+            },
+            {
+              "name": "James Miller",
+              "university": "University of California",
+              "location": "California, United States"
+            },
+            {
+              "name": "Hannah Fischer",
+              "university": "Technical University of Munich",
+              "location": "Munich, Germany"
+            }
+          ],
+          "type": "Papers",
+          "theme": [
+            "Games"
+          ]
+        },
+        {
+          "activityId": 1,
+          "activityDate": "2026-04-13",
+          "startTime": "2026-04-13T11:15:00",
+          "endTime": "2026-04-13T11:25:00",
+          "title": "Game & Timing Matters",
+          "url": null,
+          "conferenceName": "CHI 2026",
+          "abstractText": "Responsiveness in large language model (LLM) applications is widely assumed to be critical, yet the impact of latency on user behavior and perception of output quality has not been systematically explored. We report a controlled experiment varying time-to-first-token latency (2, 9, 20 seconds) across two taxonomy-driven knowledge task types (Creation and Advice). Log analyses reveal that user interaction behaviors were robust to latency, yet varied by task type: Creation tasks elicited more frequent prompting than Advice tasks. In contrast, participants who experienced 2-second latencies rated the LLM's outputs less thoughtful and useful than those who experienced 9- or 20-second latencies. Participants attributed delays to Al deliberation, though long waits occasionally shifted this interpretation toward frustration or concerns about reliability. Overall, this work demonstrates that latency is not simply a cost to reduce but a tunable design variable with ethical implications. We offer design strategies for enhancing human-LLM interaction.",
+          "authors": [
+            {
+              "name": "Emily Carter",
+              "university": "New York University",
+              "location": "New York, United States"
+            },
+            {
+              "name": "Daniel Lee",
+              "university": "National University of Singapore",
+              "location": "Singapore"
+            }
+          ],
+          "type": "Papers",
+          "theme": [
+            "Games"
+          ]
+        },
+        {
+          "activityId": 5,
+          "activityDate": "2026-04-16",
+          "startTime": "2026-04-16T14:15:00",
+          "endTime": "2026-04-16T14:25:00",
+          "title": "How Players Recognize and Interpret Diegetic Visualizations – The Case of Fortnite’s Swarm Visualization",
+          "url": null,
+          "conferenceName": "CHI 2026",
+          "abstractText": "Explores how Fortnite players recognize and interpret in-game visualizations.",
+          "authors": [
+            {
+              "name": "Noah Thompson",
+              "university": "University of Edinburgh",
+              "location": "Edinburgh, United Kingdom"
+            },
+            {
+              "name": "Yuna Kim",
+              "university": "Yonsei University",
+              "location": "Seoul, South Korea"
+            }
+          ],
+          "type": "Posters",
+          "theme": [
+            "Games"
+          ]
+        },
+        {
+          "activityId": 6,
+          "activityDate": "2026-04-17",
+          "startTime": "2026-04-17T11:35:00",
+          "endTime": "2026-04-17T11:55:00",
+          "title": "MoveTogether: Exploring Physical Co-op Gameplay in Mixed-Reality",
+          "url": null,
+          "conferenceName": "CHI 2026",
+          "abstractText": "Explores physical cooperative gameplay and collaboration in mixed reality.",
+          "authors": [
+            {
+              "name": "Isabella Rossi",
+              "university": "University of Milan",
+              "location": "Milan, Italy"
+            },
+            {
+              "name": "Ethan Brown",
+              "university": "University of Melbourne",
+              "location": "Melbourne, Australia"
+            }
+          ],
+          "type": "Papers",
+          "theme": [
+            "Games"
+          ]
+        }
+      ],
       "endDate": "2026-04-17T17:00:00",
       "startDate": "2026-04-13T09:00:00"
-    },
-    "uploadedTemplates": []
+    }
   }
 }

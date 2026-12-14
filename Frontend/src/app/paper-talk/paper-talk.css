@@ -1,7 +1,16 @@
+/* Sikrer, at komponenten ikke presser resten af layoutet */
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
 .paper-talk {
   background: #F5F6FA;
   padding: 40px;
   min-height: 100vh;
+  width: 100%;
+  min-width: 0;
   font-family: Inter, sans-serif;
   box-sizing: border-box;
 }
@@ -34,11 +43,16 @@
   border-radius: 20px;
   padding: 30px;
   margin-bottom: 30px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
+/* Lange titler må ikke ændre sidens bredde */
 h2 {
   font-weight: 400;
   margin: 0 0 10px;
+  overflow-wrap: anywhere;
 }
 
 h3 {
@@ -94,7 +108,9 @@ h3 {
 
 .session-info {
   flex: 1;
+  min-width: 0;
   padding: 20px 30px;
+  overflow-wrap: anywhere;
 }
 
 .paper-label {
@@ -297,4 +313,129 @@ h3 {
   width: 294px;
   max-width: 100%;
   height: auto;
+}
+
+/* Tablet og mindre computerskærme */
+@media (max-width: 1024px) {
+
+  .paper-talk {
+    padding: 25px;
+  }
+
+  .section {
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .location {
+    padding: 20px;
+  }
+
+  .session-info {
+    padding: 20px;
+  }
+
+  .authors {
+    gap: 12px;
+  }
+
+  .author-info {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Mobil */
+@media (max-width: 700px) {
+
+  .paper-talk {
+    padding: 15px;
+  }
+
+  .section {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 16px;
+  }
+
+  .details {
+    gap: 10px;
+  }
+
+  .session-card {
+    flex-wrap: wrap;
+  }
+
+  .session-info {
+    flex: 1;
+    padding: 15px 20px;
+  }
+
+  .session-icons {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .session-date {
+    flex-wrap: wrap;
+  }
+
+  .location {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: flex-start;
+    border-top: 1px solid #D3D7DD;
+    padding: 15px 20px;
+  }
+
+  .stripped-line {
+    display: none;
+  }
+
+  .abstract {
+    font-size: 15px;
+  }
+
+  /* Viser én author pr. række */
+  .authors {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .author-rectangle h4 {
+    font-size: 16px;
+  }
+
+  .author-rectangle p {
+    font-size: 13px;
+  }
+
+  .similar-card {
+    width: 280px;
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .similar-tags {
+    flex-wrap: wrap;
+  }
+
+  .similar-date {
+    flex-wrap: wrap;
+  }
+
+  .comment-text {
+    font-size: 15px;
+  }
+
+  .no-comments {
+    padding: 15px;
+  }
 }

@@ -2,10 +2,10 @@
 //2. https://www.youtube.com/watch?v=rBSLNg2oFec&t=316s
 
 import {Component, OnInit, signal} from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {RouterLink} from '@angular/router';
 import {ProgramHeader} from '../program-page/program-header/program-header';
 import {SearchBar} from '../program-page/search-bar/search-bar';
-import { Favorite } from '../Service/favorite';
+import {Favorite} from '../Service/favorite';
 
 
 @Component({
@@ -21,7 +21,8 @@ export class FavoritePage implements OnInit {
 
   //giver adgang til favorite-page.ts
 
-  constructor(private favorite: Favorite) { }
+  constructor(private favorite: Favorite) {
+  }
 
   ngOnInit() {
     this.getFavorite();
@@ -40,12 +41,12 @@ export class FavoritePage implements OnInit {
     })
   }
 
+  // den allerede er gemt i favorite
   isFavorite(templateId: number): boolean {
     return this.favoriteList().some(item => item.templateId === templateId);
   }
 
   toggleButton(template: any) {
-    console.log("Template clicked:", template);
     if (this.isFavorite(template.templateId)) {
       this.favorite.removeFavorite(template.templateId).subscribe((result: any) => {
         this.getFavorite();

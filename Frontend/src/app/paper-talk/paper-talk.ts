@@ -15,16 +15,22 @@ import {Conference} from '../Service/conference';
 })
 // implements: Klassen skal overholde OnInit-interfacet.
 export class PaperTalk implements OnInit {
+
+  // Signal opdaterer automatisk visningen, når listen ændres.
   activityList = signal<any[]>([]);
+  personalScheduleList = signal<any[]>([]);
 
 
   // Dependency injection: Angular leverer automatisk Conference-servicen.
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
   //giver adgang til PersonalSchedulePage.ts
-  constructor(private personalschedule: PersonalSchedule, private route: ActivatedRoute, private conference: Conference) {
+  constructor(private personalschedule: PersonalSchedule, private route: ActivatedRoute, private conference: Conference, private personalSchedule: PersonalSchedule) {
   }
 
   ngOnInit() {
+
+    // Henter brugerens personlige skema.
+    this.getPersonalSchedule();
 
     //henter Activity id
     this.route.paramMap.subscribe(params => {
@@ -40,32 +46,25 @@ export class PaperTalk implements OnInit {
     })
   }
 
-  currentbg = "import.png"
-  isToggled = false;
+  getPersonalSchedule() {
+    this.personalSchedule.getPersonalSchedule().subscribe((result: any) => {
+      this.personalScheduleList.set(result);
+    })
+  }
 
-  toggleButton(activity: object) {
+  // den allerede er gemt i skemaet
+  isImported(activityId: number): boolean {
+    return this.personalScheduleList().some(item => item.activityId === activityId);
+  }
 
-    console.log("Button clicked");
-    console.log(activity);
-
-    //tjekker om aktiviteten ikke allerede er markeret som importeret
-    if (!this.isToggled) {
-
-      //kalder for service, og sender request
-      this.personalschedule.importActivity(activity).subscribe({
-
-        //hvis import lykkes
-        next: () => { //skifter billedet, når importen er sleected.
-          this.currentbg = "import-selected.png"
-          this.isToggled = true;
-        },
-
-        //hvis import ikke lykkes
-        error: (error) => {
-          //skifter billedet, når importen ikke er sleected.
-          this.currentbg = "import.png"
-        }
-
+  toggleButton(activity: any) {
+    if (this.isImported(activity.activityId)) {
+      this.personalSchedule.removeActivity(activity.activityId).subscribe((result: any) => {
+        this.getPersonalSchedule();
+      });
+    } else {
+      this.personalSchedule.importActivity(activity).subscribe((result: any) => {
+        this.getPersonalSchedule()
       });
     }
   }
