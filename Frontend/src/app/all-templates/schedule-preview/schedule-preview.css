@@ -17,7 +17,7 @@
 .schedule-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(8, 1fr);
+  grid-template-rows: repeat(16, minmax(0, 1fr));
   height: calc(100% - 18px);
 }
 
@@ -28,13 +28,13 @@
   align-items: center;
   justify-content: center;
   min-height: 0;
-  gap: 2px;
+  gap: 0 2px;
   padding: 2px;
 }
 
 .activity {
   width: 90%;
-  height: 8px;
+  height: 5px;
   background: #E5EEFF;
   border: 1px solid #465372;
   border-radius: 3px;

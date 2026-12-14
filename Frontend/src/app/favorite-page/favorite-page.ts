@@ -6,10 +6,11 @@ import {RouterLink} from '@angular/router';
 import {ProgramHeader} from '../program-page/program-header/program-header';
 import {SearchBar} from '../program-page/search-bar/search-bar';
 import {Favorite} from '../Service/favorite';
+import {SchedulePreview} from '../all-templates/schedule-preview/schedule-preview';
 
 
 @Component({
-  imports: [RouterLink, ProgramHeader, SearchBar],
+  imports: [RouterLink, ProgramHeader, SearchBar, SchedulePreview],
   selector: 'app-favorite',
   styleUrl: './favorite-page.css',
   templateUrl: './favorite-page.html',

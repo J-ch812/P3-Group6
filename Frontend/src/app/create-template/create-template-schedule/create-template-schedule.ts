@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import {Component, EventEmitter, Output} from '@angular/core';
 import {Addactivity} from "../../Addactivitypopup/addactivity";
 
 @Component({
@@ -13,7 +13,7 @@ export class CreateTemplateSchedule {
   addActivityPopupVisible = false;
   selectedSlot: number | null = null;
 
-  selectedActivities: any[][] = Array.from({length: 40}, () => []);
+  selectedActivities: any[][] = Array.from({length: 80}, () => []);
 
   // Ids of all activities already in the schedule (prevents duplicates)
   get addedActivityIds(): number[] {

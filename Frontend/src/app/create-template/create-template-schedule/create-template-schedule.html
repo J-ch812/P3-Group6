@@ -2,13 +2,21 @@
   <div class="time-column">
     <div class="time-header">Time</div>
     <div class="time-labels">
+      <span>08:30</span>
+      <span>09:00</span>
       <span>09:30</span>
+      <span>10:00</span>
+      <span>10:30</span>
       <span>11:00</span>
+      <span>11:30</span>
+      <span>12:00</span>
       <span>12:30</span>
+      <span>13:00</span>
+      <span>13:30</span>
       <span>14:00</span>
+      <span>14:30</span>
+      <span>15:00</span>
       <span>15:30</span>
-      <span>17:00</span>
-      <span>19:30</span>
     </div>
   </div>
   <div class="schedule-content">
@@ -22,7 +30,7 @@
     </div>
 
     <div class="schedule-grid">
-      @for (slot of selectedActivities; track $index) {
+      @for (slot of selectedActivities; track $index; let slotIndex = $index) {
         <div class="schedule-cell">
           @if (slot.length === 0) {
             <button
@@ -33,38 +41,31 @@
             </button>
           } @else {
             @for (activity of slot; track activity.activityId) {
-              <div class="activity small-activity">
+              <div class="activity">
                 <div class="activity-info">
-                <span class="speaker">
-               {{ activity.speaker }}
-               </span>
                   <strong>
                     {{ activity.title }}
                   </strong>
+                  <span class="time">
+                {{ activity.startTime.substring(11, 16) }} - {{ activity.endTime.substring(11, 16) }}
+              </span>
                 </div>
                 <button
                   class="delete-activity"
                   type="button"
-                  (click)="removeActivity($index, activity.activityId)">
+                  (click)="removeActivity(slotIndex, activity.activityId)">
                   X
                 </button>
 
               </div>
-                 }
-                }
-              </div>
-              }
-              </div>
-              </div>
+            }
+          }
+        </div>
+      }
+    </div>
+  </div>
 </div>
 
-
-@if (addActivityPopupVisible) {
-  <app-add-activity
-    (close)="closeAddActivityPopup()"
-    (save)="saveActivities($event)"
-  />
- }
 @if (addActivityPopupVisible) {
   <app-add-activity
     [dayIndex]="selectedDayIndex"

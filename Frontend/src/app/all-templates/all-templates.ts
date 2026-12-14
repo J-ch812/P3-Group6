@@ -3,15 +3,17 @@
 
 import {Component, OnInit, signal, computed} from '@angular/core';
 import {Favorite} from '../Service/favorite';
-import {RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {ProgramHeader} from '../program-page/program-header/program-header';
 import {SearchBar} from '../program-page/search-bar/search-bar';
 import {Template} from '../Service/template';
 import {TemplateFilter} from './template-filter/template-filter';
 import {SchedulePreview} from './schedule-preview/schedule-preview';
+import {PersonalSchedule} from '../Service/PersonalSchedule';
+import {Sharedschedulepopup} from '../SharedSchedulePopup/sharedschedule';
 
 @Component({
-  imports: [RouterLink, ProgramHeader, SearchBar, TemplateFilter, SchedulePreview],
+  imports: [RouterLink, ProgramHeader, SearchBar, TemplateFilter, SchedulePreview, Sharedschedulepopup],
   selector: 'app-all-templates',
   styleUrl: './all-templates.css',
   templateUrl: './all-templates.html',
@@ -20,9 +22,11 @@ export class AllTemplates implements OnInit {
 
   templateList = signal<any[]>([]);
   favoriteList = signal<any[]>([]);
+  selectedTemplate = signal<any | null>(null);
+  myActivities = signal<any[]>([]);
 
   //giver adgang til favorite-page.ts
-  constructor(private favorite: Favorite, private template: Template) {
+  constructor(private favorite: Favorite, private template: Template, private personalSchedule: PersonalSchedule) {
   }
 
   ngOnInit() {
@@ -96,5 +100,24 @@ export class AllTemplates implements OnInit {
 // Modtager og gemmer de valgte temaer fra TemplateFilter.
   onThemesChange(themes: string[]): void {
     this.selectedThemes = themes;
+  }
+
+  // Henter mit skema, så templaten kan sammenlignes med det, og åbner derefter popup'en
+  openPopup(template: any) {
+    this.personalSchedule.getPersonalSchedule().subscribe({
+      next: (schedule: any) => {
+        this.myActivities.set(Array.isArray(schedule) ? schedule : (schedule?.activity ?? []));
+        this.selectedTemplate.set(template);
+      },
+      error: (err) => {
+        console.error('Could not load my schedule:', err);
+        this.myActivities.set([]);
+        this.selectedTemplate.set(template);
+      }
+    });
+  }
+
+  closePopup() {
+    this.selectedTemplate.set(null);
   }
 }

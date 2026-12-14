@@ -181,17 +181,6 @@
   padding: 0;
 }
 
-/* To aktiviteter i samme felt */
-.small-activity {
-  width: 50%;
-  height: 63px;
-  padding: 5px;
-}
-
-.small-activity .activity-info strong {
-  font-size: 13px;
-}
-
 /* Hjælpetekst over skemaet */
 .schedule-hint {
   margin: 15px 40px 0;

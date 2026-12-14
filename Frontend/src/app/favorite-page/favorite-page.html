@@ -5,7 +5,7 @@
 <!-- VENTER -- (searchChange) listens for events from SearchBar.
    onSearchChange() calls the method in ProgramPage.
    $event contains the user's search query. -->
-<app-search-bar> </app-search-bar>
+<app-search-bar></app-search-bar>
 
 <div class="template-header-buttons">
   <button class="buttons" aria-label="Create Templates" routerLink="/create-template">+ Create Template</button>
@@ -13,41 +13,42 @@
 
 <div class="favorites-page">
 
-  <h1>Favorites</h1>
+  <h1>Personal Templates</h1>
 
   <h2 class="section-title">My Templates</h2>
   <p>Loaded: {{ myTemplateList().length }} templates</p>
 
   <div class="favorite-list">
 
-    @for(item of myTemplateList(); track $index){
-    <div class="favorite-row">
+    @for (item of myTemplateList(); track $index) {
+      <div class="favorite-row">
 
-      <div class="date">Mon, 2. Nov</div>
+        <div class="date">Mon, 2. Nov</div>
+        <div class="favorite-rectangle" [routerLink]="['/published-template', item.templateId]">
 
-      <div class="favorite-rectangle">
-
-        <div class="schedule-preview"></div>
-
-        <div class="favorite-content">
-
-          <div class="favorite-header">
-            <h2>{{ item.title }}</h2>
-
-            <button class="share-button" aria-label="Share template">
-              <img src="share-dark.png" alt="">
-            </button>
+          <div class="schedule-preview">
+            <app-schedule-preview [item]="item"></app-schedule-preview>
           </div>
-          <div class="favorite-bottom">
 
-            <div class="theme">
-              <span>Theme:</span>
-              <span class="theme-tag">{{ item.theme }}</span>
+          <div class="favorite-content">
+
+            <div class="favorite-header">
+              <h2>{{ item.title }}</h2>
+
+              <button class="share-button" aria-label="Share template">
+                <img src="share-dark.png" alt="">
+              </button>
+            </div>
+            <div class="favorite-bottom">
+
+              <div class="theme">
+                <span>Theme:</span>
+                <span class="theme-tag">{{ item.theme }}</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
     }
   </div>
 
@@ -59,34 +60,38 @@
 
   <div class="favorite-list">
 
-    @for(item of favoriteList(); track $index){
-    <div class="favorite-row">
+    @for (item of favoriteList(); track $index) {
+      <div class="favorite-row">
 
-      <div class="date">Wed, 4. Nov</div>
-      <div class="favorite-rectangle" routerLink="/published-template">
+        <div class="date">Wed, 4. Nov</div>
+        <div class="favorite-rectangle" [routerLink]="['/published-template', item.templateId]">
 
-        <div class="schedule-preview"></div>
-        <div class="favorite-content">
-
-          <div class="favorite-header">
-            <h2>{{ item.title }}</h2>
-            <button class="import-button">+ Import</button>
+          <div class="schedule-preview">
+            <app-schedule-preview [item]="item"></app-schedule-preview>
           </div>
-          <div class="favorite-bottom">
 
-            <div class="theme">
-              <span>Theme:</span>
-              <span class="theme-tag">{{ item.theme }}</span>
+          <div class="favorite-content">
+
+            <div class="favorite-header">
+              <h2>{{ item.title }}</h2>
+              <button class="import-button">+ Import</button>
             </div>
+            <div class="favorite-bottom">
 
-            <button class="favorite-button" (click)="toggleButton(item); $event.stopPropagation()" aria-label="Remove from favorites">
-              <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
-            </button>
+              <div class="theme">
+                <span>Theme:</span>
+                <span class="theme-tag">{{ item.theme }}</span>
+              </div>
 
+              <button class="favorite-button" (click)="toggleButton(item); $event.stopPropagation()"
+                      aria-label="Remove from favorites">
+                <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
+              </button>
+
+            </div>
           </div>
         </div>
       </div>
-    </div>
     }
   </div>
 </div>

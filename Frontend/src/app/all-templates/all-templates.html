@@ -45,7 +45,9 @@
               </div>
 
               <div class="template-footer">
-                <button (click)="$event.stopPropagation()">+ Import</button>
+                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Import template">
+                  + Import
+                </button>
                 <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"
                         aria-label="Favorite">
                   <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
@@ -91,7 +93,10 @@
               </div>
 
               <div class="template-footer">
-                <button (click)="$event.stopPropagation()">+ Import</button>
+                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Import template">
+                  + Import
+                </button>
+
                 <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"
                         aria-label="Favorite">
                   <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
@@ -111,5 +116,14 @@
         </div>
       </div>
     </section>
+  }
+  <!-- Shared schedule pop-up (kun én, uden for @for) -->
+  @if (selectedTemplate()) {
+    <app-sharedschedulepopup
+      [title]="selectedTemplate()?.title"
+      [sharedBy]="selectedTemplate()?.userEmailAddress ?? ''"
+      [templateId]="selectedTemplate()?.templateId"
+      (close)="closePopup()"
+    />
   }
 </div>

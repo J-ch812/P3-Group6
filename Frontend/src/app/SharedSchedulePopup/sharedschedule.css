@@ -23,9 +23,24 @@
   font-family: Inter, sans-serif;
 }
 
-.popup-header { display: flex; flex-direction: column; gap: 10px; }
-.title-row { display: flex; justify-content: space-between; align-items: center; }
-.title-row h1 { margin: 0; font-size: 36px; font-weight: 700; color: #292B3B; }
+.popup-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-row h1 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  color: #292B3B;
+}
 
 .close-button {
   border: none;
@@ -36,10 +51,23 @@
   cursor: pointer;
 }
 
-.shared-by { margin: 0; font-size: 24px; color: #292B3B; }
-.divider { border: none; border-top: 1px solid black; margin: 20px 0; }
+.shared-by {
+  margin: 0;
+  font-size: 24px;
+  color: #292B3B;
+}
 
-.legend { display: flex; gap: 20px; margin-bottom: 22px; }
+.divider {
+  border: none;
+  border-top: 1px solid black;
+  margin: 20px 0;
+}
+
+.legend {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 22px;
+}
 
 .legend-item {
   flex: 1;
@@ -51,12 +79,29 @@
   gap: 9px;
 }
 
-.legend-item.mine { background: #D7EAFC; }
-.legend-item.mine .dot { color: #168BFF; }
-.legend-item.shared { background: #FCEBDD; }
-.legend-item.shared .dot { color: #FF963E; }
-.legend-item.conflict { background: #FADDDD; }
-.legend-item.conflict .dot { color: #FF4050; }
+.legend-item.mine {
+  background: #D7EAFC;
+}
+
+.legend-item.mine .dot {
+  color: #168BFF;
+}
+
+.legend-item.shared {
+  background: #FCEBDD;
+}
+
+.legend-item.shared .dot {
+  color: #FF963E;
+}
+
+.legend-item.conflict {
+  background: #FADDDD;
+}
+
+.legend-item.conflict .dot {
+  color: #FF4050;
+}
 
 .hint {
   display: flex;
@@ -75,7 +120,9 @@
   margin-bottom: 22px;
 }
 
-.hint-row .hint { margin: 0; }
+.hint-row .hint {
+  margin: 0;
+}
 
 .conflict-button {
   padding: 6px 16px;
@@ -89,7 +136,10 @@
   white-space: nowrap;
 }
 
-.conflict-button.active { background: #FADDDD; font-weight: 700; }
+.conflict-button.active {
+  background: #FADDDD;
+  font-weight: 700;
+}
 
 .conflict-button:disabled {
   border-color: #757E89;
@@ -97,10 +147,224 @@
   cursor: not-allowed;
 }
 
-.table-wrapper {
-  overflow-x: auto;
+/* Skema */
+.schedule {
+  width: 100%;
+  margin: 20px 0;
+  display: flex;
+  background: white;
   border-radius: 20px;
-  border: 1px solid #757E89;
+  box-sizing: border-box;
+  max-height: 65vh;
+  overflow: auto;
+  align-items: flex-start;
+}
+
+/* Tidskolonne */
+.time-column {
+  width: 96px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #E5EEFF;
+  position: sticky;
+  left: 0;
+  z-index: 4;
+}
+
+/* Overskrift til tidskolonnen */
+.time-header {
+  height: 83px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #465372;
+  color: #F5F6FA;
+  font-size: 24px;
+  border-top-left-radius: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+/* Tidspunkter */
+.time-labels {
+  display: grid;
+  grid-template-rows: repeat(16, 100px);
+  align-items: end;
+  justify-items: center;
+  box-sizing: border-box;
+}
+
+.time-labels span {
+  color: #465372;
+  font-size: 24px;
+  transform: translateY(50%);
+}
+
+/* Skemaets indhold */
+.schedule-content {
+  flex: 1;
+  min-width: 650px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ugedage */
+.schedule-header {
+  height: 83px;
+  background: #465372;
+  border-top-right-radius: 20px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  text-align: center;
+  color: #F5F6FA;
+  font-size: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  flex-shrink: 0;
+}
+
+.schedule-content,
+.time-column {
+  align-self: flex-start;
+  height: max-content;
+}
+
+/* Skemaets 80 felter */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(16, 100px);
+  background: white;
+}
+
+/* De enkelte felter */
+.schedule-cell {
+  min-width: 0;
+  padding: 9px 4px;
+  border-right: 1px solid #757E89;
+  border-bottom: 1px solid #757E89;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-sizing: border-box;
+}
+
+.schedule-cell:nth-child(5n + 1) {
+  border-left: 1px solid #757E89;
+}
+
+/* Aktivitetsboks */
+.activity {
+  width: 100%;
+  height: 65px;
+  padding: 6px;
+  border: 1px solid;
+  border-radius: 10px;
+  display: flex;
+  box-sizing: border-box;
+  overflow: hidden;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.activity-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.activity-info strong {
+  font-size: 15px;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.time {
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* Personal Schedule */
+.activity.mine {
+  background: #D7EAFC;
+  border-color: #168BFF;
+  color: #0065B3;
+  cursor: default;
+}
+
+/* Template Schedule */
+.activity.shared {
+  background: #FCEBDD;
+  border-color: #FF963E;
+  color: #A95717;
+}
+
+/* Aktiviteter med konflikter */
+.activity.conflict {
+  background: #FADDDD;
+  border-color: #FF4050;
+  color: #B3262D;
+}
+
+/* Nedtoner aktiviteter uden konflikter */
+.activity.dimmed {
+  opacity: 0.25;
+}
+
+/* Markerer den valgte aktivitet */
+.activity.selected {
+  outline: 2px solid #292B3B;
+  outline-offset: -2px;
+}
+
+/* Responsive layout */
+@media (max-width: 1000px) {
+
+  .time-column {
+    width: 65px;
+  }
+
+  .time-header,
+  .schedule-header {
+    height: 55px;
+    font-size: 16px;
+  }
+
+  .time-labels span {
+    font-size: 14px;
+  }
+
+  .schedule-grid,
+  .time-labels {
+    grid-template-rows: repeat(16, 85px);
+  }
+
+  .activity-info strong {
+    font-size: 12px;
+  }
+
+  .legend {
+    flex-wrap: wrap;
+  }
+
+  .hint-row {
+    flex-wrap: wrap;
+  }
+
+  .title-row h1 {
+    font-size: 24px;
+  }
 }
 
 .schedule-table {
@@ -120,8 +384,13 @@
   justify-content: center;
 }
 
-.header-cell:first-child { border-top-left-radius: 19px; }
-.header-cell:nth-child(8) { border-top-right-radius: 19px; }
+.header-cell:first-child {
+  border-top-left-radius: 19px;
+}
+
+.header-cell:nth-child(8) {
+  border-top-right-radius: 19px;
+}
 
 .time-cell {
   background: #E5EEFF;
@@ -167,7 +436,12 @@
   border-radius: 5px;
 }
 
-.card-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
 
 .card-text strong {
   font-size: 15px;
@@ -184,17 +458,56 @@
   text-overflow: ellipsis;
 }
 
-.card.multi { padding-left: 9px; }
-.card.multi .bar { left: 3px; width: 2px; }
-.card.multi .card-text strong { font-size: 10px; }
+.card.multi {
+  padding-left: 9px;
+}
 
-.card.mine { background: #D7EAFC; color: #0065B3; cursor: default; }
-.card.mine .bar { background: #168BFF; }
-.card.shared { background: #FCEBDD; color: #A95717; }
-.card.shared .bar { background: #FF963E; }
-.card.conflict { background: #FADDDD; color: #B3262D; }
-.card.conflict .bar { background: #FF4050; }
+.card.multi .bar {
+  left: 3px;
+  width: 2px;
+}
 
-.card:hover { filter: brightness(0.96); }
-.card.dimmed { opacity: 0.25; }
-.card.selected { outline: 2px solid #292B3B; outline-offset: -2px; }
+.card.multi .card-text strong {
+  font-size: 10px;
+}
+
+.card.mine {
+  background: #D7EAFC;
+  color: #0065B3;
+  cursor: default;
+}
+
+.card.mine .bar {
+  background: #168BFF;
+}
+
+.card.shared {
+  background: #FCEBDD;
+  color: #A95717;
+}
+
+.card.shared .bar {
+  background: #FF963E;
+}
+
+.card.conflict {
+  background: #FADDDD;
+  color: #B3262D;
+}
+
+.card.conflict .bar {
+  background: #FF4050;
+}
+
+.card:hover {
+  filter: brightness(0.96);
+}
+
+.card.dimmed {
+  opacity: 0.25;
+}
+
+.card.selected {
+  outline: 2px solid #292B3B;
+  outline-offset: -2px;
+}

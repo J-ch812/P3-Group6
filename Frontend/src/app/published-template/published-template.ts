@@ -4,7 +4,7 @@ import {ActivatedRoute, RouterLink,} from '@angular/router';
 import {Template} from '../Service/template';
 import {Favorite} from '../Service/favorite';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
-import {rowIndexFor} from '../Service/schedule-slots';
+import {rowIndexFor, mondayOf, dayIndexFor, SLOT_ROWS} from '../Service/schedule-slots';
 import {Sharedschedulepopup, SharedScheduleItem} from '../SharedSchedulePopup/sharedschedule';
 
 @Component({
@@ -40,37 +40,36 @@ export class PublishedTemplate implements OnInit {
   }
 
   getScheduleSlots(item: any): any[][] {
-    const slots: any[][] = Array.from({length: 40}, () => []);
+    const slots: any[][] = Array.from({length: 80}, () => []);
     const activities = item.templateSchedule?.activity ?? [];
 
     // If the template has no startDate, use the Monday of the earliest activity's week
     let startDate = item.templateSchedule?.startDate?.substring(0, 10);
-    if (!startDate) {
-      const dates = activities
-        .map((a: any) => a.activityDate?.substring(0, 10))
-        .filter((d: string | undefined) => !!d)
-        .sort();
-      if (dates.length === 0) {
-        return slots;
-      }
-      const first = new Date(`${dates[0]}T00:00:00Z`);
-      first.setUTCDate(first.getUTCDate() - ((first.getUTCDay() + 6) % 7));
-      startDate = first.toISOString().substring(0, 10);
+
+    const dates = activities
+      .map((a: any) => a.activityDate?.substring(0, 10))
+      .filter((d: string | undefined) => !!d)
+      .sort();
+
+    if (dates.length === 0) {
+      return slots;
     }
-    const firstDate = new Date(`${startDate}T00:00:00Z`);
+    const firstDate = mondayOf(dates[0]);
 
     activities.forEach((activity: any) => {
       const activityDate = activity.activityDate?.substring(0, 10);
+
       if (!activityDate || !activity.startTime) {
         return;
       }
-      const currentDate = new Date(`${activityDate}T00:00:00Z`);
-      const dayIndex = Math.round(
-        (currentDate.getTime() - firstDate.getTime()) / 86400000
-      );
+      const dayIndex = dayIndexFor(activityDate, firstDate)
+
+      //tjekker om activiteten er mellem man -fre
       if (dayIndex < 0 || dayIndex > 4) {
         return;
       }
+
+      //finder actvititens række og placere den
       const rowIndex = rowIndexFor(activity.startTime);
       slots[rowIndex * 5 + dayIndex].push(activity);
     });

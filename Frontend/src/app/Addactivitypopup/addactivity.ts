@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, Output, OnInit} from "@angular/core";
-import { DatePipe } from "@angular/common";
-import { Conference } from "../Service/conference";
-import { dayIndexFor, mondayOf, rowIndexFor } from "../Service/schedule-slots";
+import {DatePipe} from "@angular/common";
+import {Conference} from "../Service/conference";
+import {dayIndexFor, mondayOf, rowIndexFor} from "../Service/schedule-slots";
 
 @Component({
   selector: "app-add-activity",
@@ -30,26 +30,16 @@ export class Addactivity implements OnInit {
   selectedActivities: any[] = [];
   activities: any[] = [];
 
-  constructor(private conference: Conference) {}
+  constructor(private conference: Conference) {
+  }
 
-
-  private findSpeaker(activity: any, sessions: any[]): string {
-    const session = sessions.find(s =>
-      (s.activity ?? []).some((a: any) => a.activityId === activity.activityId)
-    );
-    return session?.speaker ?? "";
-  }  ngOnInit(): void {
+  ngOnInit(): void {
     this.selectedActivities = [...this.initialSelected];
     this.loading = true;
 
     this.conference.getConference().subscribe({
       next: (data) => {
-        const sessions: any[] = data.programSchedule.session ?? [];
-
-        const allActivities = (data.programSchedule.activity ?? []).map(activity => ({
-          ...activity,
-          speaker: activity.speaker || this.findSpeaker(activity, sessions)
-        }));
+        const allActivities = data.programSchedule.activity ?? []
 
         // Monday of the conference week
         const monday = mondayOf(data.startDateTime);
