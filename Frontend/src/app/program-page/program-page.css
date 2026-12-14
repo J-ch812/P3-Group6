@@ -1,13 +1,16 @@
-/* Gør selve Angular-komponenten lige så bred som dens parent. */
+/* Gør Angular-komponenten lige så bred som dens parent. */
 :host {
   display: block;
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
-/* Udnytter hele den tilgængelige bredde på programsiden. */
+/* Tilpasser programsiden til den tilgængelige plads. */
 .program-page {
   width: 100%;
-  max-width: none;
+  max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 }
 

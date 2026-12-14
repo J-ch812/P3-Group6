@@ -1,9 +1,11 @@
-import { Component, Input } from '@angular/core';
-import type { Session } from '../program-page';
-import { DatePipe } from '@angular/common';
+import {Component, Input, OnInit, signal} from '@angular/core';
+import type {Session} from '../program-page';
+import {DatePipe} from '@angular/common';
 
 // Importerer RouterLink, som bruges til navigation mellem sider.
-import { RouterLink } from '@angular/router';
+import {RouterLink} from '@angular/router';
+import {PersonalSchedule} from '../../Service/PersonalSchedule';
+import {firstValueFrom} from 'rxjs';
 
 @Component({
   imports: [DatePipe, RouterLink],
@@ -12,12 +14,71 @@ import { RouterLink } from '@angular/router';
   templateUrl: './session-card.html',
 })
 
-export class SessionCard {
+export class SessionCard implements OnInit {
+
+  personalScheduleList = signal<any[]>([]);
+
+  // Dependency injection: Angular leverer automatisk Conference-servicen.
+  // private: Servicen kan kun tilgås direkte inde fra denne klasse.
+  constructor(private personalschedule: PersonalSchedule) {
+  }
+
+  ngOnInit(): void {
+
+    // Henter brugerens personlige skema.
+    this.getPersonalSchedule();
+  }
+
+  getPersonalSchedule() {
+    this.personalschedule.getPersonalSchedule().subscribe((result: any) => {
+      this.personalScheduleList.set(result);
+    })
+  }
+
+  // den allerede er gemt i skemaet -- every() cheaker om 1 item opfylder kraverne
+  isImported(activityId: number): boolean {
+    return this.personalScheduleList().some(item => item.activityId === activityId);
+  }
+
+  // den allerede er gemt i skemaet -- every() cheaker om alle opfylder kraverne
+  isSessionImported(): boolean {
+    return this.session.activity.every(activity => this.isImported(activity.activityId));
+  }
+
+  toggleButton(activity: any) {
+    if (this.isImported(activity.activityId)) {
+      this.personalschedule.removeActivity(activity.activityId).subscribe((result: any) => {
+        this.getPersonalSchedule();
+      });
+    } else {
+      this.personalschedule.importActivity(activity).subscribe((result: any) => {
+        this.getPersonalSchedule()
+      });
+    }
+  }
+
+  async toggleSessionButton() {
+
+    const isimported = this.isSessionImported();
+
+    for (const activity of this.session.activity) {
+      if (isimported) {
+        await firstValueFrom(
+          this.personalschedule.removeActivity(activity.activityId)
+        );
+      } else if (!this.isImported(activity.activityId)) {
+        await firstValueFrom(
+          this.personalschedule.importActivity(activity)
+        );
+      }
+    }
+    this.getPersonalSchedule()
+  }
 
   // @Input(): Modtager den filtrerede session fra ProgramPage.
   // required: true betyder, at en session skal modtages.
   // !: Fortæller TypeScript, at session får en værdi senere.
-  @Input({ required: true }) session!: Session;
+  @Input({required: true}) session!: Session;
 
   // Modtager information om, hvorvidt konflikter skal vises.
   @Input() showConflicts: boolean = false;

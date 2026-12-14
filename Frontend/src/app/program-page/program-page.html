@@ -1,7 +1,10 @@
 <div class="program-page">
 
   <!-- Displays the reusable conference header component. -->
-  <app-program-header></app-program-header>
+  <!-- får svar fra filetr at den er trykket på -->
+  <app-program-header
+    (filter)="openOrCloseFilterDropdown()">
+  </app-program-header>
 
   <!-- Receives search input from SearchBar to filter sessions. -->
   <!-- (searchChange) listens for events from SearchBar.
@@ -20,22 +23,22 @@
   <app-date-navigation
     [conferenceDays]="conferenceDays"
     [selectedDate]="selectedDate"
-    (dateChange)="onDateChange($event)"
-    (conflictsChange)="onConflictsChange($event)">
+    (dateChange)="onDateChange($event)">
   </app-date-navigation>
 
 
-  <!-- Displays the type and theme filter component.
-      Property binding [] sends available options to TemplateFilter.
-      Event binding () receives the user's selected options.
-      $event contains the selected types or themes. -->
-  <app-program-filter
-    [activityTypes]="activityTypes"
-    [themes]="themes"
-    (typesChange)="onTypesChange($event)"
-    (themesChange)="onThemesChange($event)">
-  </app-program-filter>
-
+  @if (isFilterOpen) {
+    <!-- Displays the type and theme filter component.
+        Property binding [] sends available options to TemplateFilter.
+        Event binding () receives the user's selected options.
+        $event contains the selected types or themes. -->
+    <app-program-filter
+      [activityTypes]="activityTypes"
+      [themes]="themes"
+      (typesChange)="onTypesChange($event)"
+      (themesChange)="onThemesChange($event)">
+    </app-program-filter>
+  }
   <!-- Displays only sessions that match the search query. -->
   <div class="session-list">
 
