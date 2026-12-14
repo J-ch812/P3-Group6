@@ -25,4 +25,6 @@ public class Session {
     private int numberTalk;
     private List<Activity> activity; //List to store activities
 
+    // Gemmer lokalet, hvor sessionen finder sted.
+    private String location;
 }

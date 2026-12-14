@@ -1,91 +1,238 @@
-<!-- Indeholder en session og dens tilhørende aktiviteter. -->
+<!-- Indeholder sessionen og dens tilhørende aktiviteter. -->
 <div class="session-card">
 
-  <!-- Viser sessionens dato dynamisk.
-     EEEE: Ugedagens fulde navn.
-     d: Dagen i måneden.
-     MMMM: Månedens fulde navn. -->
-  <h2 class="session-date">
-    {{ session.sessionDate | date:'EEEE, d MMMM' }}
-  </h2>
+  <!-- Viser sessionens dato, hvis den findes. -->
+  @if (session.sessionDate) {
+    <h2 class="session-date">
+      {{ session.sessionDate | date:'EEEE, d MMMM' }}
+    </h2>
+  }
 
-  <!-- Viser information om sessionen. -->
-  <div class="session-info">
+  <div class="session-row">
 
-    <!-- Viser sessionens start- og sluttidspunkt. -->
-    <!-- slice(0, 5): Udtrækker de første fem tegn,
-     så kun timer og minutter vises. -->
-    <div class="session-time">
-      {{ session.startTime.slice(0, 5) }} -
-      {{ session.endTime.slice(0, 5) }}
-    </div>
-
-    <!-- Viser sessionens titel. -->
-    <h3>{{ session.title }}</h3>
-
-    <!-- Viser sessionens taler. -->
-    <p class="session-speaker">
-      {{ session.speaker }}
-    </p>
-
-  </div>
-
-  <!-- Indeholder sessionens aktiviteter. -->
-  <div class="activity-list">
-
-    <!-- @for: Gennemgår alle aktiviteter, der matcher filtreringen.
-         track: Identificerer hver aktivitet ved dens unikke ID. -->
-    @for (activity of filteredActivities; track activity.activityId) {
-
-      <!-- Grupperer tidspunktet og aktivitetskortet. -->
-      <div class="activity-row">
-
-      <!-- Viser tidspunktet uden for aktivitetskortet. -->
-      <!-- slice(11, 16): Udtrækker timer og minutter
-      fra dato- og tidsstrengen. -->
-      <div class="activity-time">
-        {{ activity.startTime.slice(11, 16) }} -
-        {{ activity.endTime.slice(11, 16) }}
+    <!-- Viser sessionens tidspunkt, hvis det findes. -->
+    @if (session.startTime && session.endTime) {
+      <div class="session-time">
+        {{ session.startTime.slice(0, 5) }} -
+        {{ session.endTime.slice(0, 5) }}
       </div>
+    }
 
-        <!-- Indeholder information om den enkelte aktivitet. -->
-        <div class="activity-card">
+    <!-- Det store hvide sessionskort. -->
+    <div class="session-container">
 
-          <!-- Den blå markering i venstre side af kortet. -->
-          <div class="activity-indicator"></div>
+      <div class="session-header">
 
-          <!-- Grupperer aktivitetens information. -->
-          <div class="activity-info">
+        <!-- Den blå markering i venstre side. -->
+        <div class="session-indicator"></div>
 
-            <!-- Viser aktivitetens titel. -->
-            <h3>{{ activity.title }}</h3>
+        <div class="session-info">
 
-            <!-- Indeholder aktivitetens temaer. -->
-            <div class="activity-themes">
+          <!-- Viser sessionens titel. -->
+          <h3>{{ session.title }}</h3>
 
-              <!-- Gennemgår og viser hvert tema. -->
-              @for (theme of activity.theme; track theme) {
+          <!-- Viser sessionens aktivitetstyper og antal aktiviteter. -->
+          <div class="session-meta">
 
-                <span class="theme-label">
-                  {{ theme }}
-                </span>
+            <!-- sessionTypes: Henter sessionens unikke aktivitetstyper
+                 fra getteren i session-card.ts. -->
+            <!-- @for: Gennemgår alle aktivitetstyperne.
+                 track: Identificerer hver aktivitetstype. -->
+            @for (type of sessionTypes; track type) {
 
+              <span class="theme-label">
+                <span class="type-dot"></span>
+                {{ type }}
+              </span>
+
+            }
+
+            <span class="session-items">
+
+              <!-- Viser ental, hvis sessionen kun har én aktivitet. -->
+              @if (session.activity.length === 1) {
+                1 item
+              } @else {
+                {{ session.activity.length }} items
               }
 
-            </div>
-
-            <!-- Viser aktivitetens taler. -->
-            <p class="activity-speaker">
-              {{ session.speaker }}
-            </p>
+</span>
 
           </div>
+
+          <!-- Viser sessionens taler, hvis den findes. -->
+          @if (session.speaker) {
+            <p class="session-speaker">
+              {{ session.speaker }}
+            </p>
+          }
+
+        </div>
+
+        <!-- SVG: Tegner et ur-ikon. -->
+        <svg class="session-clock"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+
+        <!-- Åbner eller lukker sessionens aktiviteter. -->
+        <button type="button"
+                class="more-button"
+                aria-label="Show or hide activities"
+                [attr.aria-expanded]="isSessionOpen"
+                (click)="openOrCloseSession()">
+
+          <!-- SVG: Tegner tre lodrette prikker. -->
+          <svg viewBox="0 0 24 24"
+               fill="currentColor"
+               aria-hidden="true">
+            <circle cx="12" cy="5" r="2.5"/>
+            <circle cx="12" cy="12" r="2.5"/>
+            <circle cx="12" cy="19" r="2.5"/>
+          </svg>
+
+        </button>
+
+        <!-- Indeholder sessionens lokation. -->
+        <div class="session-location">
+
+          <!-- SVG: Tegner et lokationsikon. -->
+          <svg class="location-icon"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+
+          <!-- Viser lokationen, hvis den findes. -->
+          @if (session.location || session.room) {
+            <span>{{ session.location || session.room }}</span>
+          } @else {
+            <span>Location unavailable</span>
+          }
 
         </div>
 
       </div>
 
-    }
+      <!-- Viser aktiviteterne inde i sessionskortet. -->
+      @if (isSessionOpen) {
+
+        <div class="activity-list">
+
+          <!-- track: Identificerer hver aktivitet ved dens ID. -->
+          @for (activity of session.activity; track activity.activityId) {
+
+            <div class="activity-row">
+
+              <!-- Viser aktivitetens individuelle dato. -->
+              <div class="activity-date">
+                {{ activity.activityDate | date:'EEEE, d MMMM' }}
+              </div>
+
+              <!-- slice(11, 16): Udtrækker timer og minutter. -->
+              <div class="activity-time">
+                {{ activity.startTime.slice(11, 16) }} -
+                {{ activity.endTime.slice(11, 16) }}
+              </div>
+
+              <!-- Tilføjer CSS-klassen activity-conflict, hvis konflikter er aktiveret,
+              og aktivitetens ID findes i listen over konflikter.
+               Her har vi en if-betingelse, som bestemmer, om en aktivitet skal være rød eller ej.
+
+               [class.activity-conflict] kaldes Class Binding i Angular, Det betyder, at CSS-klassen activity-conflict kun tilføjes, hvis den efterfølgende betingelse er true.-->
+
+              <!-- showConflicts Undersøger, om brugeren har aktiveret Show conflicts-knappen.
+              includes() undersøger, om den aktuelle aktivitets ID findes i dette array.
+              Vi bruger && fordi begge betingelser skal være sande-->
+
+              <div class="activity-card"
+                   [class.activity-conflict]="showConflicts && conflictingActivityIds.includes(activity.activityId)">
+
+                <div class="activity-info">
+
+                  <!-- Viser aktivitetens type og temaer. -->
+                  <div class="activity-themes">
+
+                    <span class="theme-label">
+                      <span class="type-dot"></span>
+                      {{ activity.type }}
+                    </span>
+
+                    <!-- Gennemgår aktivitetens temaer. -->
+                    @for (theme of activity.theme; track theme) {
+                      <span class="theme-label">
+                        {{ theme }}
+                      </span>
+                    }
+
+                  </div>
+
+                  <!-- Viser aktivitetens titel. -->
+                  <h3>{{ activity.title }}</h3>
+
+                </div>
+
+                <!-- Indeholder aktivitetens ikoner. -->
+                <div class="activity-icons">
+
+                  <!-- SVG: Tegner layers-ikonet. -->
+                  <svg viewBox="0 0 24 24"
+                       fill="none"
+                       stroke="currentColor"
+                       stroke-width="2"
+                       aria-hidden="true">
+                    <path d="m12 2 10 5-10 5L2 7Z"/>
+                    <path d="m2 12 10 5 10-5"/>
+                    <path d="m2 17 10 5 10-5"/>
+                  </svg>
+
+                  <!-- SVG: Tegner aktivitetens ur-ikon. -->
+                  <svg viewBox="0 0 24 24"
+                       fill="none"
+                       stroke="currentColor"
+                       stroke-width="2"
+                       aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                  </svg>
+
+                  <!-- Navigerer til Paper Talk for den valgte aktivitet. -->
+                  <!-- routerLink: Sender aktivitetens ID gennem URL'en. -->
+                  <button type="button"
+                          class="more-button"
+                          aria-label="Activity details"
+                          [routerLink]="['/paper-talk', activity.activityId]">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="currentColor"
+                         aria-hidden="true">
+                      <circle cx="12" cy="5" r="2.5"/>
+                      <circle cx="12" cy="12" r="2.5"/>
+                      <circle cx="12" cy="19" r="2.5"/>
+                    </svg>
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+          }
+
+        </div>
+      }
+
+    </div>
 
   </div>
 

@@ -31,4 +31,60 @@
 
   }
 
+  <!-- Indeholder knapperne til navigation mellem visningerne. -->
+  <div class="view-buttons">
+
+    <!-- routerLink: Navigerer til My Schedule, når brugeren klikker. -->
+    <button type="button" class="view-button"
+            routerLink="/my-schedule">
+
+      <!-- Viser Gallery-ikonet fra Angular Material. -->
+      <mat-icon>grid_view</mat-icon>
+      Gallery
+    </button>
+
+    <!-- Navigerer til Program Page. -->
+    <!-- selected-view: Fremhæver den nuværende visning. -->
+    <button type="button" class="view-button selected-view"
+            routerLink="/program">
+
+      <!-- Viser List-ikonet fra Angular Material. -->
+      <mat-icon>format_list_bulleted</mat-icon>
+      List
+
+    </button>
+
+    <!-- Viser Share-knappen uden funktionalitet. -->
+    <!-- disabled: Forhindrer brugeren i at trykke på knappen. -->
+    <button type="button" class="view-button" disabled>
+
+      <!-- Viser Share-ikonet fra Angular Material. -->
+      <mat-icon>share</mat-icon>
+      Share
+
+    </button>
+
+    <!-- Opretter knappen Show conflicts. -->
+    <!-- selected-view tilføjes, hvis showConflicts er true. -->
+    <!-- (click): Kalder metoden, når brugeren klikker. -->
+    <button type="button"
+            class="view-button"
+            [class.selected-view]="showConflicts"
+            (click)="toggleConflicts()">
+
+      <!-- Hvis showConflicts er true, vises et flueben. -->
+      @if (showConflicts) {
+        <mat-icon>check_circle</mat-icon>
+      } @else {
+        <!-- Ellers vises en tom cirkel. -->
+        <mat-icon>radio_button_unchecked</mat-icon>
+      }
+
+      Show conflicts
+
+    </button>
+
+  </div>
+
+
 </div>

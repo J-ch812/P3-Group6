@@ -20,7 +20,8 @@
   <app-date-navigation
     [conferenceDays]="conferenceDays"
     [selectedDate]="selectedDate"
-    (dateChange)="onDateChange($event)">
+    (dateChange)="onDateChange($event)"
+    (conflictsChange)="onConflictsChange($event)">
   </app-date-navigation>
 
 
@@ -43,18 +44,11 @@
          [session]: Passes session data to the SessionCard component. -->
     @for (session of filteredSessions; track session.sessionId) {
 
-      <!--Her sender vi brugerens valgte temaer fra ProgramPage til SessionCard. -->
-        <!-- [session]: Passes the current session to SessionCard.
-         [selectedThemes]: Passes the user's selected themes
-         so SessionCard can filter its individual activities. -->
-
-        <!-- Sender sessionen samt brugerens valgte temaer
-       og typer til SessionCard via property binding. -->
-
+      <!-- Sender sessionen og information om konflikter til SessionCard. -->
       <app-session-card
         [session]="session"
-        [selectedThemes]="selectedThemes">
-        [selectedTypes]="selectedTypes">
+        [showConflicts]="showConflicts"
+        [conflictingActivityIds]="getConflictingActivityIds()">
       </app-session-card>
     }
 
