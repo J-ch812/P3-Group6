@@ -15,7 +15,7 @@ import {PaperTalkPopupPage} from './paper-talk-popup-page/paper-talk-popup-page'
 
 
 export const routes: Routes = [
-  {path: '', component: PersonalSchedulePage},
+  {path: '', component: ProgramPage, pathMatch: 'full'},
   {path: 'program', component: ProgramPage},
   {path: 'my-schedule', component: PersonalSchedulePage},
   {path: 'all-templates', component: AllTemplates},
