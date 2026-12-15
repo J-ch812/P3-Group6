@@ -1,7 +1,7 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DateNavigation } from './date-navigation';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {DateNavigation} from './date-navigation';
 
-describe('DateNavigation', () => {
+describe('PersonalScheduleNavigation', () => {
   let component: DateNavigation;
   let fixture: ComponentFixture<DateNavigation>;
 

@@ -89,8 +89,8 @@ export class ProgramPage implements OnInit {
   selectedDate: string = '';
 
   // Bestemmer, om konflikter skal fremhæves.
-  // false: Konflikter fremhæves ikke som standard.
-  showConflicts: boolean = false;
+  // true: Konflikter fremhæves  som standard.
+  showConflicts: boolean = true;
 
   // Gemmer det, brugeren skriver i søgefeltet.
   searchQuery: string = '';
@@ -232,23 +232,10 @@ export class ProgramPage implements OnInit {
   }
 
 
-  // Modtager og gemmer den valgte dato fra DateNavigation.
+  // Modtager og gemmer den valgte dato fra PersonalScheduleNavigation.
   onDateChange(date: string): void {
     this.selectedDate = date;
   }
-
-  // Modtager knappens tilstand fra DateNavigation.
-  // Opdaterer, om konflikter skal vises i programmet.
-  onConflictsChange(showConflicts: boolean): void {
-    this.showConflicts = showConflicts;
-
-      // Tester, om knappens tilstand modtages.
-      console.log(this.showConflicts);
-
-      // Tester, hvilke aktiviteter der har konflikter.
-      console.log(this.getConflictingActivityIds());
-    }
-
 
   //Vores aktiviteter er lige nu opdelt i sessioner
   //Ved at samle dem i ét array kan vi nemmere sammenligne aktiviteter på tværs af sessioner.
@@ -423,7 +410,7 @@ export class ProgramPage implements OnInit {
 
         // sort(): Sorterer aktiviteterne efter deres starttidspunkt.
         // function: Angiver, hvordan to aktiviteter sammenlignes.
-        matchingActivities.sort(function(firstActivity, secondActivity) {
+        matchingActivities.sort(function (firstActivity, secondActivity) {
 
           // -1: Første aktivitet placeres før den anden.
           if (firstActivity.startTime < secondActivity.startTime) {
@@ -451,4 +438,15 @@ export class ProgramPage implements OnInit {
     // Returnerer de filtrerede og sorterede sessioner.
     return result;
   }
+
+  // Bestemmer, om dropdown-menuerne er åbne eller lukkede.
+  // boolean: Kan enten være true eller false.
+  isFilterOpen: boolean = false;
+
+  // Åbner eller lukker dropdown-menuen for typer.
+  // !: Vender værdien fra true til false eller omvendt.
+  openOrCloseFilterDropdown(): void {
+    this.isFilterOpen = !this.isFilterOpen;
+  }
+
 }

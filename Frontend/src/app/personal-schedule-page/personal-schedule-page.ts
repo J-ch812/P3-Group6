@@ -1,13 +1,15 @@
 import {Component, OnInit, signal} from "@angular/core";
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {ProgramHeader} from '../program-page/program-header/program-header';
-import {SearchBar} from '../program-page/search-bar/search-bar';
+import {RemoveActivityPopup} from '../remove-activity-popup/remove-activity-popup';
+import {PaperTalkPopup} from '../paper-talk-popup/paper-talk-popup';
+import {PersonalScheduleNavigation} from './personal-schedule-navigation/personal-schedule-navigation';
 import {rowIndexFor, mondayOf, dayIndexFor, SLOT_ROWS} from '../Service/schedule-slots';
 
 @Component({
   selector: 'app-my-schedule',
   standalone: true,
-  imports: [ProgramHeader, SearchBar],
+  imports: [ProgramHeader, PersonalScheduleNavigation, PaperTalkPopup, RemoveActivityPopup],
   templateUrl: './personal-schedule-page.html',
   styleUrl: './personal-schedule-page.css',
 })
@@ -77,5 +79,26 @@ export class PersonalSchedulePage implements OnInit {
       this.getPersonalSchedule();
     })
   }
+
+  //activity popup
+  isPopupOpen = false;
+  ChosenActivity: any;
+
+  //activity: any så metoden får den activitet man har trykket på
+  togglePopup(activity: any): void {
+    this.isPopupOpen = !this.isPopupOpen;
+    this.ChosenActivity = activity;
+  }
+
+  //remove-activity popup
+  isRemoveOpen = false;
+  ChosenActivityToRemove: any;
+
+  //activity: any så metoden får den activitet man har trykket på
+  toggleRemovePopup(activity: any): void {
+    this.isRemoveOpen = !this.isRemoveOpen;
+    this.ChosenActivityToRemove = activity;
+  }
+
 }
 

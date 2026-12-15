@@ -70,15 +70,11 @@
         </div>
 
         <!-- SVG: Tegner et ur-ikon. -->
-        <svg class="session-clock"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2"
-             aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M12 7v5l3 2"/>
-        </svg>
+        <div class="time">
+          <button class="icon-button" (click)="toggleSessionButton()" aria-label="Import activity">
+            <img [src]="isSessionImported()? 'import-selected.png': 'import.png'" alt=""/>
+          </button>
+        </div>
 
         <!-- Åbner eller lukker sessionens aktiviteter. -->
         <button type="button"
@@ -154,8 +150,7 @@
               includes() undersøger, om den aktuelle aktivitets ID findes i dette array.
               Vi bruger && fordi begge betingelser skal være sande-->
 
-              <div class="activity-card"
-                   [class.activity-conflict]="showConflicts && conflictingActivityIds.includes(activity.activityId)">
+              <div class="activity-card">
 
                 <div class="activity-info">
 
@@ -196,14 +191,11 @@
                   </svg>
 
                   <!-- SVG: Tegner aktivitetens ur-ikon. -->
-                  <svg viewBox="0 0 24 24"
-                       fill="none"
-                       stroke="currentColor"
-                       stroke-width="2"
-                       aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M12 7v5l3 2"/>
-                  </svg>
+                  <div class="time">
+                    <button class="icon-button" (click)="toggleButton(activity)" aria-label="Import activity">
+                      <img [src]="isImported(activity.activityId)? 'import-selected.png': 'import.png'" alt=""/>
+                    </button>
+                  </div>
 
                   <!-- Navigerer til Paper Talk for den valgte aktivitet. -->
                   <!-- routerLink: Sender aktivitetens ID gennem URL'en. -->

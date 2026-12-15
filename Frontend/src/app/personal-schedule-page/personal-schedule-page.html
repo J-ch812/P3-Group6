@@ -1,43 +1,41 @@
 <!-- Displays the reusable conference header component. -->
-<app-program-header></app-program-header>
+<app-program-header title="My Schedule" aria-label="My Schedule"></app-program-header>
 
-<!-- Receives search input from SearchBar to filter sessions. -->
-<!-- VENTER -- (searchChange) listens for events from SearchBar.
-   onSearchChange() calls the method in ProgramPage.
-   $event contains the user's search query. -->
-<app-search-bar></app-search-bar>
+<app-personal-schedule-navigation></app-personal-schedule-navigation>
 
-<p class="schedule-hint">Scroll down to view more activities</p>
+<p class="schedule-hint" aria-label="Scroll to view more activities">Scroll to view more activities</p>
 
 <div class="schedule">
   <div class="time-column">
-    <div class="time-header">Time</div>
+    <div class="time-header" aria-label="Time" title="Time">Time</div>
     <div class="time-labels">
-      <span>08:30</span>
-      <span>09:00</span>
-      <span>09:30</span>
-      <span>10:00</span>
-      <span>10:30</span>
-      <span>11:00</span>
-      <span>11:30</span>
-      <span>12:00</span>
-      <span>12:30</span>
-      <span>13:00</span>
-      <span>13:30</span>
-      <span>14:00</span>
-      <span>14:30</span>
-      <span>15:00</span>
-      <span>15:30</span>
+      <span aria-label="08:30" title="08:30">08:30</span>
+      <span aria-label="09:00" title="09:00">09:00</span>
+      <span aria-label="09:30" title="09:30">09:30</span>
+      <span aria-label="10:00" title="10:00">10:00</span>
+      <span aria-label="10:30" title="10:30">10:30</span>
+      <span aria-label="11:00" title="11:00">11:00</span>
+      <span aria-label="11:30<" title="11:30<">11:30</span>
+      <span aria-label="12:00<" title="12:00<">12:00</span>
+      <span aria-label="12:30" title="12:30">12:30</span>
+      <span aria-label="13:00" title="13:00">13:00</span>
+      <span aria-label="13:30" title="13:30">13:30</span>
+      <span aria-label="14:00" title="14:00">14:00</span>
+      <span aria-label="14:30" title="14:30">14:30</span>
+      <span aria-label="15:00" title="15:00">15:00</span>
+      <span aria-label="15:30" title="15:30">15:30</span>
     </div>
   </div>
   <div class="schedule-content">
     <!-- Header -->
     <div class="schedule-header">
-      <div>Mon</div>
-      <div>Tue</div>
-      <div>Wed</div>
-      <div>Thu</div>
-      <div>Fri</div>
+      <div class="schedule-header" aria-label="Weekdays" title="Weekdays">
+        <div aria-label="Monday" title="Monday">Mon</div>
+        <div aria-label="Tuesday" title="Tuesday">Tue</div>
+        <div aria-label="Wednesday" title="Wednesday">Wed</div>
+        <div aria-label="Thursday" title="Thursday">Thu</div>
+        <div aria-label="Friday" title="Friday">Fri</div>
+      </div>
     </div>
 
     <div class="schedule-grid">
@@ -50,16 +48,18 @@
           <!-- viser aktiviteterne  på den plads de skal være på-->
           @for (activity of slot; track activity.activityId) {
 
-            <div class="activity">
-              <div class="activity-info">
+            <div class="activity" (click)="togglePopup(activity)">
+              <div class="activity-info" [title]="activity.title">
                 <strong>{{ activity.title }}</strong>
                 <span class="time">
                 {{ activity.startTime.substring(11, 16) }} - {{ activity.endTime.substring(11, 16) }}
               </span>
               </div>
 
-
-              <button class="delete-activity" (click)="removeActivity(activity)">X</button>
+              <button class="delete-activity"
+                      title="Remove activity"
+                      aria-label="Remove activity" (click)="$event.stopPropagation(); toggleRemovePopup(activity)">X
+              </button>
             </div>
 
           }
@@ -71,3 +71,19 @@
     </div>
   </div>
 </div>
+
+<!-- viser popups-->
+@if (isPopupOpen) {
+  <app-paper-talk-popup
+    [activity]="ChosenActivity"
+    (close)="isPopupOpen = false">
+  </app-paper-talk-popup>
+}
+
+@if (isRemoveOpen) {
+  <app-remove-activity-popup
+    (remove)="removeActivity(ChosenActivityToRemove); isRemoveOpen=false"
+    (close)="isRemoveOpen = false">
+  </app-remove-activity-popup>
+
+}

@@ -65,6 +65,28 @@
   margin: 0;
 }
 
+.filter-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: white;
+  border: 1px solid #7B8492;
+  border-radius: 8px;
+  color: #168BFF;
+  font-size: 16px;
+  cursor: pointer;
+  margin-left: auto;
+  align-self: flex-end;
+  flex-shrink: 0;
+}
+
+.filter-button img {
+  width: 18px;
+  height: 18px;
+}
+
 /* Responsive header til mindre skærme. */
 @media (max-width: 1000px) {
 

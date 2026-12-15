@@ -30,4 +30,10 @@ export class PersonalSchedule {
       {activityId}
     );
   }
+
+  //(hasConflict(activity: any, personalScheduleList): boolean {
+  // for (const otherActivity of personalScheduleList) {
+  // if (activity.activityId !== otherActivity.activityId && activity.activityDate === otherActivity.activityDate &&
+  // activity.startTime < otherActivity.endTime && otherActivity.startTime < activity.endTime) {
+  // return true;}}return false;}
 }

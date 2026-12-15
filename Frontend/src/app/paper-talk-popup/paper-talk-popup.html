@@ -2,16 +2,19 @@
   <div class="popup-content">
 
     <div class="popup-header">
-      <button class="back-button" [routerLink]="[]">
-        ← Back to ‘Shooter Video Games’ Template
+      <button title="Back to the preview page" aria-label="Back to the preview page" type="button" class="back-button"
+              (click)="close.emit()">← Back
       </button>
 
-      <button class="full-page-button" [routerLink]="['/paper-talk-popup-page', 1]">
+      <button title="Do you wanna see the whole page?" aria-label="Do you wanna see the whole page?" type="button"
+              class="full-page-button" [routerLink]="['/paper-talk-popup-page', activity.activityId]">
         Do you wanna see the whole page? →
       </button>
     </div>
 
-    <app-paper-talk></app-paper-talk>
+    <app-paper-talk
+      [activity]="activity">
+    </app-paper-talk>
 
   </div>
 </div>

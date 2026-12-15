@@ -1,11 +1,14 @@
 <!-- Displays the reusable conference header component. -->
-<app-program-header></app-program-header>
+<app-program-header title="Favorites"></app-program-header>
 
 <!-- Receives search input from SearchBar to filter sessions. -->
 <!-- VENTER -- (searchChange) listens for events from SearchBar.
    onSearchChange() calls the method in ProgramPage.
    $event contains the user's search query. -->
-<app-search-bar></app-search-bar>
+<app-search-bar placeholder="Search templates, descriptions, themes"
+                title="Search templates, descriptions, themes"
+                aria-label="Search templates, descriptions, themes"
+                (searchChange)="onSearchChange($event)"></app-search-bar>
 
 <div class="template-header-buttons">
   <button class="buttons" aria-label="Create Templates" routerLink="/create-template">+ Create Template</button>
@@ -13,14 +16,12 @@
 
 <div class="favorites-page">
 
-  <h1>Personal Templates</h1>
-
   <h2 class="section-title">My Templates</h2>
   <p>Loaded: {{ myTemplateList().length }} templates</p>
 
   <div class="favorite-list">
 
-    @for (item of myTemplateList(); track $index) {
+    @for (item of filteredTemplates(myTemplateList()); track $index) {
       <div class="favorite-row">
 
         <div class="date">Mon, 2. Nov</div>
@@ -33,17 +34,38 @@
           <div class="favorite-content">
 
             <div class="favorite-header">
-              <h2>{{ item.title }}</h2>
+              <h2 [title]="item.title">{{ item.title }}</h2>
 
-              <button class="share-button" aria-label="Share template">
-                <img src="share-dark.png" alt="">
+              <button class="import-button"
+                      title="Import template"
+                      aria-label="Import template"
+                      (click)="$event.stopPropagation()">
+                + Import
               </button>
             </div>
+
             <div class="favorite-bottom">
 
               <div class="theme">
                 <span>Theme:</span>
                 <span class="theme-tag">{{ item.theme }}</span>
+              </div>
+
+              <div class="favorite-actions">
+
+                <button class="favorite-button"
+                        [title]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
+                        [attr.aria-label]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
+                        (click)="$event.stopPropagation(); toggleButton(item)">
+                  <img [src]="isFavorite(item.templateId) ? 'star-selected.png' : 'star-dark.png'" alt=""/>
+                </button>
+
+                <button class="share-button"
+                        title="Share template"
+                        aria-label="Share template"
+                        (click)="$event.stopPropagation()">
+                  <img src="share-dark.png" alt="">
+                </button>
               </div>
             </div>
           </div>
@@ -60,7 +82,7 @@
 
   <div class="favorite-list">
 
-    @for (item of favoriteList(); track $index) {
+    @for (item of filteredTemplates(favoriteList()); track $index) {
       <div class="favorite-row">
 
         <div class="date">Wed, 4. Nov</div>
@@ -73,9 +95,16 @@
           <div class="favorite-content">
 
             <div class="favorite-header">
-              <h2>{{ item.title }}</h2>
-              <button class="import-button">+ Import</button>
+              <h2 [title]="item.title">{{ item.title }}</h2>
+
+              <button class="import-button"
+                      title="Import template"
+                      aria-label="Import template"
+                      (click)="$event.stopPropagation()">
+                + Import
+              </button>
             </div>
+
             <div class="favorite-bottom">
 
               <div class="theme">
@@ -83,11 +112,22 @@
                 <span class="theme-tag">{{ item.theme }}</span>
               </div>
 
-              <button class="favorite-button" (click)="toggleButton(item); $event.stopPropagation()"
-                      aria-label="Remove from favorites">
-                <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
-              </button>
+              <div class="favorite-actions">
 
+                <button class="favorite-button"
+                        [title]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
+                        [attr.aria-label]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
+                        (click)="$event.stopPropagation(); toggleButton(item)">
+                  <img [src]="isFavorite(item.templateId) ? 'star-selected.png' : 'star-dark.png'" alt=""/>
+                </button>
+
+                <button class="share-button"
+                        title="Share template"
+                        aria-label="Share template"
+                        (click)="$event.stopPropagation()">
+                  <img src="share-dark.png" alt="">
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -1,8 +1,10 @@
 import {Component, EventEmitter, Output} from '@angular/core';
 import {Addactivity} from "../../Addactivitypopup/addactivity";
+import {RemoveActivityPopup} from "../../remove-activity-popup/remove-activity-popup";
+import {PaperTalkPopup} from '../../paper-talk-popup/paper-talk-popup';
 
 @Component({
-  imports: [Addactivity],
+  imports: [Addactivity, RemoveActivityPopup, PaperTalkPopup],
   selector: 'app-create-template-schedule',
   styleUrl: './create-template-schedule.css',
   templateUrl: './create-template-schedule.html',
@@ -54,5 +56,26 @@ export class CreateTemplateSchedule {
         activity => activity.activityId !== activityId
       );
     this.scheduleChange.emit(this.selectedActivities.flat());
+  }
+
+  //activity popup
+  isPopupOpen = false;
+  ChosenActivity: any;
+
+  //activity: any så metoden får den activitet man har trykket på
+  togglePopup(activity: any): void {
+    this.isPopupOpen = !this.isPopupOpen;
+    this.ChosenActivity = activity;
+  }
+
+  // Remove Activity-popup
+  isRemoveOpen = false;
+  ChosenActivityToRemove: any;
+  ChosenSlotToRemove: number = 0;
+
+  toggleRemovePopup(slot: number, activity: any): void {
+    this.isRemoveOpen = !this.isRemoveOpen;
+    this.ChosenSlotToRemove = slot;
+    this.ChosenActivityToRemove = activity;
   }
 }

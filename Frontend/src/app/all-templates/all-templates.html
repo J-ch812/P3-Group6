@@ -1,11 +1,15 @@
 <!-- Displays the reusable conference header component. -->
-<app-program-header></app-program-header>
+<app-program-header title="All Templates" aria-label="All Templates"></app-program-header>
 
 <!-- Receives search input from SearchBar to filter sessions. -->
 <!-- VENTER -- (searchChange) listens for events from SearchBar.
    onSearchChange() calls the method in ProgramPage.
    $event contains the user's search query. -->
-<app-search-bar></app-search-bar>
+<app-search-bar title="Search templates, descriptions, themes"
+                aria-label="Search templates, descriptions, themes"
+                placeholder="Search templates, descriptions, themes"
+                (searchChange)="onSearchChange($event)"
+></app-search-bar>
 
 <div class="template-header-buttons">
 
@@ -20,8 +24,6 @@
 
 
 <div class="templates-page">
-
-  <h1>All Templates</h1>
 
   @if (selectedThemes.includes('Games') || selectedThemes.length === 0) {
     <section class="categories">

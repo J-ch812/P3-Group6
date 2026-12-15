@@ -15,8 +15,13 @@
     </p>
 
     <!-- Viser konferencens programtitel. -->
-    <h1>CHI '26 Program</h1>
+    <h1>{{ title }}</h1>
 
   </div>
+
+  <!-- sender besked til progra-header at man har trykket på den -->
+  <button class="filter-button" type="button" (click)="filter.emit()">
+    <img src="filter-blue.png" alt=""> Filter
+  </button>
 
 </header>

@@ -16,6 +16,9 @@ import {Conference} from '../Service/conference';
 // implements: Klassen skal overholde OnInit-interfacet.
 export class PaperTalk implements OnInit {
 
+  // Får den valgte aktivitet fra paper talk popup
+  @Input() activity: any;
+
   // Signal opdaterer automatisk visningen, når listen ændres.
   activityList = signal<any[]>([]);
   personalScheduleList = signal<any[]>([]);
@@ -32,11 +35,17 @@ export class PaperTalk implements OnInit {
     // Henter brugerens personlige skema.
     this.getPersonalSchedule();
 
-    //henter Activity id
-    this.route.paramMap.subscribe(params => {
-      let id = Number(params.get('id'));
-      this.getActivity(id);
-    })
+    // henter aktiviteten fra papertalk popuppen.
+    if (this.activity) {
+      this.activityList.set([this.activity]);
+    } else {
+
+      //henter Activity id
+      this.route.paramMap.subscribe(params => {
+        let id = Number(params.get('id'));
+        this.getActivity(id);
+      })
+    }
   }
 
   //henter Activities fra backend go gemmer den i signal
