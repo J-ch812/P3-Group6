@@ -12,31 +12,34 @@
     </button>
   </div>
   <nav>
-    <button>
+    <button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       <img src="/chilogo.png" class="chi-logo" alt="Chi logo">
       CHI 2026 Home
     </button>
 
     <!-- Navigerer til Program Page. -->
-    <button routerLink="/program">
+    <button routerLink="/program" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       <mat-icon>format_list_bulleted</mat-icon>
       Program
     </button>
 
-    <button class="active" routerLink="/my-schedule">
+
+
+
+    <button routerLink="/my-schedule" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       <mat-icon>event_available</mat-icon>
       My Schedule
     </button>
 
 
-    <button class="active" routerLink="/all-templates">
+    <button routerLink="/all-templates" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       <mat-icon>web_asset</mat-icon>
       All Curated Schedules
     </button>
-    <button class="active" routerLink="/favorite">
+    <button routerLink="/favorite" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       Favourite Schedules
     </button>
-    <button class="active" routerLink="/create-template">
+    <button routerLink="/create-template" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       Create Curated Schedule
     </button>
 

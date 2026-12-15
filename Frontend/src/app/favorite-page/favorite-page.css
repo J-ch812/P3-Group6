@@ -18,7 +18,7 @@
   padding: 4px 10px;
   color: #757E89;
   font-size: 20px;
-  font-family: Inter, sans-serif;
+  font-family: Arial, sans-serif;
   font-weight: 400;
   cursor: pointer;
 }
@@ -33,7 +33,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 40px;
-  font-family: Inter, sans-serif;
+  font-family: Arial, sans-serif;
 }
 
 h1 {

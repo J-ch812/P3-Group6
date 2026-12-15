@@ -15,6 +15,6 @@ export class ProgramHeader {
   // EventEmitter<string[]>: Sender et array af strings.
   @Output() filter = new EventEmitter<string[]>();
   // gør titlen dynamisk
-  @Input() title: string = "CHI '26 Program";
+  @Input() title: string = "Program";
 
 }

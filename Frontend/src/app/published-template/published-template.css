@@ -10,7 +10,7 @@
 
   padding: 40px;
 
-  font-family: Inter, sans-serif;
+  font-family: Arial, sans-serif;
 
   color: #292B3B;
 
@@ -118,7 +118,7 @@
   display: flex;
   background: white;
   border-radius: 20px;
-  font-family: Inter, sans-serif;
+  font-family: Arial, sans-serif;
   box-sizing: border-box;
   max-height: 75vh;
   overflow: auto;
@@ -313,7 +313,7 @@
 
   color: #465372;
 
-  font-family: Inter, sans-serif;
+  font-family: Arial, sans-serif;
 
   font-size: 20px;
 
