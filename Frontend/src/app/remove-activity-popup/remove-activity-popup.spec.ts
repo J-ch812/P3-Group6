@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DateNavigation } from './date-navigation';
+import { RemoveActivityPopup } from './remove-activity-popup';
 
-describe('DateNavigation', () => {
-  let component: DateNavigation;
-  let fixture: ComponentFixture<DateNavigation>;
+describe('RemoveActivityPopup', () => {
+  let component: RemoveActivityPopup;
+  let fixture: ComponentFixture<RemoveActivityPopup>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DateNavigation],
+      imports: [RemoveActivityPopup],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(DateNavigation);
+    fixture = TestBed.createComponent(RemoveActivityPopup);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

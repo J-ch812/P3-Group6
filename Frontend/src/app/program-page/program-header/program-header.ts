@@ -1,5 +1,5 @@
 // Component: Definerer en Angular-komponent.
-import {Component, EventEmitter, Output} from '@angular/core';
+import {Component, EventEmitter, Output, Input} from '@angular/core';
 
 @Component({
   imports: [],
@@ -14,5 +14,7 @@ export class ProgramHeader {
   // @Output(): Gør det muligt at sende data til parent-komponenten(program-page)
   // EventEmitter<string[]>: Sender et array af strings.
   @Output() filter = new EventEmitter<string[]>();
+  // gør titlen dynamisk
+  @Input() title: string = "CHI '26 Program";
 
 }

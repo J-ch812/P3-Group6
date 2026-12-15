@@ -1,0 +1,45 @@
+<!-- Viser navigationen mellem konferencens datoer. -->
+<div class="date-navigation">
+
+  <!-- Indeholder knapperne til navigation mellem visningerne. -->
+  <div class="view-buttons">
+
+    <!-- routerLink: Navigerer til My Schedule, når brugeren klikker. -->
+    <button type="button" class="view-button"
+            routerLink="/my-schedule">
+      Calender
+    </button>
+
+    <!-- Viser Share-knappen uden funktionalitet. -->
+    <!-- disabled: Forhindrer brugeren i at trykke på knappen. -->
+    <button type="button" class="view-button">
+
+      <!-- Viser Share-ikonet fra Angular Material. -->
+      <mat-icon>share</mat-icon>
+      Share
+    </button>
+
+    <!-- Opretter knappen Show conflicts. -->
+    <!-- selected-view tilføjes, hvis showConflicts er true. -->
+    <!-- (click): Kalder metoden, når brugeren klikker. -->
+    <button type="button"
+            class="view-button"
+            [class.selected-view]="showConflicts"
+            (click)="toggleConflicts()">
+
+      <!-- Hvis showConflicts er true, vises et flueben. -->
+      @if (showConflicts) {
+        <mat-icon>check_circle</mat-icon>
+      } @else {
+        <!-- Ellers vises en tom cirkel. -->
+        <mat-icon>radio_button_unchecked</mat-icon>
+      }
+
+      Show conflicts
+
+    </button>
+
+  </div>
+
+
+</div>

@@ -1,0 +1,19 @@
+<div class="popup-background">
+  <div class="popup">
+
+    <div class="popup-header">
+      <h1>Remove this talk?</h1>
+      <p>Are you sure you want to remove this talk from your schedule?</p>
+    </div>
+
+    <div class="button-container">
+      <button class="remove-button" (click)="remove.emit()">
+        <span class="circle"></span>Yes, remove
+      </button>
+
+      <button class="cancel-button" (click)="close.emit()">
+        <span class="circle"></span>No, don’t remove
+      </button>
+    </div>
+  </div>
+</div>

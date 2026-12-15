@@ -1,0 +1,107 @@
+/* Bestemmer navigationsrækkens placering. */
+.date-navigation {
+  display: flex;
+  justify-content: flex-end;
+  background-color: #ffffff;
+  padding: 15px 45px;
+  border-top: 1px solid #d5dbe3;
+  border-bottom: 1px solid #788291;
+  box-sizing: border-box;
+}
+
+/* Placerer navigationsknapperne ved siden af hinanden. */
+.view-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Bestemmer knappernes udseende. */
+.view-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 115px;
+  height: 36px;
+  padding: 5px 15px;
+
+  background-color: white;
+  border: 1px solid #435273;
+  border-radius: 25px;
+
+  color: #435273;
+  font-size: 16px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* Fremhæver knappen, når musen holdes over den. */
+.view-button:hover:not(:disabled) {
+  background-color: #f0f4fc;
+}
+
+/* Fremhæver den valgte visning. */
+.view-button.selected-view {
+  background-color: #e4ecfc;
+}
+
+/* Bestemmer ikonernes størrelse. */
+.view-button mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Viser, at knappen endnu ikke kan anvendes. */
+.view-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* Responsive navigation til mindre skærme. */
+@media (max-width: 1000px) {
+
+  .date-navigation {
+    padding: 12px 10px;
+  }
+
+  .view-buttons {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .view-button {
+    min-width: 0;
+    font-size: 14px;
+    padding: 5px 12px;
+  }
+}
+
+/* Responsive navigation til mobiltelefoner. */
+@media (max-width: 700px) {
+
+  /* Fordeler knapperne på to kolonner. */
+  .view-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .view-button {
+    width: 100%;
+    height: 38px;
+    font-size: 13px;
+    padding: 5px;
+  }
+
+  .view-button mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}

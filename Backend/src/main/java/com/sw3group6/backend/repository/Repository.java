@@ -62,7 +62,6 @@ public class Repository {
         return activities;
     }
 
-
 //User
 
     public User findUser() {

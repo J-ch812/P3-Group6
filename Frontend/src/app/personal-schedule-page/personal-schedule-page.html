@@ -1,13 +1,9 @@
 <!-- Displays the reusable conference header component. -->
-<app-program-header></app-program-header>
+<app-program-header title="My Schedule"></app-program-header>
 
-<!-- Receives search input from SearchBar to filter sessions. -->
-<!-- VENTER -- (searchChange) listens for events from SearchBar.
-   onSearchChange() calls the method in ProgramPage.
-   $event contains the user's search query. -->
-<app-search-bar></app-search-bar>
+<app-personal-schedule-navigation></app-personal-schedule-navigation>
 
-<p class="schedule-hint">Scroll down to view more activities</p>
+<p class="schedule-hint">Scroll to view more activities</p>
 
 <div class="schedule">
   <div class="time-column">
@@ -50,7 +46,7 @@
           <!-- viser aktiviteterne  på den plads de skal være på-->
           @for (activity of slot; track activity.activityId) {
 
-            <div class="activity">
+            <div class="activity" (click)="togglePopup(activity)">
               <div class="activity-info">
                 <strong>{{ activity.title }}</strong>
                 <span class="time">
@@ -59,7 +55,7 @@
               </div>
 
 
-              <button class="delete-activity" (click)="removeActivity(activity)">X</button>
+              <button class="delete-activity" (click)="$event.stopPropagation(); toggleRemovePopup(activity)">X</button>
             </div>
 
           }
@@ -71,3 +67,19 @@
     </div>
   </div>
 </div>
+
+<!-- viser popups-->
+@if (isPopupOpen) {
+  <app-paper-talk-popup
+    [activity]="ChosenActivity"
+    (close)="isPopupOpen = false">
+  </app-paper-talk-popup>
+}
+
+@if (isRemoveOpen) {
+  <app-remove-activity-popup
+    (remove)="removeActivity(ChosenActivityToRemove); isRemoveOpen=false"
+    (close)="isRemoveOpen = false">
+  </app-remove-activity-popup>
+
+}

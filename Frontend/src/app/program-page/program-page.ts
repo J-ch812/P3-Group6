@@ -232,7 +232,7 @@ export class ProgramPage implements OnInit {
   }
 
 
-  // Modtager og gemmer den valgte dato fra DateNavigation.
+  // Modtager og gemmer den valgte dato fra PersonalScheduleNavigation.
   onDateChange(date: string): void {
     this.selectedDate = date;
   }
