@@ -78,7 +78,7 @@
 /* Skemaets indhold */
 .schedule-content {
   flex: 1;
-  min-width: 750px;
+  min-width: 650px;
   display: flex;
   flex-direction: column;
 }

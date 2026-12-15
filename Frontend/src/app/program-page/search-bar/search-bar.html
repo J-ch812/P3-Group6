@@ -9,8 +9,9 @@
   <!-- #searchInput: Giver adgang til inputfeltets værdi. -->
   <!-- (input): Kalder onSearch(), hver gang brugeren ændrer teksten. -->
   <input type="search"
-         placeholder="Search sessions, contents, people, notes, themes"
-         aria-label="Search conference program"
+         [placeholder]="placeholder"
+         aria-label="Search"
+         title="Search"
          #searchInput
          (input)="onSearch(searchInput.value)">
 

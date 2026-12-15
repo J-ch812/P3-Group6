@@ -3,12 +3,13 @@ import {Component, OnInit, signal, computed} from '@angular/core';
 import {ActivatedRoute, RouterLink,} from '@angular/router';
 import {Template} from '../Service/template';
 import {Favorite} from '../Service/favorite';
+import {PaperTalkPopup} from '../paper-talk-popup/paper-talk-popup';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {rowIndexFor, mondayOf, dayIndexFor, SLOT_ROWS} from '../Service/schedule-slots';
 import {Sharedschedulepopup, SharedScheduleItem} from '../SharedSchedulePopup/sharedschedule';
 
 @Component({
-  imports: [RouterLink, Sharedschedulepopup],
+  imports: [RouterLink, Sharedschedulepopup, PaperTalkPopup],
   selector: 'app-published-template',
   styleUrl: './published-template.css',
   templateUrl: './published-template.html',
@@ -205,5 +206,15 @@ export class PublishedTemplate implements OnInit {
         this.getFavorite()
       });
     }
+  }
+
+  //activity popup
+  isPopupOpen = false;
+  ChosenActivity: any;
+
+  //activity: any så metoden får den activitet man har trykket på
+  togglePopup(activity: any): void {
+    this.isPopupOpen = !this.isPopupOpen;
+    this.ChosenActivity = activity;
   }
 }

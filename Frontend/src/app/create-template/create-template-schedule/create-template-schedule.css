@@ -161,6 +161,11 @@
   box-sizing: border-box;
   min-width: 0;
   overflow: hidden;
+  cursor: pointer;
+}
+
+.activity:hover {
+  background-color: #d5e3fc;
 }
 
 .activity-info {

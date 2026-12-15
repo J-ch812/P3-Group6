@@ -20,6 +20,9 @@ export class FavoritePage implements OnInit {
   myTemplateList = signal<any[]>([]);
   favoriteList = signal<any[]>([]);
 
+  // Gemmer det, brugeren skriver i søgefeltet.
+  searchQuery = signal<string>('');
+
   //giver adgang til favorite-page.ts
 
   constructor(private favorite: Favorite) {
@@ -58,4 +61,61 @@ export class FavoritePage implements OnInit {
       });
     }
   }
+
+  // Modtager og gemmer brugerens søgning fra SearchBar.
+  onSearchChange(query: string): void {
+    this.searchQuery.set(query);
+  }
+
+  // Returnerer sessioner med aktiviteter, der matcher brugerens valg.
+  // get: Gør det muligt at tilgå resultatet som en property.
+  filteredTemplates(templates: any[]): any[] {
+
+    // Fjerner mellemrum og konverterer søgningen til små bogstaver.
+    const query = this.searchQuery().trim().toLowerCase();
+
+    // Gemmer de any, der matcher filtreringen.
+    const result: any[] = [];
+
+    // Gennemgår alle template.
+    for (const template of templates) {
+
+      // Undersøger, om aktivitetens eller sessionens titel
+      // Undersøger, om aktiviteten matcher brugerens søgning.
+      let matchesSearch = false;
+
+// En tom søgning betyder, at alle aktiviteter accepteres.
+      if (query === '') {
+        matchesSearch = true;
+
+      } else {
+
+        // Undersøger, om template titel matcher søgningen.
+        if (template.title != null &&
+          template.title.toLowerCase().includes(query)) {
+          matchesSearch = true;
+        }
+
+        // Undersøger, om  template.description matcher søgningen.
+        if (template.description != null &&
+          template.description.toLowerCase().includes(query)) {
+          matchesSearch = true;
+        }
+
+        // Undersøger, om template theme matcher søgningen.
+        if (template.theme != null &&
+          template.theme.toLowerCase().includes(query)) {
+          matchesSearch = true;
+        }
+      }
+
+      if (matchesSearch) {
+        result.push(template);
+      }
+    }
+    // Returnerer de filtrerede og sorterede sessioner.
+    return result;
+  }
+
+
 }
