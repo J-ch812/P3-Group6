@@ -22,7 +22,7 @@ import {MatIconModule} from '@angular/material/icon';
 export class PersonalScheduleNavigation {
   // Bestemmer, om konflikter skal vises.
   // false: Konflikter vises ikke som standard.
-  showConflicts: boolean = false;
+  showConflicts: boolean = true;
 
   // @Output(): Sender knappens tilstand til ProgramPage.
   // EventEmitter<boolean>: Sender enten true eller false.

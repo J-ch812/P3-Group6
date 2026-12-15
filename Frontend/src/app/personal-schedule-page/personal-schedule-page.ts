@@ -17,15 +17,19 @@ export class PersonalSchedulePage implements OnInit {
   // Gemmer aktiviteterne fra brugerens personlige skema.
   // Signal opdaterer automatisk visningen, når listen ændres.
   personalScheduleList = signal<any[]>([]);
+  conflictingIds = signal<number[]>([]);
 
-  //giver adgang til metoderne i personalSchedule.ts i service
+  //giver adgang til metoderne i service
   constructor(private personalSchedule: PersonalSchedule) {
   }
 
   getPersonalSchedule() {
+
+    //henter brugerens personlig skema og gemmer den i personalScheduleList
+    // Kalder på metoden conflictingIds() hvor den gemmer activiteterne der erinde i den
     this.personalSchedule.getPersonalSchedule().subscribe((result: any) => {
       this.personalScheduleList.set(result);
-      console.log(result);
+      this.getConflictingActivityIds();
     })
   }
 
@@ -100,5 +104,38 @@ export class PersonalSchedulePage implements OnInit {
     this.ChosenActivityToRemove = activity;
   }
 
+  // Bestemmer, om konflikter skal fremhæves.
+  // true: Konflikter fremhæves  som standard.
+  showConflicts: boolean = true;
+
+  onConflictsChange(showConflicts: boolean): void {
+    this.showConflicts = showConflicts;
+  }
+
+  // Finder ID'er på aktiviteter, der overlapper hinanden.
+  getConflictingActivityIds(): void {
+
+    const activities = this.personalScheduleList();
+
+    // nulstiller listen med konflict
+    this.conflictingIds.set([]);
+
+    // Gennemgår alle aktiviteter.
+    for (const activity of activities) {
+
+
+      // kald er på checkConflict() fra backend og sender activity
+      //subscribe() venter på svar og resulat akn endne være true eller false
+      this.personalSchedule.checkConflict(activity).subscribe(result => {
+
+        if (result) {
+
+          //Gemmer og update() den nye liste, hvis der er konflit
+          this.conflictingIds.update(ids => [...ids, activity.activityId]);
+
+        }
+      });
+    }
+  }
 }
 

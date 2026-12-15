@@ -155,6 +155,16 @@
   background-color: #d5e3fc;
 }
 
+/* Fremhæver aktiviteter med konflikter. */
+.activity.conflict {
+  background: #FFE5E5;
+  border: 1px solid #C62828;
+}
+
+.activity.conflict:hover {
+  background: #FFD0D0;
+}
+
 /* Placerer tidspunkt og titel under hinanden. */
 .activity-info {
   display: flex;

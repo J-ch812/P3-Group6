@@ -50,8 +50,8 @@
       <!-- Sender sessionen og information om konflikter til SessionCard. -->
       <app-session-card
         [session]="session"
-        [showConflicts]="showConflicts"
-        [conflictingActivityIds]="getConflictingActivityIds()">
+        [conflictingActivityIds]="conflictingIds()"
+        (scheduleChanged)="getConflictingActivityIds()">
       </app-session-card>
     }
 

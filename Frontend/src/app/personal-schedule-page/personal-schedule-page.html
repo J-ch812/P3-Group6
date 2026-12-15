@@ -1,7 +1,8 @@
 <!-- Displays the reusable conference header component. -->
 <app-program-header title="My Schedule" aria-label="My Schedule"></app-program-header>
 
-<app-personal-schedule-navigation></app-personal-schedule-navigation>
+<app-personal-schedule-navigation
+  (conflictsChange)="onConflictsChange($event)"></app-personal-schedule-navigation>
 
 <p class="schedule-hint" aria-label="Scroll to view more activities">Scroll to view more activities</p>
 
@@ -48,7 +49,8 @@
           <!-- viser aktiviteterne  på den plads de skal være på-->
           @for (activity of slot; track activity.activityId) {
 
-            <div class="activity" (click)="togglePopup(activity)">
+            <div class="activity" (click)="togglePopup(activity)"
+                 [class.conflict]="showConflicts && conflictingIds().includes(activity.activityId)">
               <div class="activity-info" [title]="activity.title">
                 <strong>{{ activity.title }}</strong>
                 <span class="time">

@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, signal} from '@angular/core';
+import {Component, Input, Output, OnInit, signal, EventEmitter} from '@angular/core';
 import type {Session} from '../program-page';
 import {DatePipe} from '@angular/common';
 
@@ -17,6 +17,9 @@ import {firstValueFrom} from 'rxjs';
 export class SessionCard implements OnInit {
 
   personalScheduleList = signal<any[]>([]);
+
+  // Giver ProgramPage besked, når brugerens personlige skema ændres.
+  @Output() scheduleChanged = new EventEmitter<void>();
 
   // Dependency injection: Angular leverer automatisk Conference-servicen.
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
@@ -49,10 +52,17 @@ export class SessionCard implements OnInit {
     if (this.isImported(activity.activityId)) {
       this.personalschedule.removeActivity(activity.activityId).subscribe((result: any) => {
         this.getPersonalSchedule();
+
+        // giver program page besked på ændingen
+        this.scheduleChanged.emit();
+
       });
     } else {
       this.personalschedule.importActivity(activity).subscribe((result: any) => {
         this.getPersonalSchedule()
+
+        // giver program page besked på ændingen
+        this.scheduleChanged.emit();
       });
     }
   }
@@ -79,9 +89,6 @@ export class SessionCard implements OnInit {
   // required: true betyder, at en session skal modtages.
   // !: Fortæller TypeScript, at session får en værdi senere.
   @Input({required: true}) session!: Session;
-
-  // Modtager information om, hvorvidt konflikter skal vises.
-  @Input() showConflicts: boolean = false;
 
 // Modtager ID'er på aktiviteter med konflikter.
   @Input() conflictingActivityIds: number[] = [];

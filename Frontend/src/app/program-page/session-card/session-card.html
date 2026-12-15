@@ -150,7 +150,8 @@
               includes() undersøger, om den aktuelle aktivitets ID findes i dette array.
               Vi bruger && fordi begge betingelser skal være sande-->
 
-              <div class="activity-card">
+              <div class="activity-card"
+                   [class.activity-conflict]="isImported(activity.activityId) && conflictingActivityIds.includes(activity.activityId)">
 
                 <div class="activity-info">
 
