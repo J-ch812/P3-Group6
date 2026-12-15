@@ -1,6 +1,5 @@
 // Importerer Angular-funktionalitet og lifecycle-interfacet OnInit.
-import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
-import {Component, OnInit, signal} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit, signal} from '@angular/core';
 
 // Importerer de underkomponenter, som ProgramPage anvender.
 import {SessionCard} from './session-card/session-card';
@@ -104,7 +103,8 @@ export class ProgramPage implements OnInit {
 
   // Dependency injection: Angular leverer automatisk Conference-servicen.
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
-  constructor( private conferenceService: Conference, private changeDetectorRef: ChangeDetectorRef, private personalSchedule: PersonalSchedule) {
+  constructor(private conferenceService: Conference, private changeDetectorRef: ChangeDetectorRef, private personalSchedule: PersonalSchedule) {
+  }
 
 // ngOnInit(): Kaldes automatisk af Angular, når komponenten initialiseres.
   // void: Metoden returnerer ikke en værdi.
