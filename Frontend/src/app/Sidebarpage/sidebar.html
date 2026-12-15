@@ -22,25 +22,21 @@
       <mat-icon>format_list_bulleted</mat-icon>
       Program
     </button>
-
-
-
-
     <button routerLink="/my-schedule" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
-      <mat-icon>event_available</mat-icon>
+      <mat-icon>schedule</mat-icon>
       My Schedule
     </button>
-
-
     <button routerLink="/all-templates" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
-      <mat-icon>web_asset</mat-icon>
+      <mat-icon>table_view</mat-icon> <!-- web_asset -->
       All Curated Schedules
     </button>
     <button routerLink="/favorite" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+      <mat-icon>star</mat-icon> <!-- event_available -->
       Favourite Schedules
     </button>
     <button routerLink="/create-template" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
-      Create Curated Schedule
+      <mat-icon>upload</mat-icon> <!-- export_notes upload -->
+      Create Schedule
     </button>
 
 <!--    <button>

@@ -5,9 +5,9 @@
 <!-- VENTER -- (searchChange) listens for events from SearchBar.
    onSearchChange() calls the method in ProgramPage.
    $event contains the user's search query. -->
-<app-search-bar title="Search templates, descriptions, themes"
-                aria-label="Search templates, descriptions, themes"
-                placeholder="Search templates, descriptions, themes"
+<app-search-bar title="Search curated schedules, descriptions, themes"
+                aria-label="Search curated schedules, descriptions, themes"
+                placeholder="Search curated schedules, descriptions, themes"
                 (searchChange)="onSearchChange($event)"
 ></app-search-bar>
 
@@ -18,7 +18,7 @@
     (themesChange)="onThemesChange($event)">
   </app-template-filter>
 
-  <button class="buttons" aria-label="Create Templates" routerLink="/create-template">+ Create Template</button>
+  <button class="buttons" aria-label="Create Schedule" routerLink="/create-template">+ Create Schedule</button>
 
 </div>
 
@@ -47,7 +47,7 @@
               </div>
 
               <div class="template-footer">
-                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Import template">
+                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Import Schedule">
                   + Import
                 </button>
                 <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"
@@ -62,7 +62,7 @@
 
         <div class="divider">
 
-          <button class="arrow-button" aria-label="Show more templates" (click)="toggleShowMoreGames()">
+          <button class="arrow-button" aria-label="Show more curated schedules" (click)="toggleShowMoreGames()">
             <img [src]="showMoreGames ? 'arrow-up.png' : 'arrow-down.png'" alt=""/>
           </button>
 
@@ -95,7 +95,7 @@
               </div>
 
               <div class="template-footer">
-                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Import template">
+                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Import Schedule">
                   + Import
                 </button>
 
@@ -110,7 +110,7 @@
 
         <div class="divider">
 
-          <button class="arrow-button" aria-label="Show more templates" (click)="toggleShowMoreBiolgy()">
+          <button class="arrow-button" aria-label="Show more curated schedules" (click)="toggleShowMoreBiolgy()">
             <img [src]="showMoreBiolgy ? 'arrow-up.png' : 'arrow-down.png'" alt=""/>
           </button>
 

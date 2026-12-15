@@ -1,23 +1,23 @@
 <!-- Displays the reusable conference header component. -->
-<app-program-header title="Favorite Currated Schedules"></app-program-header>
+<app-program-header title="Favorite Curated Schedules" [showFilter]="false" aria-label="Favorite Curated Schedules"></app-program-header>
 
 <!-- Receives search input from SearchBar to filter sessions. -->
 <!-- VENTER -- (searchChange) listens for events from SearchBar.
    onSearchChange() calls the method in ProgramPage.
    $event contains the user's search query. -->
-<app-search-bar placeholder="Search templates, descriptions, themes"
-                title="Search templates, descriptions, themes"
-                aria-label="Search templates, descriptions, themes"
+<app-search-bar placeholder="Search curated schedules, descriptions, themes"
+                title="Search curated schedules, descriptions, themes"
+                aria-label="Search curated schedules, descriptions, themes"
                 (searchChange)="onSearchChange($event)"></app-search-bar>
 
 <div class="template-header-buttons">
-  <button class="buttons" aria-label="Create Templates" routerLink="/create-template">+ Create Template</button>
+  <button class="buttons" aria-label="Create Schedule" routerLink="/create-template">+ Create Schedule</button>
 </div>
 
 <div class="favorites-page">
 
-  <h2 class="section-title">My Templates</h2>
-  <p>Loaded: {{ myTemplateList().length }} templates</p>
+  <h2 class="section-title">My Published Schedules</h2>
+  <p>Loaded: {{ myTemplateList().length }} schedules</p>
 
   <div class="favorite-list">
 
@@ -37,8 +37,8 @@
               <h2 [title]="item.title">{{ item.title }}</h2>
 
               <button class="import-button"
-                      title="Import template"
-                      aria-label="Import template"
+                      title="Import Schedule"
+                      aria-label="Import Schedule"
                       (click)="$event.stopPropagation()">
                 + Import
               </button>
@@ -61,8 +61,8 @@
                 </button>
 
                 <button class="share-button"
-                        title="Share template"
-                        aria-label="Share template"
+                        title="Share Schedule"
+                        aria-label="Share Schedule"
                         (click)="$event.stopPropagation()">
                   <img src="share-dark.png" alt="">
                 </button>
@@ -98,8 +98,8 @@
               <h2 [title]="item.title">{{ item.title }}</h2>
 
               <button class="import-button"
-                      title="Import template"
-                      aria-label="Import template"
+                      title="Import Schedule"
+                      aria-label="Import Schedule"
                       (click)="$event.stopPropagation()">
                 + Import
               </button>
@@ -122,8 +122,8 @@
                 </button>
 
                 <button class="share-button"
-                        title="Share template"
-                        aria-label="Share template"
+                        title="Share Schedule"
+                        aria-label="Share Schedule"
                         (click)="$event.stopPropagation()">
                   <img src="share-dark.png" alt="">
                 </button>

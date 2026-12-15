@@ -1,5 +1,5 @@
 <div class="template-page">
-  <a class="back-button" routerLink="/all-templates" title="Back to All Templates">← Back to All Templates</a>
+  <a class="back-button" routerLink="/all-templates" title="Back to All Curated Schedules">← Back to All Curated Schedules</a>
 
   @for (item of templateList(); track item.templateId) {
     <div class="template-header">
@@ -75,9 +75,9 @@
     </div>
     <div class="template-buttons">
       <!-- Åbner pop-up'en, hvor templaten sammenlignes med mit skema -->
-      <button aria-label="Import template" title="Import template" (click)="openPopup(item)">
+      <button aria-label="Import Schedule" title="Import Schedule" (click)="openPopup(item)">
         <img src="import-template.png" alt="">
-        <span>Import template</span>
+        <span>Import Schedule</span>
       </button>
       <button (click)="toggleButton(item)" aria-label="Save to favorites" title="Save to favorites">
         <img
@@ -87,9 +87,9 @@
           alt="">
         <span>Save to favorites</span>
       </button>
-      <button aria-label="Share template" title="Share template">
+      <button aria-label="Share Schedule" title="Share Schedule">
         <img src="share-dark.png" alt="">
-        <span>Share template</span>
+        <span>Share Schedule</span>
       </button>
     </div>
 

@@ -43,13 +43,13 @@ export class CreateTemplate implements OnInit {
 
     this.template.createTemplates(this.templateform).subscribe({
       next: (result) => {
-        this.message.set("Template created successfully.");
+        this.message.set("Schedule successfully published.");
         setTimeout(() => {
           this.router.navigate(['/favorite']);
         }, 4000);
       },
       error: (error) => {
-        this.message.set("Template could not be created, make sure you have filled out all the required fields.");
+        this.message.set("Schedule could not be published. Make sure you have filled out all the required fields.");
         setTimeout(() => {
           this.message.set("");
         }, 5000);
