@@ -1,5 +1,5 @@
 // Importerer Angular-funktionalitet og lifecycle-interfacet OnInit.
-import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit, signal} from '@angular/core';
 
 // Importerer de underkomponenter, som ProgramPage anvender.
 import {SessionCard} from './session-card/session-card';
@@ -7,6 +7,8 @@ import {ProgramHeader} from './program-header/program-header';
 import {SearchBar} from './search-bar/search-bar';
 import {DateNavigation} from './date-navigation/date-navigation';
 import {ProgramFilter} from './program-filter/program-filter';
+import {PersonalSchedule} from '../Service/PersonalSchedule';
+
 
 // Importerer servicen, der henter konferencedata fra backenden.
 import {Conference} from '../Service/conference';
@@ -76,6 +78,10 @@ export interface Session {
 // implements: Klassen skal overholde OnInit-interfacet.
 export class ProgramPage implements OnInit {
 
+  // Gemmer aktiviteterne fra brugerens personlige skema.
+  // Signal opdaterer automatisk visningen, når listen ændres.
+  conflictingIds = signal<number[]>([]);
+
   // Gemmer konferencens tilgængelige datoer, typer og temaer.
   conferenceDays: string[] = [];
   activityTypes: string[] = [];
@@ -88,10 +94,6 @@ export class ProgramPage implements OnInit {
   // En tom string betyder, at alle konferencens datoer vises (Index).
   selectedDate: string = '';
 
-  // Bestemmer, om konflikter skal fremhæves.
-  // true: Konflikter fremhæves  som standard.
-  showConflicts: boolean = true;
-
   // Gemmer det, brugeren skriver i søgefeltet.
   searchQuery: string = '';
 
@@ -101,10 +103,10 @@ export class ProgramPage implements OnInit {
 
   // Dependency injection: Angular leverer automatisk Conference-servicen.
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
-  constructor( private conferenceService: Conference, private changeDetectorRef: ChangeDetectorRef) {
+  constructor(private conferenceService: Conference, private changeDetectorRef: ChangeDetectorRef, private personalSchedule: PersonalSchedule) {
   }
 
-  // ngOnInit(): Kaldes automatisk af Angular, når komponenten initialiseres.
+// ngOnInit(): Kaldes automatisk af Angular, når komponenten initialiseres.
   // void: Metoden returnerer ikke en værdi.
   ngOnInit(): void {
 
@@ -134,6 +136,9 @@ export class ProgramPage implements OnInit {
 
       // Opdaterer visningen efter HTTP-data er modtaget.
       this.changeDetectorRef.markForCheck();
+
+      // finder acktivtete der har konflict
+      this.getConflictingActivityIds();
 
     });
   }
@@ -263,41 +268,30 @@ export class ProgramPage implements OnInit {
     return activities;
   }
 
-
   // Finder ID'er på aktiviteter, der overlapper hinanden.
-  getConflictingActivityIds(): number[] {
+  getConflictingActivityIds(): void {
 
     const activities = this.getAllActivities();
 
-    // Gemmer ID'er på aktiviteter med konflikter.
-    const conflictingIds: number[] = [];
+    // nulstiller listen med konflict
+    this.conflictingIds.set([]);
 
     // Gennemgår alle aktiviteter.
     for (const activity of activities) {
 
-      // Sammenligner aktiviteten med de øvrige aktiviteter.
-      for (const otherActivity of activities) {
 
-        // Sikrer, at aktiviteten ikke sammenlignes med sig selv.
-        if (activity.activityId !== otherActivity.activityId) {
+      // kald er på checkConflict() fra backend og sender activity
+      //subscribe() venter på svar og resulat akn endne være true eller false
+      this.personalSchedule.checkConflict(activity).subscribe(result => {
 
-          // Undersøger, om aktiviteterne overlapper på samme dato.
-          if (activity.activityDate === otherActivity.activityDate &&
-            activity.startTime < otherActivity.endTime &&
-            otherActivity.startTime < activity.endTime) {
+        if (result) {
 
-            // Gemmer ID'et på aktiviteten med en konflikt.
-            conflictingIds.push(activity.activityId);
+          //Gemmer og update() den nye liste, hvis der er konflit
+          this.conflictingIds.update(ids => [...ids, activity.activityId]);
 
-            // break: Stopper den indre løkke,
-            // da aktiviteten allerede har en konflikt.
-            break;
-          }
         }
-      }
+      });
     }
-
-    return conflictingIds;
   }
 
 

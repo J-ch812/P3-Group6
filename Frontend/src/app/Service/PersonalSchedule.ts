@@ -31,6 +31,13 @@ export class PersonalSchedule {
     );
   }
 
+  checkConflict(activity: object) {
+    return this.http.post<boolean>(
+      "http://localhost:8080/api/v1/CheckConflict",
+      activity
+    );
+  }
+
   //(hasConflict(activity: any, personalScheduleList): boolean {
   // for (const otherActivity of personalScheduleList) {
   // if (activity.activityId !== otherActivity.activityId && activity.activityDate === otherActivity.activityDate &&

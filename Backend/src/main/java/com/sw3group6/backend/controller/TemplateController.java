@@ -69,12 +69,6 @@ public class TemplateController {
         return SavedTemplate;
     }
 
-    @PostMapping("CheckConflict")
-    public boolean CheckConflict(@RequestBody ConflictRequest request) {
-        return request.schedule().checkConflict(request.activity());
-
-    }
-
     @PostMapping("/importActivity")
     public TemplateSchedule ImportActivity(@RequestBody ImportActivityRequest request) {
         request.schedule().importActivity(request.activity());

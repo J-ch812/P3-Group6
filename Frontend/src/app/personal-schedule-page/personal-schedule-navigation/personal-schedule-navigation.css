@@ -43,9 +43,16 @@
   background-color: #f0f4fc;
 }
 
-/* Fremhæver den valgte visning. */
+/* Fremhæver knappen, når konflikter vises. */
 .view-button.selected-view {
-  background-color: #e4ecfc;
+  background-color: #FFE5E5;
+  border-color: #C62828;
+  color: #C62828;
+}
+
+/* Fremhæver knappen ved hover, når konflikter vises. */
+.view-button.selected-view:hover:not(:disabled) {
+  background-color: #FFD0D0;
 }
 
 /* Bestemmer ikonernes størrelse. */

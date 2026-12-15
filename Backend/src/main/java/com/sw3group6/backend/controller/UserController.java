@@ -82,11 +82,16 @@ public class UserController {
     ) {
     }
 
-
     @GetMapping("/MyPersonalSchedule")
     public List<Activity> getPersonalSchedule() {
         User user = Repository.findUser();
         return user.getPersonalSchedule().getActivity();
+    }
+
+    @PostMapping("/CheckConflict")
+    public boolean CheckConflict(@RequestBody Activity activity) {
+        User user = Repository.findUser();
+        return user.getPersonalSchedule().checkConflict(activity);
     }
 
 }
