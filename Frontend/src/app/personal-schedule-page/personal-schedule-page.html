@@ -1,5 +1,6 @@
 <!-- Displays the reusable conference header component. -->
-<app-program-header title="My Schedule" aria-label="My Schedule"></app-program-header>
+<!-- Filtering is not available on My Schedule. -->
+<app-program-header title="My Schedule" [showFilter]="false" aria-label="My Schedule"></app-program-header>
 
 <app-personal-schedule-navigation></app-personal-schedule-navigation>
 

@@ -16,5 +16,7 @@ export class ProgramHeader {
   @Output() filter = new EventEmitter<string[]>();
   // gør titlen dynamisk
   @Input() title: string = "Program";
+  // Lets pages hide the filter control; it stays visible by default.
+  @Input() showFilter: boolean = true;
 
 }

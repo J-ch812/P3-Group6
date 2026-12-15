@@ -5,9 +5,10 @@ import {TemplateForm} from '../Service/TemplateForm';
 import {FormsModule} from '@angular/forms';
 import {NotificationPopup} from '../notification-popup/notification-popup';
 import {RouterLink, Router} from '@angular/router';
+import {ProgramHeader} from '../program-page/program-header/program-header';
 
 @Component({
-  imports: [RouterLink, CreateTemplateSchedule, FormsModule, NotificationPopup],
+  imports: [RouterLink, CreateTemplateSchedule, FormsModule, NotificationPopup, ProgramHeader],
   selector: 'app-create-template',
   styleUrl: './create-template.css',
   templateUrl: './create-template.html',
