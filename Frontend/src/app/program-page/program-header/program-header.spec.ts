@@ -18,4 +18,12 @@ describe('ProgramHeader', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  // Confirms pages can opt out of rendering the shared filter button.
+  it('should hide the filter button when showFilter is false', async () => {
+    fixture.componentRef.setInput('showFilter', false);
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('.filter-button')).toBeNull();
+  });
 });

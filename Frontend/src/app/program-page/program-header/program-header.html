@@ -2,7 +2,7 @@
 <header class="program-header">
 
   <!-- Viser konferencens logo. -->
-  <img src="chilogo.png"
+  <img src="/chilogo.png"
        class="conference-logo"
        alt="CHI 2026 logo">
 
@@ -19,9 +19,12 @@
 
   </div>
 
-  <!-- sender besked til progra-header at man har trykket på den -->
-  <button class="filter-button" type="button" (click)="filter.emit()">
-    <img src="filter-blue.png" alt=""> Filter
-  </button>
+  <!-- Render the filter control only when the page enables it. -->
+  @if (showFilter) {
+    <!-- sender besked til progra-header at man har trykket på den -->
+    <button class="filter-button" type="button" (click)="filter.emit()">
+      <img src="/filter-blue.png" alt=""> Filter
+    </button>
+  }
 
 </header>
