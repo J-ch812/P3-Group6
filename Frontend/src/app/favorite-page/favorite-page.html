@@ -1,5 +1,9 @@
 <!-- Displays the reusable conference header component. -->
-<app-program-header title="Favorite Curated Schedules" aria-label="Favorite Curated Schedules"></app-program-header>
+<app-program-header
+  title="Favorite Curated Schedules"
+  aria-label="Favorite Curated Schedules"
+  (filter)="toggleFilter()">
+</app-program-header>
 
 <!-- Receives search input from SearchBar to filter sessions. -->
 <!-- VENTER -- (searchChange) listens for events from SearchBar.
@@ -10,9 +14,13 @@
                 aria-label="Search curated schedules, descriptions, themes"
                 (searchChange)="onSearchChange($event)"></app-search-bar>
 
-<div class="template-header-buttons">
-  <button class="buttons" aria-label="Create Schedule" routerLink="/create-template">+ Create Schedule</button>
-</div>
+<!-- Reuse the program dropdown UI, with activity types hidden for templates. -->
+<app-program-filter
+  [themes]="themes"
+  [showActivityTypes]="false"
+  [isOpen]="isFilterOpen"
+  (themesChange)="onThemesChange($event)">
+</app-program-filter>
 
 <div class="favorites-page">
 

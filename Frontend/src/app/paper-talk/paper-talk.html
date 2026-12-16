@@ -1,5 +1,6 @@
-<div class="paper-talk">
+<app-program-header title="Activity Information" [showFilter]="false" aria-label="Activity Information"></app-program-header>
 
+<div class="paper-talk">
   @for (item of activityList(); track item.activityId) {
 
     <div class="section">
@@ -68,7 +69,6 @@
             </button>
             <button class="icon-button" aria-label="More options"
                     title="More options"
-                    aria-label="More options"
             >:
             </button>
           </div>

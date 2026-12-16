@@ -3,6 +3,8 @@
 
   /* Placerer elementerne ved siden af hinanden. */
   display: flex;
+  /* Let the actions move to another row when the available width is tight. */
+  flex-wrap: wrap;
 
   /* Justerer elementerne lodret til midten. */
   align-items: center;
@@ -40,6 +42,9 @@
 .conference-info {
   display: flex;
   flex-direction: column;
+  /* Give the title available space and allow its text to wrap. */
+  flex: 1 1 260px;
+  min-width: 0;
 
   /* Bestemmer afstanden mellem tidszonen og overskriften. */
   gap: 25px;
@@ -65,20 +70,28 @@
   margin: 0;
 }
 
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+  align-self: flex-end;
+}
+
 .filter-button {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 5px 12px;
+  padding: 8px 12px;
   background: white;
   border: 1px solid #7B8492;
-  border-radius: 8px;
+  border-radius: 10px;
   color: #168BFF;
+  font-family: Arial, sans-serif;
   font-size: 16px;
   cursor: pointer;
-  margin-left: auto;
-  align-self: flex-end;
   flex-shrink: 0;
 }
 
@@ -116,5 +129,32 @@
   /* Gør programtitlen mindre. */
   .conference-info h1 {
     font-size: 22px;
+  }
+}
+
+/* Put the action buttons on their own row before the title gets cramped. */
+@media (max-width: 760px) {
+  .header-actions {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .program-header {
+    padding: 12px 10px;
+  }
+
+  .conference-logo {
+    width: 55px;
+    height: 45px;
+  }
+
+  .conference-info h1 {
+    font-size: 20px;
+  }
+
+  .timezone {
+    font-size: 11px;
   }
 }

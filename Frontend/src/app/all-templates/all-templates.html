@@ -1,5 +1,9 @@
 <!-- Displays the reusable conference header component. -->
-<app-program-header title="All Curated Schedules" aria-label="All Curated Schedules"></app-program-header>
+<app-program-header
+  title="All Curated Schedules"
+  aria-label="All Curated Schedules"
+  (filter)="toggleFilter()">
+</app-program-header>
 
 <!-- Receives search input from SearchBar to filter sessions. -->
 <!-- VENTER -- (searchChange) listens for events from SearchBar.
@@ -11,17 +15,13 @@
                 (searchChange)="onSearchChange($event)"
 ></app-search-bar>
 
-<div class="template-header-buttons">
-
-  <app-template-filter
-    [themes]="themes"
-    (themesChange)="onThemesChange($event)">
-  </app-template-filter>
-
-  <button class="buttons" aria-label="Create Schedule" routerLink="/create-template">+ Create Schedule</button>
-
-</div>
-
+<!-- The header toggles the shared dropdown; template pages only need its theme group. -->
+<app-program-filter
+  [themes]="themes"
+  [showActivityTypes]="false"
+  [isOpen]="isFilterOpen"
+  (themesChange)="onThemesChange($event)">
+</app-program-filter>
 
 <div class="templates-page">
 

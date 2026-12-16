@@ -7,7 +7,7 @@ import {Router, RouterLink} from '@angular/router';
 import {ProgramHeader} from '../program-page/program-header/program-header';
 import {SearchBar} from '../program-page/search-bar/search-bar';
 import {Template} from '../Service/template';
-import {TemplateFilter} from './template-filter/template-filter';
+import {ProgramFilter} from '../program-page/program-filter/program-filter';
 import {SchedulePreview} from './schedule-preview/schedule-preview';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {Sharedschedulepopup} from '../SharedSchedulePopup/sharedschedule';
@@ -15,7 +15,7 @@ import {Activity, Session} from '../program-page/program-page';
 import {ShareLink} from '../Service/share-link';
 
 @Component({
-  imports: [RouterLink, ProgramHeader, SearchBar, TemplateFilter, SchedulePreview, Sharedschedulepopup],
+  imports: [RouterLink, ProgramHeader, SearchBar, ProgramFilter, SchedulePreview, Sharedschedulepopup],
   selector: 'app-all-templates',
   styleUrl: './all-templates.css',
   templateUrl: './all-templates.html',
@@ -98,12 +98,20 @@ export class AllTemplates implements OnInit {
 
   //Filter popup
   // string[]: Et array, der kan indeholde flere strings -- Gemmer konferencens tilgængelige datoer, typer og temaer.
+  // The shared ProgramFilter supplies the same theme choices as the activity page.
   themes: string[] = ['Games', 'Biology'];
 
   // Gemmer de typer og temaer, brugeren har valgt.
   selectedThemes: string[] = [];
+  isFilterOpen = false;
 
-// Modtager og gemmer de valgte temaer fra TemplateFilter.
+  // The shared header button opens or closes the reusable theme filter.
+  toggleFilter(): void {
+    this.isFilterOpen = !this.isFilterOpen;
+  }
+
+  // Modtager og gemmer de valgte temaer fra TemplateFilter.
+  // Stores theme selections emitted by the shared filter panel.
   onThemesChange(themes: string[]): void {
     this.selectedThemes = themes;
   }

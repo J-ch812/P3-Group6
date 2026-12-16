@@ -4,17 +4,16 @@
 import {Component, OnInit, signal} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {ProgramHeader} from '../program-page/program-header/program-header';
+import {ProgramFilter} from '../program-page/program-filter/program-filter';
 import {SearchBar} from '../program-page/search-bar/search-bar';
 import {Favorite} from '../Service/favorite';
 import {SchedulePreview} from '../all-templates/schedule-preview/schedule-preview';
 import {ShareLink} from '../Service/share-link';
 
-//import all template filter 
-
 
 
 @Component({
-  imports: [RouterLink, ProgramHeader, SearchBar, SchedulePreview],
+  imports: [RouterLink, ProgramHeader, ProgramFilter, SearchBar, SchedulePreview],
   selector: 'app-favorite',
   styleUrl: './favorite-page.css',
   templateUrl: './favorite-page.html',
@@ -26,6 +25,10 @@ export class FavoritePage implements OnInit {
 
   // Gemmer det, brugeren skriver i søgefeltet.
   searchQuery = signal<string>('');
+  // Derives theme options from both template lists shown on this page.
+  themes: string[] = [];
+  selectedThemes: string[] = [];
+  isFilterOpen = false;
 
   //giver adgang til favorite-page.ts
 
@@ -40,13 +43,32 @@ export class FavoritePage implements OnInit {
   getUploadedTemplates() {
     this.favorite.getUploadedTemplates().subscribe((result: any) => {
       this.myTemplateList.set(result);
+      this.updateThemes();
     })
   }
 
   getFavorite() {
     this.favorite.getFavorite().subscribe((result: any) => {
       this.favoriteList.set(result);
+      this.updateThemes();
     })
+  }
+
+  private updateThemes(): void {
+    const themes = [...this.myTemplateList(), ...this.favoriteList()]
+      .map(template => template.theme)
+      .filter((theme: unknown): theme is string => typeof theme === 'string' && theme.length > 0);
+    this.themes = [...new Set(themes)];
+  }
+
+  // The shared header button toggles the page-specific filter panel.
+  toggleFilter(): void {
+    this.isFilterOpen = !this.isFilterOpen;
+  }
+
+  // Store theme selections emitted by the shared ProgramFilter.
+  onThemesChange(themes: string[]): void {
+    this.selectedThemes = themes;
   }
 
   // den allerede er gemt i favorite
@@ -119,7 +141,12 @@ export class FavoritePage implements OnInit {
         }
       }
 
-      if (matchesSearch) {
+      // Combine the selected template themes with the existing text search.
+      const matchesTheme =
+        this.selectedThemes.length === 0 ||
+        this.selectedThemes.includes(template.theme);
+
+      if (matchesSearch && matchesTheme) {
         result.push(template);
       }
     }

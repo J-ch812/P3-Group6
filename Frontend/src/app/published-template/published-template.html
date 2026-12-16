@@ -1,3 +1,5 @@
+<app-program-header title="Curated Schedule Information" [showFilter]="false" aria-label="Curated Schedule Information"></app-program-header>
+
 <div class="template-page">
   <a class="back-button" routerLink="/all-templates" title="Back to All Curated Schedules">← Back to All Curated Schedules</a>
 
@@ -16,9 +18,30 @@
       </div>
     </div>
 
-    <p class="schedule-hint">
-      Click on an activity to know more about it
-    </p>
+    <div class="buttons-and-text">
+      <p class="schedule-hint">
+        Click on an activity to know more about it
+      </p>
+      <div class="template-buttons">
+        <!-- Åbner pop-up'en, hvor templaten sammenlignes med mit skema -->
+        <button aria-label="Preview Schedule" title="Preview Schedule" (click)="openPopup(item)">
+          <img src="import-template.png" alt="">
+          <span>Preview Schedule</span>
+        </button>
+        <button (click)="toggleButton(item)" aria-label="Save to favorites" title="Save to favorites">
+          <img
+
+            [src]="isFavorite(item.templateId) ? 'star-selected.png' : 'star-dark.png'"
+
+            alt="">
+          <span>Save to favorites</span>
+        </button>
+        <button aria-label="Share Schedule" title="Share Schedule" (click)="shareTemplate(item)">
+          <img src="share-dark.png" alt="">
+          <span>Share Schedule</span>
+        </button>
+      </div>
+    </div>
 
     <!-- Read-only schedule -->
     <div class="schedule published-schedule">
@@ -73,26 +96,6 @@
         </div>
       </div>
     </div>
-    <div class="template-buttons">
-      <!-- Åbner pop-up'en, hvor templaten sammenlignes med mit skema -->
-      <button aria-label="Preview Schedule" title="Preview Schedule" (click)="openPopup(item)">
-        <img src="import-template.png" alt="">
-        <span>Preview Schedule</span>
-      </button>
-      <button (click)="toggleButton(item)" aria-label="Save to favorites" title="Save to favorites">
-        <img
-
-          [src]="isFavorite(item.templateId) ? 'star-selected.png' : 'star-dark.png'"
-
-          alt="">
-        <span>Save to favorites</span>
-      </button>
-      <button aria-label="Share Schedule" title="Share Schedule" (click)="shareTemplate(item)">
-        <img src="share-dark.png" alt="">
-        <span>Share Schedule</span>
-      </button>
-    </div>
-
   }
 
   <!-- Shared schedule pop-up (kun én, uden for @for) -->

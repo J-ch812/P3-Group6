@@ -1,108 +1,70 @@
-<!-- Container til begge filtreringsmuligheder. -->
-<div class="program-filter">
+@if (isOpen) {
+  <div class="program-filter">
+    <!-- Activity pages use both groups; template pages hide this one. -->
+    @if (showActivityTypes) {
+      <div class="filter-group">
+        <label>Filter by Type(s)</label>
 
-  <!-- Filtrering efter aktivitetstyper. -->
-  <div class="filter-group">
-
-    <label>Filter by Type(s)</label>
-
-    <!-- Åbner eller lukker dropdown-menuen ved klik. -->
-    <button type="button" class="filter-button"
-            (click)="openOrCloseTypeDropdown()">
-      Filter by type
-
-      <!-- Viser dropdown-menuens pil. -->
-      <span class="dropdown-arrow">⌄</span>
-    </button>
-
-    <!-- @if: Viser kun menuen, når betingelsen er sand. -->
-    @if (isTypeDropdownOpen) {
-
-      <div class="dropdown-menu">
-
-        <!-- Vælger eller fravælger alle aktivitetstyper. -->
-        <button type="button" (click)="selectAllTypes()">
-          Select all
-
-          <!-- Viser et flueben, hvis alle typer er valgt. -->
-          <!-- length: Antallet af elementer i et array. -->
-          <!-- &&: Begge betingelser skal være sande. -->
-          @if (activityTypes.length > 0 &&
-          selectedTypes.length === activityTypes.length) {
-            <span class="checkmark">✓</span>
-          }
-
+        <button type="button" class="filter-button"
+                (click)="openOrCloseTypeDropdown()">
+          Filter by type
+          <span class="dropdown-arrow">⌄</span>
         </button>
 
-        <!-- @for: Gennemgår alle tilgængelige aktivitetstyper. -->
-        <!-- track: Identificerer hver type ud fra dens værdi. -->
-        @for (type of activityTypes; track type) {
+        @if (isTypeDropdownOpen) {
+          <div class="dropdown-menu">
+            <button type="button" (click)="selectAllTypes()">
+              Select all
 
-          <button type="button" (click)="selectType(type)">
+              @if (activityTypes.length > 0 && selectedTypes.length === activityTypes.length) {
+                <span class="checkmark">✓</span>
+              }
+            </button>
 
-            {{ type }}
+            @for (type of activityTypes; track type) {
+              <button type="button" (click)="selectType(type)">
+                {{ type }}
 
-            <!-- includes(): Undersøger, om typen er valgt. -->
-            @if (selectedTypes.includes(type)) {
-              <span class="checkmark">✓</span>
+                @if (selectedTypes.includes(type)) {
+                  <span class="checkmark">✓</span>
+                }
+              </button>
             }
-
-          </button>
+          </div>
         }
-
       </div>
     }
 
-  </div>
+    <div class="filter-group">
+      <label>Filter by Theme(s)</label>
 
-  <!-- Filtrering efter temaer. -->
-  <div class="filter-group">
+      <button type="button" class="filter-button"
+              (click)="openOrCloseThemeDropdown()">
+        Filter by theme
+        <span class="dropdown-arrow">⌄</span>
+      </button>
 
-    <label>Filter by Theme(s)</label>
+      @if (isThemeDropdownOpen) {
+        <div class="dropdown-menu">
+          <button type="button" (click)="selectAllThemes()">
+            Select all
 
-    <!-- Åbner eller lukker dropdown-menuen for temaer. -->
-    <button type="button" class="filter-button"
-            (click)="openOrCloseThemeDropdown()">
-      Filter by theme
-
-      <span class="dropdown-arrow">⌄</span>
-    </button>
-
-    <!-- Viser kun dropdown-menuen, når den er åben. -->
-    @if (isThemeDropdownOpen) {
-
-      <div class="dropdown-menu">
-
-        <!-- Vælger eller fravælger alle temaer. -->
-        <button type="button" (click)="selectAllThemes()">
-          Select all
-
-          <!-- Viser et flueben, hvis alle temaer er valgt. -->
-          @if (themes.length > 0 &&
-          selectedThemes.length === themes.length) {
-            <span class="checkmark">✓</span>
-          }
-
-        </button>
-
-        <!-- Gennemgår alle temaer, der er hentet fra backenden. -->
-        @for (theme of themes; track theme) {
-
-          <button type="button" (click)="selectTheme(theme)">
-
-            {{ theme }}
-
-            <!-- Viser et flueben, hvis temaet er valgt. -->
-            @if (selectedThemes.includes(theme)) {
+            @if (themes.length > 0 && selectedThemes.length === themes.length) {
               <span class="checkmark">✓</span>
             }
-
           </button>
-        }
 
-      </div>
-    }
+          @for (theme of themes; track theme) {
+            <button type="button" (click)="selectTheme(theme)">
+              {{ theme }}
 
+              @if (selectedThemes.includes(theme)) {
+                <span class="checkmark">✓</span>
+              }
+            </button>
+          }
+        </div>
+      }
+    </div>
   </div>
-
-</div>
+}

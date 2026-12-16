@@ -1,40 +1,22 @@
-.template-header-buttons {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 35px;
-  padding: 8px 45px 12px 45px;
-  background-color: #ffffff;
+/* Gør Angular-komponenten lige så bred som dens parent. */
+:host {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background-color: #ffffff;
-  border: 1px solid #757E89;
-  border-radius: 20px;
-  padding: 4px 10px;
-  color: #757E89;
-  font-size: 16px;
-  font-family: Arial, sans-serif;
-  font-weight: 400;
-  cursor: pointer;
-}
-
-.buttons img {
-  width: 18px;
-  height: 17px;
-  object-fit: contain;
-}
-
+/* Tilpasser programsiden til den tilgængelige plads. */
 .favorites-page {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
-  padding: 40px;
   font-family: Arial, sans-serif;
+  /* padding: 40px; */
 }
+
 
 .section-title {
   color: #292B3B;
@@ -217,16 +199,6 @@
   }
 
   .import-button {
-    font-size: 16px;
-  }
-
-  .template-header-buttons {
-    padding: 10px 15px;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .buttons {
     font-size: 16px;
   }
 }

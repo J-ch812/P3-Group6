@@ -294,14 +294,14 @@ export class ProgramPage implements OnInit {
     }
   }
 
-
-  // Modtager og gemmer de valgte aktivitetstyper fra TemplateFilter.
+  // Modtager og gemmer de valgte aktivitetstyper fra ProgramFilter.
+  // Stores the selected activity types emitted by ProgramFilter.
   onTypesChange(types: string[]): void {
     this.selectedTypes = types;
   }
 
-
-  // Modtager og gemmer de valgte temaer fra TemplateFilter.
+// Modtager og gemmer de valgte aktivitetstyper fra ProgramFilter.
+  // Stores the selected themes emitted by ProgramFilter.
   onThemesChange(themes: string[]): void {
     this.selectedThemes = themes;
   }

@@ -8,9 +8,10 @@ import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {rowIndexFor, mondayOf, dayIndexFor, SLOT_ROWS} from '../Service/schedule-slots';
 import {Sharedschedulepopup, SharedScheduleItem} from '../SharedSchedulePopup/sharedschedule';
 import {ShareLink} from '../Service/share-link';
+import {ProgramHeader} from '../program-page/program-header/program-header';
 
 @Component({
-  imports: [RouterLink, Sharedschedulepopup, PaperTalkPopup],
+  imports: [RouterLink, Sharedschedulepopup, PaperTalkPopup, ProgramHeader],
   selector: 'app-published-template',
   styleUrl: './published-template.css',
   templateUrl: './published-template.html',

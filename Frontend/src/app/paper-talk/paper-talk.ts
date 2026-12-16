@@ -7,9 +7,10 @@ import {ShareLink} from '../Service/share-link';
 
 // Importerer servicen, der henter konferencedata fra backenden.
 import {Conference} from '../Service/conference';
+import {ProgramHeader} from '../program-page/program-header/program-header';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, ProgramHeader],
   selector: 'app-paper-talk',
   styleUrl: './paper-talk.css',
   templateUrl: './paper-talk.html',

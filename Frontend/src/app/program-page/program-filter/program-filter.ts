@@ -1,5 +1,5 @@
 
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from '@angular/core';
 
 @Component({
   imports: [],
@@ -8,11 +8,15 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
   templateUrl: './program-filter.html',
 })
 
-export class ProgramFilter {
+export class ProgramFilter implements OnChanges {
 
   // @Input(): Modtager tilgængelige typer og temaer fra ProgramPage.
+  // Template pages hide activity types and reuse this component's theme filter.
+  @Input() showActivityTypes = true;
   @Input() activityTypes: string[] = [];
   @Input() themes: string[] = [];
+  // The shared header controls panel visibility; hiding it closes open menus.
+  @Input() isOpen = true;
 
   // Gemmer brugerens valgte typer og temaer.
   selectedTypes: string[] = [];
@@ -20,6 +24,7 @@ export class ProgramFilter {
 
   // @Output(): Gør det muligt at sende data til parent-komponenten.
   // EventEmitter<string[]>: Sender et array af strings.
+  // Emit selected options to the page that owns this filter.
   @Output() typesChange = new EventEmitter<string[]>();
   @Output() themesChange = new EventEmitter<string[]>();
 
@@ -27,6 +32,14 @@ export class ProgramFilter {
   // boolean: Kan enten være true eller false.
   isTypeDropdownOpen: boolean = false;
   isThemeDropdownOpen: boolean = false;
+
+  // Keep nested dropdowns closed when the header hides this panel.
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['isOpen']?.currentValue === false) {
+      this.isTypeDropdownOpen = false;
+      this.isThemeDropdownOpen = false;
+    }
+  }
 
   // Åbner eller lukker dropdown-menuen for typer.
   // !: Vender værdien fra true til false eller omvendt.
@@ -60,6 +73,7 @@ export class ProgramFilter {
 
     // slice(): Opretter en kopi af arrayet.
     // emit(): Sender kopien til ProgramPage.
+    // Emit the selected types to the page that owns this filter.
     this.typesChange.emit(this.selectedTypes.slice());
   }
 
@@ -76,7 +90,7 @@ export class ProgramFilter {
       this.selectedThemes.push(theme);
     }
 
-    // Sender de valgte temaer til ProgramPage.
+    // Emit the selected themes to the page that owns this filter.
     this.themesChange.emit(this.selectedThemes.slice());
   }
 

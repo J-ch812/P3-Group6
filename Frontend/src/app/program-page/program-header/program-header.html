@@ -19,12 +19,21 @@
 
   </div>
 
-  <!-- Render the filter control only when the page enables it. -->
-  @if (showFilter) {
-    <!-- sender besked til progra-header at man har trykket på den -->
-    <button class="filter-button" type="button" (click)="filter.emit()">
-      <img src="/filter-blue.png" alt=""> Filter
-    </button>
-  }
+  <!-- Keep actions together so they wrap without squeezing the conference text. -->
+  <div class="header-actions">
+    <!-- Render the Create Schedule Button only when the page enables it. -->
+    @if (showCreate) {
+      <button class="filter-button" aria-label="Create Schedule" routerLink="/create-template">
+        <mat-icon>upload</mat-icon> Create Schedule
+      </button>
+    }
 
+    <!-- Render the filter control only when the page enables it. -->
+    @if (showFilter) {
+      <!-- sender besked til program-header at man har trykket på den -->
+      <button class="filter-button" type="button" (click)="filter.emit()">
+        <img src="/filter-blue.png" alt=""> Filter
+      </button>
+    }
+  </div>
 </header>

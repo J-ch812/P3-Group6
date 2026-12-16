@@ -15,7 +15,7 @@ export class SearchBar {
   // @Output(): Gør eventet tilgængeligt for ProgramPage.
   // EventEmitter<string>: Kan udsende en tekststreng.
   @Output() searchChange = new EventEmitter<string>();
-  @Input() placeholder: string = "Search sessions, contents, people, notes, themes";
+  @Input() placeholder: string = "Search sessions, activities, people, themes";
 
   // Modtager brugerens søgetekst gennem parameteren query.
   // void: Metoden returnerer ingen værdi.
