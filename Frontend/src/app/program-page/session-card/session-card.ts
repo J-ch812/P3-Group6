@@ -3,7 +3,7 @@ import type {Session} from '../program-page';
 import {DatePipe} from '@angular/common';
 
 // Importerer RouterLink, som bruges til navigation mellem sider.
-import {RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {PersonalSchedule} from '../../Service/PersonalSchedule';
 import {firstValueFrom} from 'rxjs';
 
@@ -23,7 +23,7 @@ export class SessionCard implements OnInit {
 
   // Dependency injection: Angular leverer automatisk Conference-servicen.
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
-  constructor(private personalschedule: PersonalSchedule) {
+  constructor(private personalschedule: PersonalSchedule, private router: Router) {
   }
 
   ngOnInit(): void {
@@ -100,6 +100,13 @@ export class SessionCard implements OnInit {
   // !: Skifter mellem true og false.
   openOrCloseSession(): void {
     this.isSessionOpen = !this.isSessionOpen;
+  }
+
+  // Routes keyboard activation of the activity card to the same detail page as a click.
+  openActivity(activityId: number, event: Event): void {
+    event.preventDefault();
+    event.stopPropagation();
+    void this.router.navigate(['/paper-talk', activityId]);
   }
 
   // Returnerer sessionens unikke aktivitetstyper.

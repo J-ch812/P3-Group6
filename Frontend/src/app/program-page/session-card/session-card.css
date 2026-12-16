@@ -41,6 +41,7 @@
   align-items: center;
   padding: 20px 30px 20px 0;
   gap: 25px;
+  cursor: pointer;
 }
 
 /* Den blå markering i venstre side af sessionskortet. */
@@ -119,6 +120,7 @@
   border: 1px solid #e1e6ef;
   border-radius: 20px;
   padding: 12px 20px;
+  cursor: pointer;
 }
 
 /* Giver informationerne plads og forhindrer lange titler

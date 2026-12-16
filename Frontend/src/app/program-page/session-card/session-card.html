@@ -21,7 +21,13 @@
     <!-- Det store hvide sessionskort. -->
     <div class="session-container">
 
-      <div class="session-header">
+      <!-- Gør hele sessionens overskrift klikbar og tastaturbetjent. -->
+      <div class="session-header"
+           role="button"
+           tabindex="0"
+           (click)="openOrCloseSession()"
+           (keydown.enter)="openOrCloseSession()"
+           (keydown.space)="openOrCloseSession(); $event.preventDefault()">
 
         <!-- Den blå markering i venstre side. -->
         <div class="session-indicator"></div>
@@ -71,7 +77,11 @@
 
         <!-- SVG: Tegner et ur-ikon. -->
         <div class="time">
-          <button class="icon-button" (click)="toggleSessionButton()" aria-label="Import activity">
+          <!-- Stopper headerens klik, så knappen kun importerer sessionen. -->
+          <button class="icon-button"
+                  (click)="$event.stopPropagation(); toggleSessionButton()"
+                  (keydown)="$event.stopPropagation()"
+                  aria-label="Import activity">
             <img [src]="isSessionImported()? 'import-selected.png': 'import.png'" alt=""/>
           </button>
         </div>
@@ -80,8 +90,8 @@
         <button type="button"
                 class="more-button"
                 aria-label="Show or hide activities"
-                [attr.aria-expanded]="isSessionOpen"
-                (click)="openOrCloseSession()">
+                (keydown)="$event.stopPropagation()"
+                [attr.aria-expanded]="isSessionOpen">
 
           <!-- SVG: Tegner tre lodrette prikker. -->
           <svg viewBox="0 0 24 24"
@@ -150,7 +160,13 @@
               includes() undersøger, om den aktuelle aktivitets ID findes i dette array.
               Vi bruger && fordi begge betingelser skal være sande-->
 
+              <!-- Hele aktivitetskortet åbner detaljesiden; Enter gør det tilgængeligt med tastatur. -->
               <div class="activity-card"
+                   role="link"
+                   tabindex="0"
+                   [routerLink]="['/paper-talk', activity.activityId]"
+                   (click)="$event.stopPropagation()"
+                   (keydown.enter)="openActivity(activity.activityId, $event)"
                    [class.activity-conflict]="isImported(activity.activityId) && conflictingActivityIds.includes(activity.activityId)">
 
                 <div class="activity-info">
@@ -193,17 +209,21 @@
 
                   <!-- SVG: Tegner aktivitetens ur-ikon. -->
                   <div class="time">
-                    <button class="icon-button" (click)="toggleButton(activity)" aria-label="Import activity">
+                    <!-- Forhindrer importknappen i også at åbne aktivitetssiden. -->
+                    <button class="icon-button"
+                            (click)="$event.stopPropagation(); toggleButton(activity)"
+                            (keydown)="$event.stopPropagation()"
+                            aria-label="Import activity">
                       <img [src]="isImported(activity.activityId)? 'import-selected.png': 'import.png'" alt=""/>
                     </button>
                   </div>
 
-                  <!-- Navigerer til Paper Talk for den valgte aktivitet. -->
-                  <!-- routerLink: Sender aktivitetens ID gennem URL'en. -->
                   <button type="button"
                           class="more-button"
                           aria-label="Activity details"
-                          [routerLink]="['/paper-talk', activity.activityId]">
+                          [routerLink]="['/paper-talk', activity.activityId]"
+                          (click)="$event.stopPropagation()"
+                          (keydown)="$event.stopPropagation()">
 
                     <svg viewBox="0 0 24 24"
                          fill="currentColor"
