@@ -17,7 +17,7 @@
   border-radius: 20px;
   padding: 4px 10px;
   color: #757E89;
-  font-size: 20px;
+  font-size: 16px;
   font-family: Arial, sans-serif;
   font-weight: 400;
   cursor: pointer;
@@ -34,13 +34,6 @@
   box-sizing: border-box;
   padding: 40px;
   font-family: Arial, sans-serif;
-}
-
-h1 {
-  color: black;
-  font-size: 48px;
-  font-weight: 700;
-  margin: 0 0 30px;
 }
 
 .section-title {
@@ -89,7 +82,7 @@ h1 {
   box-sizing: border-box;
   padding: 20px;
   background: white;
-  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -128,7 +121,7 @@ h1 {
 
 .favorite-header h2 {
   color: #292B3B;
-  font-size: 36px;
+  font-size: 24px;
   font-weight: 700;
   margin: 0;
 }
@@ -146,7 +139,7 @@ h1 {
   border: none;
   border-radius: 20px;
   padding: 3px 12px;
-  font-size: 20px;
+  font-size: 16px;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -162,7 +155,7 @@ h1 {
   align-items: center;
   gap: 15px;
   color: #292B3B;
-  font-size: 24px;
+  font-size: 16px;
 }
 
 .theme-tag {
@@ -176,7 +169,7 @@ h1 {
   background: transparent;
   border: none;
   color: #F4B400;
-  font-size: 34px;
+  font-size: 24px;
   cursor: pointer;
   padding: 0;
 }
@@ -199,16 +192,12 @@ h1 {
     padding: 20px;
   }
 
-  h1 {
-    font-size: 32px;
-  }
-
   .section-title {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .favorite-header h2 {
-    font-size: 24px;
+    font-size: 18px;
     overflow-wrap: anywhere;
   }
 

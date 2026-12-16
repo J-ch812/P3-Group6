@@ -37,7 +37,8 @@
             <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
               <div class="template-header">
                 <h3>{{ item.title }}</h3>
-                <button class="share-button" aria-label="Share" (click)="$event.stopPropagation()">
+                <button class="share-button" aria-label="Share" title="Share Schedule"
+                        (click)="$event.stopPropagation(); shareTemplate(item)">
                   <img src="share-dark.png" alt=""/>
                 </button>
               </div>
@@ -47,8 +48,8 @@
               </div>
 
               <div class="template-footer">
-                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Import Schedule">
-                  + Import
+                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Preview Schedule">
+                  + Preview
                 </button>
                 <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"
                         aria-label="Favorite">
@@ -85,7 +86,8 @@
             <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
               <div class="template-header">
                 <h3>{{ item.title }}</h3>
-                <button class="share-button" aria-label="Share" (click)="$event.stopPropagation()">
+                <button class="share-button" aria-label="Share" title="Share Schedule"
+                        (click)="$event.stopPropagation(); shareTemplate(item)">
                   <img src="share-dark.png" alt=""/>
                 </button>
               </div>
@@ -95,8 +97,8 @@
               </div>
 
               <div class="template-footer">
-                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Import Schedule">
-                  + Import
+                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Preview Schedule">
+                  + Preview
                 </button>
 
                 <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"

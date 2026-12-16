@@ -196,16 +196,15 @@
                 <!-- Indeholder aktivitetens ikoner. -->
                 <div class="activity-icons">
 
-                  <!-- SVG: Tegner layers-ikonet. -->
-                  <svg viewBox="0 0 24 24"
-                       fill="none"
-                       stroke="currentColor"
-                       stroke-width="2"
-                       aria-hidden="true">
-                    <path d="m12 2 10 5-10 5L2 7Z"/>
-                    <path d="m2 12 10 5 10-5"/>
-                    <path d="m2 17 10 5 10-5"/>
-                  </svg>
+                  <!-- Stops the activity card link while sharing this activity's detail page. -->
+                  <button type="button"
+                          class="icon-button"
+                          aria-label="Share activity"
+                          title="Share activity"
+                          (click)="$event.stopPropagation(); shareActivity(activity)"
+                          (keydown)="$event.stopPropagation()">
+                    <img src="share-dark.png" alt=""/>
+                  </button>
 
                   <!-- SVG: Tegner aktivitetens ur-ikon. -->
                   <div class="time">

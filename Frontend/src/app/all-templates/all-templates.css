@@ -25,7 +25,7 @@
   border-radius: 20px;
   padding: 4px 10px;
   color: #757E89;
-  font-size: 20px;
+  font-size: 16px;
   font-family: Arial, sans-serif;
   font-weight: 400;
   cursor: pointer;
@@ -47,7 +47,7 @@
 
 h1 {
   color: black;
-  font-size: 48px;
+  font-size: 32px;
   font-weight: 700;
 }
 
@@ -57,7 +57,7 @@ h1 {
 
 h2 {
   color: #292B3B;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
 }
 
@@ -102,7 +102,7 @@ h2 {
 }
 
 .template-header h3 {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 700;
   margin: 0;
 }
@@ -151,7 +151,7 @@ h2 {
   color: #F5F6FA;
   border: none;
   border-radius: 20px;
-  font-size: 20px;
+  font-size: 16px;
   padding: 4px 12px;
   cursor: pointer;
 }
@@ -208,7 +208,7 @@ h2 {
   }
 
   h1 {
-    font-size: 32px;
+    font-size: 24px;
   }
 
   .templates {

@@ -3,6 +3,7 @@ import {Component, Input, OnInit, signal, TemplateRef} from '@angular/core';
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import {DatePipe} from '@angular/common';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
+import {ShareLink} from '../Service/share-link';
 
 // Importerer servicen, der henter konferencedata fra backenden.
 import {Conference} from '../Service/conference';
@@ -27,7 +28,8 @@ export class PaperTalk implements OnInit {
   // Dependency injection: Angular leverer automatisk Conference-servicen.
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
   //giver adgang til PersonalSchedulePage.ts
-  constructor(private personalschedule: PersonalSchedule, private route: ActivatedRoute, private conference: Conference, private personalSchedule: PersonalSchedule) {
+  constructor(private personalschedule: PersonalSchedule, private route: ActivatedRoute, private conference: Conference,
+              private personalSchedule: PersonalSchedule, private shareLink: ShareLink) {
   }
 
   ngOnInit() {
@@ -76,6 +78,12 @@ export class PaperTalk implements OnInit {
         this.getPersonalSchedule()
       });
     }
+
+  }
+
+  // The activity detail route is the shareable page for the current activity.
+  shareActivity(activity: any): void {
+    void this.shareLink.copy(`/paper-talk/${activity.activityId}`);
   }
 }
 

@@ -12,6 +12,7 @@ import {SchedulePreview} from './schedule-preview/schedule-preview';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {Sharedschedulepopup} from '../SharedSchedulePopup/sharedschedule';
 import {Activity, Session} from '../program-page/program-page';
+import {ShareLink} from '../Service/share-link';
 
 @Component({
   imports: [RouterLink, ProgramHeader, SearchBar, TemplateFilter, SchedulePreview, Sharedschedulepopup],
@@ -30,7 +31,8 @@ export class AllTemplates implements OnInit {
   myActivities = signal<any[]>([]);
 
   //giver adgang til favorite-page.ts
-  constructor(private favorite: Favorite, private template: Template, private personalSchedule: PersonalSchedule) {
+  constructor(private favorite: Favorite, private template: Template, private personalSchedule: PersonalSchedule,
+              private shareLink: ShareLink) {
   }
 
   ngOnInit() {
@@ -123,6 +125,11 @@ export class AllTemplates implements OnInit {
 
   closePopup() {
     this.selectedTemplate.set(null);
+  }
+
+  // Shares the published schedule page rather than the current filtered listing.
+  shareTemplate(template: any): void {
+    void this.shareLink.copy(`/published-template/${template.templateId}`);
   }
 
   // Modtager og gemmer brugerens søgning fra SearchBar.

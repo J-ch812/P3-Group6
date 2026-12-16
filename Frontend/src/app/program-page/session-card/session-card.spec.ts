@@ -3,7 +3,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { PersonalSchedule } from '../../Service/PersonalSchedule';
+import { ShareLink } from '../../Service/share-link';
 import { SessionCard } from './session-card';
+import { vi } from 'vitest';
 
 @Component({ template: '' })
 class ActivityPage {}
@@ -24,7 +26,8 @@ describe('SessionCard', () => {
             importActivity: () => of({}),
             removeActivity: () => of({})
           }
-        }
+        },
+        { provide: ShareLink, useValue: { copy: vi.fn() } }
       ],
     }).compileComponents();
 
@@ -77,5 +80,14 @@ describe('SessionCard', () => {
     await fixture.whenStable();
 
     expect(TestBed.inject(Router).url).toBe('/paper-talk/42');
+  });
+
+  it('copies the activity detail URL from the activity card share button', () => {
+    fixture.nativeElement.querySelector('.session-header').click();
+    fixture.detectChanges();
+
+    fixture.nativeElement.querySelector('[aria-label="Share activity"]').click();
+
+    expect(TestBed.inject(ShareLink).copy).toHaveBeenCalledWith('/paper-talk/42');
   });
 });

@@ -15,7 +15,7 @@
 
 h1 {
   color: #2E344A;
-  font-size: 48px;
+  font-size: 32px;
   font-weight: 700;
   margin: 0 0 40px 0;
 }
@@ -32,7 +32,7 @@ h1 {
 
 label {
   color: #292B3B;
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 700;
 }
 
@@ -44,7 +44,7 @@ input {
   background: white;
   border: 1px solid #757E89;
   border-radius: 10px;
-  font-size: 24px;
+  font-size: 18px;
   color: #2E344A;
 }
 
@@ -66,7 +66,7 @@ input {
 
 h2 {
   color: #292B3B;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
   margin-bottom: 10px;
 }
@@ -76,7 +76,7 @@ h2 {
   border: 1px solid #465372;
   border-radius: 20px;
   padding: 8px 20px;
-  font-size: 24px;
+  font-size: 18px;
   color: #465372;
   cursor: pointer;
 }
@@ -93,7 +93,7 @@ h2 {
   min-height: 60px;
   padding: 15px;
   border-radius: 20px;
-  font-size: 24px;
+  font-size: 18px;
   cursor: pointer;
 }
 
@@ -126,11 +126,11 @@ h2 {
   }
 
   h1 {
-    font-size: 32px;
+    font-size: 24px;
   }
 
   label {
-    font-size: 24px;
+    font-size: 18px;
   }
 
   input {

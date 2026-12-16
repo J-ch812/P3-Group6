@@ -7,6 +7,7 @@ import {PaperTalkPopup} from '../paper-talk-popup/paper-talk-popup';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {rowIndexFor, mondayOf, dayIndexFor, SLOT_ROWS} from '../Service/schedule-slots';
 import {Sharedschedulepopup, SharedScheduleItem} from '../SharedSchedulePopup/sharedschedule';
+import {ShareLink} from '../Service/share-link';
 
 @Component({
   imports: [RouterLink, Sharedschedulepopup, PaperTalkPopup],
@@ -20,7 +21,7 @@ export class PublishedTemplate implements OnInit {
 
 //giver adgang til favorite-page.ts ++++
   constructor(private favorite: Favorite, private template: Template, private route: ActivatedRoute,
-              private personalSchedule: PersonalSchedule) {
+              private personalSchedule: PersonalSchedule, private shareLink: ShareLink) {
   }
 
   ngOnInit() {
@@ -206,6 +207,12 @@ export class PublishedTemplate implements OnInit {
         this.getFavorite()
       });
     }
+
+  }
+
+  // Shares the currently displayed curated schedule by its stable route ID.
+  shareTemplate(template: any): void {
+    void this.shareLink.copy(`/published-template/${template.templateId}`);
   }
 
   //activity popup

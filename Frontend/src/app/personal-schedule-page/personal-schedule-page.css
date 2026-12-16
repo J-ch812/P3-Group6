@@ -44,7 +44,7 @@
   justify-content: center;
   background: #465372;
   color: #F5F6FA;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 400;
   border-top-left-radius: 20px;
 
@@ -65,7 +65,7 @@
 
 .time-labels span {
   color: #465372;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 400;
   transform: translateY(50%);
 }
@@ -93,7 +93,7 @@
   align-items: center;
   text-align: center;
   color: #F5F6FA;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 400;
 
   /* Beholder ugedagene øverst ved scroll. */

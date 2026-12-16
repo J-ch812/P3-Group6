@@ -22,14 +22,14 @@
 }
 
 .popup-header h1 {
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 700;
   color: black;
   margin: 0;
 }
 
 .popup-header p {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 400;
   color: black;
   margin: 28px 0;
@@ -50,7 +50,7 @@
   border: none;
   padding: 0;
   font-family: Arial, sans-serif;
-  font-size: 20px;
+  font-size: 16px;
   color: black;
   cursor: pointer;
 }
@@ -70,7 +70,7 @@
 
 @media (max-width: 700px) {
   .popup-header h1 {
-    font-size: 24px;
+    font-size: 20px;
   }
 
   .popup-header p {

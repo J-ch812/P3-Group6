@@ -7,6 +7,10 @@ import {ProgramHeader} from '../program-page/program-header/program-header';
 import {SearchBar} from '../program-page/search-bar/search-bar';
 import {Favorite} from '../Service/favorite';
 import {SchedulePreview} from '../all-templates/schedule-preview/schedule-preview';
+import {ShareLink} from '../Service/share-link';
+
+//import all template filter 
+
 
 
 @Component({
@@ -25,7 +29,7 @@ export class FavoritePage implements OnInit {
 
   //giver adgang til favorite-page.ts
 
-  constructor(private favorite: Favorite) {
+  constructor(private favorite: Favorite, private shareLink: ShareLink) {
   }
 
   ngOnInit() {
@@ -60,6 +64,12 @@ export class FavoritePage implements OnInit {
         this.getFavorite()
       });
     }
+
+  }
+
+  // Shares the schedule detail page from either favorites list.
+  shareTemplate(template: any): void {
+    void this.shareLink.copy(`/published-template/${template.templateId}`);
   }
 
   // Modtager og gemmer brugerens søgning fra SearchBar.

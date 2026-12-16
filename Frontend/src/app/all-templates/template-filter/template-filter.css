@@ -30,7 +30,7 @@
   border-radius: 20px;
   padding: 4px 10px;
   color: #757E89;
-  font-size: 20px;
+  font-size: 16px;
   font-family: Arial, sans-serif;
   font-weight: 400;
   cursor: pointer;
@@ -99,5 +99,5 @@
 /* Bestemmer fluebenets farve og størrelse. */
 .checkmark {
   color: #168bff;
-  font-size: 20px;
+  font-size: 16px;
 }

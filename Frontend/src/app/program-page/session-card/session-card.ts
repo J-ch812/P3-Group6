@@ -5,6 +5,7 @@ import {DatePipe} from '@angular/common';
 // Importerer RouterLink, som bruges til navigation mellem sider.
 import {Router, RouterLink} from '@angular/router';
 import {PersonalSchedule} from '../../Service/PersonalSchedule';
+import {ShareLink} from '../../Service/share-link';
 import {firstValueFrom} from 'rxjs';
 
 @Component({
@@ -23,7 +24,7 @@ export class SessionCard implements OnInit {
 
   // Dependency injection: Angular leverer automatisk Conference-servicen.
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
-  constructor(private personalschedule: PersonalSchedule, private router: Router) {
+  constructor(private personalschedule: PersonalSchedule, private router: Router, private shareLink: ShareLink) {
   }
 
   ngOnInit(): void {
@@ -100,6 +101,11 @@ export class SessionCard implements OnInit {
   // !: Skifter mellem true og false.
   openOrCloseSession(): void {
     this.isSessionOpen = !this.isSessionOpen;
+  }
+
+  // Shares the activity detail page that its card opens.
+  shareActivity(activity: {activityId: number}): void {
+    void this.shareLink.copy(`/paper-talk/${activity.activityId}`);
   }
 
   // Routes keyboard activation of the activity card to the same detail page as a click.
