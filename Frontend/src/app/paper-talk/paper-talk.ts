@@ -19,10 +19,11 @@ export class PaperTalk implements OnInit {
   // Får den valgte aktivitet fra paper talk popup
   @Input() activity: any;
 
-  // Signal opdaterer automatisk visningen, når listen ændres.
+  // Signal gemmer opdaterer automatisk visningen, når listen ændres.
   activityList = signal<any[]>([]);
   personalScheduleList = signal<any[]>([]);
-
+  sessionList = signal<any[]>([]);
+  similarActivityList = signal<any[]>([]);
 
   // Dependency injection: Angular leverer automatisk Conference-servicen.
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
@@ -35,15 +36,18 @@ export class PaperTalk implements OnInit {
     // Henter brugerens personlige skema.
     this.getPersonalSchedule();
 
-    // henter aktiviteten fra papertalk popuppen.
+    // henter aktiviteten fra papertalk popuppen, derfor skriver vi this.activity
     if (this.activity) {
       this.activityList.set([this.activity]);
+      this.getSession(this.activity.activityId);
     } else {
 
-      //henter Activity id
+      //henter Activity id fra backend derfor er det kun (id) url
       this.route.paramMap.subscribe(params => {
         let id = Number(params.get('id'));
         this.getActivity(id);
+        this.getSession(id);
+
       })
     }
   }
@@ -77,5 +81,32 @@ export class PaperTalk implements OnInit {
       });
     }
   }
+
+  getSession(activityId: number) {
+    this.conference.getConference().subscribe(result => {
+      for (const session of result.programSchedule.session) {
+
+        if (session.activity.some(item => item.activityId === activityId)) {
+          this.sessionList.set([session]);
+        }
+      }
+    })
+  }
+
+  getSimilarActivity(activityId: number) {
+    this.conference.getActivities().subscribe((result: any) => {
+
+      // det ehr i en tom liste
+      this.similarActivityList.set([]);
+
+      for (const item of result) {
+
+        //if (item.activity != item.activity.activityId &&)) {
+        // this.sessionList.set([]);
+        //}
+      }
+    })
+  }
+
 }
 

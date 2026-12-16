@@ -1,5 +1,5 @@
 import {Component} from '@angular/core';
-import {PaperTalk} from "../paper-talk/paper-talk";
+import {PaperTalk} from "../paper-talk";
 import {Location} from '@angular/common';
 
 @Component({

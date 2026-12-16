@@ -3,7 +3,7 @@ import {Component, OnInit, signal, computed} from '@angular/core';
 import {ActivatedRoute, RouterLink,} from '@angular/router';
 import {Template} from '../Service/template';
 import {Favorite} from '../Service/favorite';
-import {PaperTalkPopup} from '../paper-talk-popup/paper-talk-popup';
+import {PaperTalkPopup} from '../paper-talk/paper-talk-popup/paper-talk-popup';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {rowIndexFor, mondayOf, dayIndexFor, SLOT_ROWS} from '../Service/schedule-slots';
 import {Sharedschedulepopup, SharedScheduleItem} from '../SharedSchedulePopup/sharedschedule';

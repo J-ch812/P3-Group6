@@ -9,9 +9,8 @@ import {Addactivity} from './Addactivitypopup/addactivity';
 import {RemoveActivityPopup} from './remove-activity-popup/remove-activity-popup';
 import {Sidebar} from './Sidebarpage/sidebar';
 import {CreateTemplate} from './create-template/create-template';
-import {PaperTalkPopup} from './paper-talk-popup/paper-talk-popup';
-import {PaperTalkPopupPage} from './paper-talk-popup-page/paper-talk-popup-page';
-
+import {PaperTalkPopup} from './paper-talk/paper-talk-popup/paper-talk-popup';
+import {PaperTalkPopupPage} from './paper-talk/paper-talk-popup-page/paper-talk-popup-page';
 
 
 export const routes: Routes = [

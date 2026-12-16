@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Output} from '@angular/core';
 import {Addactivity} from "../../Addactivitypopup/addactivity";
 import {RemoveActivityPopup} from "../../remove-activity-popup/remove-activity-popup";
-import {PaperTalkPopup} from '../../paper-talk-popup/paper-talk-popup';
+import {PaperTalkPopup} from '../../paper-talk/paper-talk-popup/paper-talk-popup';
 
 @Component({
   imports: [Addactivity, RemoveActivityPopup, PaperTalkPopup],

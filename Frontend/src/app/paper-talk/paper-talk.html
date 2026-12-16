@@ -16,7 +16,9 @@
 
         <div class="time">
           <button class="icon-button" (click)="toggleButton(item)" aria-label="Import activity">
-            <img [src]="isImported(item.activityId)? 'import-selected.png': 'import.png'" alt=""/>
+            <img [src]="isImported(item.activityId)? 'import-selected.png': 'import.png'" alt=""
+                 [title]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"
+                 [attr.aria-label]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"/>
           </button>
           <span>12 min</span>
         </div>
@@ -30,44 +32,61 @@
         {{ item.endTime | date:'hh:mm a' }}
       </p>
 
-      <div class="session-card">
+      @for (session of sessionList(); track session.sessionId) {
 
-        <img class="blueline" src="papertalkblueline.png" alt="">
+        <div class="session-card"
+             [title]="session.title"
+             [attr.aria-label]="session.title">
 
-        <div class="session-info">
+          <img class="blueline" src="papertalkblueline.png" alt="">
 
-        <span class="paper-label">
-          <span class="blue-dot">●</span> Papers
-        </span>
+          <div class="session-info">
 
-          <h3>AI &amp; Timing Matters</h3>
+            <span class="paper-label">
+              <span class="blue-dot">●</span> {{ item.type }}
+            </span>
 
-          <p class="speaker">Swati Mishra</p>
+            <h3>{{ session.title }}</h3>
 
-          <div class="session-date">
-            <img src="calender.png"/>
-            <span> Mon, 13 Apr | 11:15 AM - 12:45 PM </span>
+            <p class="speaker">{{ session.speaker }}</p>
+
+            <div class="session-date">
+              <img src="calender.png"/>
+              <span>
+                {{ session.sessionDate | date:'EEE, dd MMM' }} |
+                {{ session.startTime.slice(0, 5) }} -
+                {{ session.endTime.slice(0, 5) }}
+              </span>
+            </div>
+          </div>
+
+          <div class="session-icons">
+            <button class="icon-button" (click)="toggleButton(item)" aria-label="Import activity">
+              <img [src]="isImported(item.activityId)? 'import-selected.png': 'import.png'" alt=""
+                   [title]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"
+                   [attr.aria-label]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"/>
+            </button>
+            <button class="icon-button" aria-label="More options"
+                    title="More options"
+                    aria-label="More options"
+            >:
+            </button>
+          </div>
+
+          <div class="location">
+            <img class="stripped-line" src="strippede-line.png" height="260" width="2"/>
+            <img src="lokation.png" alt=""/>
+            <p>{{ session.room }}</p>
           </div>
         </div>
-
-        <div class="session-icons">
-          <button class="icon-button" (click)="toggleButton(item)" aria-label="Import activity">
-            <img [src]="isImported(item.activityId)? 'import-selected.png': 'import.png'" alt=""/>
-          </button>
-          <button class="icon-button" aria-label="More options">:</button>
-        </div>
-
-        <div class="location">
-          <img class="stripped-line" src="strippede-line.png" height="260" width="2"/>
-          <img src="lokation.png" alt=""/>
-          <p>P1 - Room 129</p>
-        </div>
-      </div>
+      }
     </div>
 
     <div class="section">
       <h3>Abstract</h3>
-      <p class="abstract">
+      <p class="abstract"
+         title="Abstract"
+         [attr.aria-label]="item.abstractText">
         {{ item.abstractText }}
       </p>
     </div>
@@ -84,10 +103,16 @@
             <img src="Author.png" class="author-icon" alt="">
 
             <div class="author-info">
-              <h4>{{ author.name }}n</h4>
+              <h4 [title]="author.name"
+                  [attr.aria-label]="author.name">
+                {{ author.name }}n</h4>
 
-              <p>{{ author.university }}
-                <span>| {{ author.location }}</span>
+              <p [title]="author.university"
+                 [attr.aria-label]="author.university">
+                {{ author.university }}
+                <span [title]="author.location"
+                      [attr.aria-label]="author.location">
+                  | {{ author.location }}</span>
               </p>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import {Component, Input, Output, EventEmitter} from '@angular/core';
-import {PaperTalk} from '../paper-talk/paper-talk';
+import {PaperTalk} from '../paper-talk';
 import {RouterLink} from '@angular/router';
 
 @Component({

@@ -2,7 +2,7 @@ import {Component, OnInit, signal} from "@angular/core";
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {ProgramHeader} from '../program-page/program-header/program-header';
 import {RemoveActivityPopup} from '../remove-activity-popup/remove-activity-popup';
-import {PaperTalkPopup} from '../paper-talk-popup/paper-talk-popup';
+import {PaperTalkPopup} from '../paper-talk/paper-talk-popup/paper-talk-popup';
 import {PersonalScheduleNavigation} from './personal-schedule-navigation/personal-schedule-navigation';
 import {rowIndexFor, mondayOf, dayIndexFor, SLOT_ROWS} from '../Service/schedule-slots';
 
