@@ -10,7 +10,7 @@
   align-items: center;
   gap: 15px;
   padding: 20px 10px;
-  font-size: 32px;
+  font-size: 24px;
 }
 
 .logo img {
@@ -19,9 +19,9 @@
 
 .logo mat-icon {
   color: var(--grey);
-  font-size: 40px;
-  width: 40px;
-  height: 40px;
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
 }
 
@@ -31,7 +31,7 @@
   gap: 15px;
   padding: 15px;
   margin-top: 15px;
-  font-size: 20px;
+  font-size: 16px;
 }
 
 .profile button {
@@ -64,7 +64,7 @@ nav button {
   background-color: transparent;
   border: none;
   color: var(--white);
-  font-size: 20px;
+  font-size: 16px;
   text-align: left;
   cursor: pointer;
 }
@@ -119,9 +119,9 @@ app-my-schedule {
   }
 
   .logo mat-icon {
-    font-size: 28px;
-    width: 28px;
-    height: 28px;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
   }
 
   /* Skjuler profilteksten. */
@@ -146,9 +146,9 @@ app-my-schedule {
 
   nav button mat-icon,
   .profile mat-icon {
-    font-size: 24px;
-    width: 24px;
-    height: 24px;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
     flex-shrink: 0;
   }
 

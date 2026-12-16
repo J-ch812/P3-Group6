@@ -9,6 +9,7 @@ import {RouterLink} from '@angular/router';
 
 // MatIconModule: Gør det muligt at anvende Material-ikoner i HTML.
 import {MatIconModule} from '@angular/material/icon';
+import {ShareLink} from '../../Service/share-link';
 
 @Component({
 
@@ -20,6 +21,13 @@ import {MatIconModule} from '@angular/material/icon';
   templateUrl: './personal-schedule-navigation.html',
 })
 export class PersonalScheduleNavigation {
+  constructor(private shareLink: ShareLink) {}
+
+  // Shares the user's personal schedule page.
+  shareSchedule(): void {
+    void this.shareLink.copy('/my-schedule');
+  }
+
   // Bestemmer, om konflikter skal vises.
   // false: Konflikter vises ikke som standard.
   showConflicts: boolean = true;

@@ -35,7 +35,7 @@
 
   color: #465372;
 
-  font-size: 24px;
+  font-size: 18px;
 
   text-decoration: none;
 
@@ -51,7 +51,7 @@
 
 .template-header h1 {
 
-  font-size: 48px;
+  font-size: 32px;
 
   font-weight: 700;
 
@@ -61,7 +61,7 @@
 
 .template-header p {
 
-  font-size: 32px;
+  font-size: 24px;
 
   margin-top: 10px;
 
@@ -77,7 +77,7 @@
 
   margin-top: 35px;
 
-  font-size: 20px;
+  font-size: 16px;
 
 }
 
@@ -149,7 +149,7 @@
   justify-content: center;
   background: #465372;
   color: #F5F6FA;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 400;
   border-top-left-radius: 20px;
 
@@ -170,7 +170,7 @@
 
 .published-schedule .time-labels span {
   color: #465372;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 400;
   transform: translateY(50%);
 }
@@ -193,7 +193,7 @@
   align-items: center;
   text-align: center;
   color: #F5F6FA;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 400;
 
   /* Beholder ugedagene øverst ved scroll */
@@ -315,7 +315,7 @@
 
   font-family: Arial, sans-serif;
 
-  font-size: 20px;
+  font-size: 16px;
 
   cursor: pointer;
 
@@ -349,13 +349,13 @@
 
   .template-header h1 {
 
-    font-size: 32px;
+    font-size: 24px;
 
   }
 
   .template-header p {
 
-    font-size: 22px;
+    font-size: 18px;
 
   }
 

@@ -51,7 +51,7 @@
             <p class="speaker">{{ session.speaker }}</p>
 
             <div class="session-date">
-              <img src="calender.png"/>
+              <img src="calender.png" alt=""/>
               <span>
                 {{ session.sessionDate | date:'EEE, dd MMM' }} |
                 {{ session.startTime.slice(0, 5) }} -
@@ -74,8 +74,8 @@
           </div>
 
           <div class="location">
-            <img class="stripped-line" src="strippede-line.png" height="260" width="2"/>
-            <img src="lokation.png" alt=""/>
+            <img class="stripped-line" src="strippede-line.png" height="260" width="2" alt=""/>
+            <img class="location-icon" src="lokation.png" alt=""/>
             <p>{{ session.room }}</p>
           </div>
         </div>
@@ -155,7 +155,8 @@
           </div>
 
           <div class="similar-buttons">
-            <button class="icon-button" aria-label="Share activity">
+            <button class="icon-button" aria-label="Share activity" title="Share activity"
+                    (click)="shareActivity(activityList()[0])">
               <img src="share-light.png" alt=""/>
             </button>
 

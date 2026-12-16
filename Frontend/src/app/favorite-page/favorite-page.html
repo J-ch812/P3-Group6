@@ -1,5 +1,5 @@
 <!-- Displays the reusable conference header component. -->
-<app-program-header title="Favorite Curated Schedules" [showFilter]="false" aria-label="Favorite Curated Schedules"></app-program-header>
+<app-program-header title="Favorite Curated Schedules" aria-label="Favorite Curated Schedules"></app-program-header>
 
 <!-- Receives search input from SearchBar to filter sessions. -->
 <!-- VENTER -- (searchChange) listens for events from SearchBar.
@@ -63,7 +63,7 @@
                 <button class="share-button"
                         title="Share Schedule"
                         aria-label="Share Schedule"
-                        (click)="$event.stopPropagation()">
+                        (click)="$event.stopPropagation(); shareTemplate(item)">
                   <img src="share-dark.png" alt="">
                 </button>
               </div>
@@ -124,7 +124,7 @@
                 <button class="share-button"
                         title="Share Schedule"
                         aria-label="Share Schedule"
-                        (click)="$event.stopPropagation()">
+                        (click)="$event.stopPropagation(); shareTemplate(item)">
                   <img src="share-dark.png" alt="">
                 </button>
               </div>
