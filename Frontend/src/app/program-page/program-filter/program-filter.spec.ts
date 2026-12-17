@@ -27,4 +27,21 @@ describe('ProgramFilter', () => {
     expect(fixture.nativeElement.querySelector('label')?.textContent?.trim())
       .toBe('Filter by Theme(s)');
   });
+
+  it('closes only the selection menu when clicking outside it', () => {
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('[data-filter-toggle="theme"]').click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[data-filter-menu="theme"]')).not.toBeNull();
+    fixture.nativeElement.querySelector('[data-filter-menu="theme"] button').click();
+    expect(fixture.nativeElement.querySelector('[data-filter-menu="theme"]')).not.toBeNull();
+
+    document.body.click();
+    fixture.detectChanges();
+
+    expect(component.isOpen).toBe(true);
+    expect(fixture.nativeElement.querySelector('.program-filter')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[data-filter-menu="theme"]')).toBeNull();
+  });
 });

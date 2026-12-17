@@ -1,5 +1,5 @@
 
-import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from '@angular/core';
+import {Component, ElementRef, EventEmitter, HostListener, Input, OnChanges, Output, SimpleChanges} from '@angular/core';
 
 @Component({
   imports: [],
@@ -9,6 +9,7 @@ import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from '
 })
 
 export class ProgramFilter implements OnChanges {
+  constructor(private elementRef: ElementRef<HTMLElement>) {}
 
   // @Input(): Modtager tilgængelige typer og temaer fra ProgramPage.
   // Template pages hide activity types and reuse this component's theme filter.
@@ -39,6 +40,33 @@ export class ProgramFilter implements OnChanges {
       this.isTypeDropdownOpen = false;
       this.isThemeDropdownOpen = false;
     }
+  }
+
+  // Close only open selection menus when clicking outside them; keep the filter panel visible.
+  @HostListener('document:click', ['$event'])
+  closeWhenClickingOutside(event: MouseEvent): void {
+    if (!this.isOpen) {
+      return;
+    }
+
+    const target = event.target;
+    if (!(target instanceof Node)) {
+      return;
+    }
+
+    if (this.isTypeDropdownOpen && !this.isInsideDropdown(target, 'type')) {
+      this.isTypeDropdownOpen = false;
+    }
+    if (this.isThemeDropdownOpen && !this.isInsideDropdown(target, 'theme')) {
+      this.isThemeDropdownOpen = false;
+    }
+  }
+
+  // Keep clicks on the matching toggle or inside its menu from dismissing that menu.
+  private isInsideDropdown(target: Node, filterType: 'type' | 'theme'): boolean {
+    const toggle = this.elementRef.nativeElement.querySelector(`[data-filter-toggle="${filterType}"]`);
+    const menu = this.elementRef.nativeElement.querySelector(`[data-filter-menu="${filterType}"]`);
+    return !!(toggle?.contains(target) || menu?.contains(target));
   }
 
   // Åbner eller lukker dropdown-menuen for typer.

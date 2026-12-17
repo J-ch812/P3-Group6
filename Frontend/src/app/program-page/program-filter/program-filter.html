@@ -1,18 +1,20 @@
 @if (isOpen) {
   <div class="program-filter">
+    <!-- These markers let outside clicks dismiss a selection menu without hiding this filter panel. -->
     <!-- Activity pages use both groups; template pages hide this one. -->
     @if (showActivityTypes) {
-      <div class="filter-group">
+      <div class="filter-group type-filter-group">
         <label>Filter by Type(s)</label>
 
         <button type="button" class="filter-button"
+                data-filter-toggle="type"
                 (click)="openOrCloseTypeDropdown()">
           Filter by type
           <span class="dropdown-arrow">⌄</span>
         </button>
 
         @if (isTypeDropdownOpen) {
-          <div class="dropdown-menu">
+          <div class="dropdown-menu" data-filter-menu="type">
             <button type="button" (click)="selectAllTypes()">
               Select all
 
@@ -35,17 +37,18 @@
       </div>
     }
 
-    <div class="filter-group">
+    <div class="filter-group theme-filter-group">
       <label>Filter by Theme(s)</label>
 
       <button type="button" class="filter-button"
+              data-filter-toggle="theme"
               (click)="openOrCloseThemeDropdown()">
         Filter by theme
         <span class="dropdown-arrow">⌄</span>
       </button>
 
       @if (isThemeDropdownOpen) {
-        <div class="dropdown-menu">
+        <div class="dropdown-menu" data-filter-menu="theme">
           <button type="button" (click)="selectAllThemes()">
             Select all
 
