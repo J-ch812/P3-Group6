@@ -1,5 +1,7 @@
-<div class="popup-overlay">
-  <div class="preview-popup">
+<!-- Close the popup when the user clicks outside its content. -->
+<div class="popup-overlay" (click)="closePopup()">
+  <!-- Stop clicks inside the popup from bubbling up and triggering the backdrop's close handler. -->
+  <div class="preview-popup" (click)="$event.stopPropagation()">
     <div class="popup-header">
       <h1>{{ templateTitle }}</h1>
       <button

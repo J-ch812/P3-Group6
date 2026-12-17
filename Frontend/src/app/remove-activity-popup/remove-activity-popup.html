@@ -1,5 +1,7 @@
-<div class="popup-background">
-  <div class="popup">
+<!-- Emit the close event when the user clicks outside the popup. -->
+<div class="popup-background" (click)="close.emit()">
+  <!-- Stop clicks inside the popup from bubbling up and triggering the backdrop's close event. -->
+  <div class="popup" (click)="$event.stopPropagation()">
 
     <div class="popup-header">
       <h1 aria-label="Remove this talk?">Remove this talk?</h1>

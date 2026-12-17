@@ -1,5 +1,7 @@
-<div class="popup-overlay">
-  <div class="popup-content">
+<!-- Emit the close event when the user clicks outside the popup. -->
+<div class="popup-overlay" (click)="close.emit()">
+  <!-- Stop clicks inside the popup from bubbling up and triggering the backdrop's close event. -->
+  <div class="popup-content" (click)="$event.stopPropagation()">
 
     <div class="popup-header">
       <button title="Back to the preview page" aria-label="Back to the preview page" type="button" class="back-button"
