@@ -79,7 +79,7 @@ export class PublishedTemplate implements OnInit {
     return slots;
   }
 
-  // ---------- Shared schedule popup (åbnes af "Import whole template") ----------
+  // ---------- Shared schedule popup (åbnes af "Preview Schedule") ----------
   selectedTemplate = signal<any | null>(null);
   myActivities = signal<any[]>([]);          // aktiviteterne i mit eget skema
   popupItems = computed(() => this.toPopupItems(this.selectedTemplate(), this.myActivities()));

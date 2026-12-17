@@ -44,11 +44,14 @@
             <div class="favorite-header">
               <h2 [title]="item.title">{{ item.title }}</h2>
 
+              <!-- Opens the comparison preview without activating the schedule card's router link. -->
+              <!-- Stopping propagation keeps the click on this action; openPopup loads the personal schedule
+                   and displays this template beside it in the shared schedule popup. -->
               <button class="import-button"
-                      title="Import Schedule"
-                      aria-label="Import Schedule"
-                      (click)="$event.stopPropagation()">
-                + Import
+                      title="Preview Schedule"
+                      aria-label="Preview Schedule"
+                      (click)="$event.stopPropagation(); openPopup(item)">
+                + Preview
               </button>
             </div>
 
@@ -105,11 +108,14 @@
             <div class="favorite-header">
               <h2 [title]="item.title">{{ item.title }}</h2>
 
+              <!-- Opens the comparison preview without activating the schedule card's router link. -->
+              <!-- Stopping propagation keeps the click on this action; openPopup loads the personal schedule
+                   and displays this template beside it in the shared schedule popup. -->
               <button class="import-button"
-                      title="Import Schedule"
-                      aria-label="Import Schedule"
-                      (click)="$event.stopPropagation()">
-                + Import
+                      title="Preview Schedule"
+                      aria-label="Preview Schedule"
+                      (click)="$event.stopPropagation(); openPopup(item)">
+                + Preview
               </button>
             </div>
 
@@ -137,9 +143,23 @@
                 </button>
               </div>
             </div>
+
           </div>
         </div>
       </div>
+
+      <!-- Mounts one shared comparison popup for the currently selected schedule. -->
+      <!-- The popup receives the selected schedule's title, owner, ID, and the combined items prepared by
+           popupItems; its close event clears the selection and removes the popup from the page. -->
+      @if (selectedTemplate()) {
+        <app-sharedschedulepopup
+          [title]="selectedTemplate()?.title"
+          [sharedBy]="selectedTemplate()?.userEmailAddress ?? ''"
+          [templateId]="selectedTemplate()?.templateId"
+          [items]="popupItems()"
+          (close)="closePopup()"
+        />
+      }
     }
   </div>
 </div>
