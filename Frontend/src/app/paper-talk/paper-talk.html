@@ -5,7 +5,11 @@
 <div class="paper-talk">
 
   @if (!popupView) {
-    <button type="button" class="back-button" title="Back to the previous page" (click)="goBack()">
+    <button type="button"
+            class="back-button"
+            aria-label="Back to the previous page"
+            title="Back to the previous page"
+            (click)="goBack()">
       ← Back
     </button>
   }
@@ -25,10 +29,14 @@
         <span class="tag">{{ item.theme }}</span>
 
         <div class="time">
-          <button class="icon-button button-style-exempt" (click)="toggleButton(item)" aria-label="Import activity">
+          <button class="icon-button button-style-exempt"
+                  (click)="toggleButton(item)"
+                  [title]="isImported(item.activityId) ? 'Remove activity from schedule' : 'Add activity to schedule'"
+                  [attr.aria-label]="isImported(item.activityId) ? 'Remove activity from schedule' : 'Add activity to schedule'">
             <img [src]="isImported(item.activityId)? 'import-selected.png': 'import.png'" alt=""
+                 aria-hidden="true"
                  [title]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"
-                 [attr.aria-label]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"/>
+                 />
           </button>
           <span>12 min</span>
         </div>
@@ -83,12 +91,17 @@
             </div>
 
             <div class="session-icons">
-              <button class="icon-button button-style-exempt" (click)="toggleButton(item)" aria-label="Import activity">
+              <button class="icon-button button-style-exempt"
+                      (click)="toggleButton(item)"
+                      [title]="isImported(item.activityId) ? 'Remove activity from schedule' : 'Add activity to schedule'"
+                      [attr.aria-label]="isImported(item.activityId) ? 'Remove activity from schedule' : 'Add activity to schedule'">
                 <img [src]="isImported(item.activityId)? 'import-selected.png': 'import.png'" alt=""
+                     aria-hidden="true"
                      [title]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"
-                     [attr.aria-label]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"/>
+                     />
               </button>
-              <button class="icon-button button-style-exempt" aria-label="More options"
+              <button class="icon-button button-style-exempt"
+                      aria-label="More options"
                       title="More options"
               >:
               </button>
@@ -96,8 +109,8 @@
 
             <div class="location">
               <img class="stripped-line" src="strippede-line.png" height="260" width="2" alt=""/>
-              <img class="location-icon" src="lokation.png" alt=""/>
-              <p>{{ session.room }}</p>
+              <mat-icon class="location-icon" aria-hidden="true">location_on</mat-icon>
+              <p aria-label="Location">{{ session.room }}</p>
             </div>
           </div>
         }
@@ -171,8 +184,10 @@
 
                 <div class="time">
 
-                  <button class="icon-button button-style-exempt" aria-label="Import activity">
-                    <img src="import.png" alt="">
+                  <button class="icon-button button-style-exempt"
+                          aria-label="Add activity to schedule"
+                          title="Add activity to schedule">
+                    <img src="import.png" alt="" aria-hidden="true">
                   </button>
 
                   <span>15 min</span>
@@ -185,8 +200,9 @@
                   <img src="share-light.png" alt=""/>
                 </button>
 
-                <button class="icon-button button-style-exempt" aria-label="Import activity">
-                  <img src="import.png" alt="">
+                <button class="icon-button button-style-exempt"                 aria-label="Add activity to schedule"
+                title="Add activity to schedule">
+                  <img src="import.png" alt="" aria-hidden="true">
                 </button>
               </div>
 

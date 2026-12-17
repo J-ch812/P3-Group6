@@ -10,9 +10,10 @@ import {rowIndexFor, mondayOf, dayIndexFor, SLOT_ROWS} from '../Service/schedule
 import {Sharedschedulepopup, SharedScheduleItem} from '../SharedSchedulePopup/sharedschedule';
 import {ShareLink} from '../Service/share-link';
 import {ProgramHeader} from '../program-page/program-header/program-header';
+import {MatIconModule} from '@angular/material/icon';
 
 @Component({
-  imports: [Sharedschedulepopup, PaperTalkPopup, ProgramHeader],
+  imports: [Sharedschedulepopup, PaperTalkPopup, ProgramHeader, MatIconModule],
   selector: 'app-published-template',
   styleUrl: './published-template.css',
   templateUrl: './published-template.html',

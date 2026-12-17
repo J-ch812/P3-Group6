@@ -9,7 +9,6 @@
   }
 
   <div class="session-row">
-
     <!-- Viser sessionens tidspunkt, hvis det findes. -->
     @if (session.startTime && session.endTime) {
       <div class="session-time">
@@ -20,7 +19,6 @@
 
     <!-- Det store hvide sessionskort. -->
     <div class="session-container">
-
       <!-- Gør hele sessionens overskrift klikbar og tastaturbetjent. -->
       <div class="session-header"
            role="button"
@@ -81,8 +79,11 @@
           <button class="icon-button button-style-exempt"
                   (click)="$event.stopPropagation(); toggleSessionButton()"
                   (keydown)="$event.stopPropagation()"
-                  aria-label="Import activity">
-            <img [src]="isSessionImported()? 'import-selected.png': 'import.png'" alt=""/>
+                  [title]="isSessionImported() ? 'Remove session from schedule' : 'Add session to schedule'"
+                  [attr.aria-label]="isSessionImported() ? 'Remove session from schedule' : 'Add session to schedule'">
+            <img [src]="isSessionImported()? 'import-selected.png': 'import.png'"
+                 alt=""
+                 aria-hidden="true"/>
           </button>
         </div>
 
@@ -90,6 +91,8 @@
         <button type="button"
                 class="more-button button-style-exempt"
                 aria-label="Show or hide activities"
+                [title]="isSessionOpen ? 'Hide activities' : 'Show activities'"
+                [attr.aria-label]="isSessionOpen ? 'Hide activities' : 'Show activities'"
                 (keydown)="$event.stopPropagation()"
                 [attr.aria-expanded]="isSessionOpen">
 
@@ -107,16 +110,7 @@
         <!-- Indeholder sessionens lokation. -->
         <div class="session-location">
 
-          <!-- SVG: Tegner et lokationsikon. -->
-          <svg class="location-icon"
-               viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="2"
-               aria-hidden="true">
-            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
-            <circle cx="12" cy="10" r="2.5"/>
-          </svg>
+          <mat-icon class="location-icon" aria-hidden="true">location_on</mat-icon>
 
           <!-- Viser lokationen, hvis den findes. -->
           @if (session.location || session.room) {
@@ -203,7 +197,7 @@
                           title="Share activity"
                           (click)="$event.stopPropagation(); shareActivity(activity)"
                           (keydown)="$event.stopPropagation()">
-                    <img src="share-dark.png" alt=""/>
+                    <mat-icon class="share-icon">share</mat-icon>
                   </button>
 
                   <!-- SVG: Tegner aktivitetens ur-ikon. -->
@@ -212,8 +206,11 @@
                     <button class="icon-button button-style-exempt"
                             (click)="$event.stopPropagation(); toggleButton(activity)"
                             (keydown)="$event.stopPropagation()"
-                            aria-label="Import activity">
-                      <img [src]="isImported(activity.activityId)? 'import-selected.png': 'import.png'" alt=""/>
+                            [title]="isImported(activity.activityId) ? 'Remove activity from schedule' : 'Add activity to schedule'"
+                            [attr.aria-label]="isImported(activity.activityId) ? 'Remove activity from schedule' : 'Add activity to schedule'">
+                      <img [src]="isImported(activity.activityId)? 'import-selected.png': 'import.png'"
+                           alt=""
+                           aria-hidden="true"/>
                     </button>
                   </div>
 

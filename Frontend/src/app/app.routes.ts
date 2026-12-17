@@ -10,6 +10,7 @@ import {RemoveActivityPopup} from './remove-activity-popup/remove-activity-popup
 import {Sidebar} from './Sidebarpage/sidebar';
 import {CreateTemplate} from './create-template/create-template';
 import {PaperTalkPopup} from './paper-talk/paper-talk-popup/paper-talk-popup';
+import {MyPublishedSchedules} from './my-published-schedules/my-published-schedules';
 
 
 export const routes: Routes = [
@@ -20,6 +21,7 @@ export const routes: Routes = [
   {path: 'paper-talk/:id', component: PaperTalk},
   {path: 'published-template/:id', component: PublishedTemplate},
   {path: 'favorite', component: FavoritePage},
+  {path: 'my-published-schedules', component: MyPublishedSchedules},
   {path: 'add-activity', component: Addactivity},
   {path: 'remove-activity-popup', component: RemoveActivityPopup},
   {path: 'sidebar', component: Sidebar},

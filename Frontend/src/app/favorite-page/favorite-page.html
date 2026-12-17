@@ -23,73 +23,6 @@
 </app-program-filter>
 
 <div class="favorites-page">
-
-  <h2 class="section-title">My Published Schedules</h2>
-  <p>Loaded: {{ myTemplateList().length }} schedules</p>
-
-  <div class="favorite-list">
-
-    @for (item of filteredTemplates(myTemplateList()); track $index) {
-      <div class="favorite-row">
-
-        <div class="date">Mon, 2. Nov</div>
-        <div class="favorite-rectangle" [routerLink]="['/published-template', item.templateId]">
-
-          <div class="schedule-preview">
-            <app-schedule-preview [item]="item"></app-schedule-preview>
-          </div>
-
-          <div class="favorite-content">
-
-            <div class="favorite-header">
-              <h2 [title]="item.title">{{ item.title }}</h2>
-
-              <!-- Opens the comparison preview without activating the schedule card's router link. -->
-              <!-- Stopping propagation keeps the click on this action; openPopup loads the personal schedule
-                   and displays this template beside it in the shared schedule popup. -->
-              <button class="import-button preview-button"
-                      title="Preview Schedule"
-                      aria-label="Preview Schedule"
-                      (click)="$event.stopPropagation(); openPopup(item)">
-                + Preview
-              </button>
-            </div>
-
-            <div class="favorite-bottom">
-
-              <div class="theme">
-                <span>Theme:</span>
-                <span class="theme-tag">{{ item.theme }}</span>
-              </div>
-
-              <div class="favorite-actions">
-
-                <button class="favorite-button button-style-exempt"
-                        [title]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
-                        [attr.aria-label]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
-                        (click)="$event.stopPropagation(); toggleButton(item)">
-                  <img [src]="isFavorite(item.templateId) ? 'star-selected.png' : 'star-dark.png'" alt=""/>
-                </button>
-
-                <button class="share-button button-style-exempt"
-                        title="Share Schedule"
-                        aria-label="Share Schedule"
-                        (click)="$event.stopPropagation(); shareTemplate(item)">
-                  <img src="share-dark.png" alt="">
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    }
-  </div>
-
-  <div class="divider">
-    <img class="horizontal-line" src="horizontal-line.png" alt=""/>
-  </div>
-
-  <h2 class="section-title">Favorites</h2>
   <p>Loaded: {{ favoriteList().length }} schedules</p>
 
   <div class="favorite-list">
@@ -97,7 +30,6 @@
     @for (item of filteredTemplates(favoriteList()); track $index) {
       <div class="favorite-row">
 
-        <div class="date">Wed, 4. Nov</div>
         <div class="favorite-rectangle" [routerLink]="['/published-template', item.templateId]">
 
           <div class="schedule-preview">
@@ -140,7 +72,7 @@
                         title="Share Schedule"
                         aria-label="Share Schedule"
                         (click)="$event.stopPropagation(); shareTemplate(item)">
-                  <img src="share-dark.png" alt="">
+                  <mat-icon class="share-icon">share</mat-icon>
                 </button>
               </div>
             </div>

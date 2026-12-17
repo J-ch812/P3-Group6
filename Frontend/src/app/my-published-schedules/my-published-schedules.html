@@ -1,0 +1,86 @@
+<app-program-header
+  title="My Published Schedules"
+  aria-label="My Published Schedules"
+  (filter)="toggleFilter()">
+</app-program-header>
+
+<app-search-bar
+  placeholder="Search your published schedules"
+  title="Search your published schedules"
+  aria-label="Search your published schedules"
+  (searchChange)="onSearchChange($event)">
+</app-search-bar>
+
+<app-program-filter
+  [themes]="themes"
+  [showActivityTypes]="false"
+  [isOpen]="isFilterOpen"
+  (themesChange)="onThemesChange($event)">
+</app-program-filter>
+
+<div class="favorites-page">
+  <p>Loaded: {{ publishedTemplates().length }} schedules</p>
+  @if (loading()) {
+    <p class="status-text">Loading published schedules...</p>
+  } @else if (filteredTemplates().length === 0) {
+    <p class="status-text">You have no published schedules matching this view.</p>
+  } @else {
+    <div class="favorite-list">
+      @for (item of filteredTemplates(); track item.templateId) {
+        <div class="favorite-row">
+          <div class="favorite-rectangle"
+               [routerLink]="['/published-template', item.templateId]">
+            <div class="schedule-preview">
+              <app-schedule-preview [item]="item"></app-schedule-preview>
+            </div>
+
+            <div class="favorite-content">
+              <div class="favorite-header">
+                <h2 [title]="item.title">{{ item.title }}</h2>
+                <button class="import-button preview-button"
+                        title="Preview Schedule"
+                        aria-label="Preview Schedule"
+                        (click)="$event.stopPropagation(); openPopup(item)">
+                  + Preview
+                </button>
+              </div>
+
+              <div class="favorite-bottom">
+                <div class="theme">
+                  <span>Theme:</span>
+                  <span class="theme-tag">{{ item.theme }}</span>
+                </div>
+
+                <div class="favorite-actions">
+                  <button class="favorite-button button-style-exempt"
+                          [title]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
+                          [attr.aria-label]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
+                          (click)="$event.stopPropagation(); toggleFavorite(item)">
+                    <img [src]="isFavorite(item.templateId) ? 'star-selected.png' : 'star-dark.png'" alt="">
+                  </button>
+
+                  <button class="share-button button-style-exempt"
+                          title="Share Schedule"
+                          aria-label="Share Schedule"
+                          (click)="$event.stopPropagation(); shareTemplate(item)">
+                    <mat-icon class="share-icon">share</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @if (selectedTemplate()) {
+    <app-sharedschedulepopup
+      [title]="selectedTemplate()?.title"
+      [sharedBy]="selectedTemplate()?.userEmailAddress ?? ''"
+      [templateId]="selectedTemplate()?.templateId"
+      [items]="popupItems()"
+      (close)="closePopup()">
+    </app-sharedschedulepopup>
+  }
+</div>

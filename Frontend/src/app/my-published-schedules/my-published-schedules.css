@@ -1,0 +1,172 @@
+:host {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.published-page {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  padding: 15px 30px;
+  margin-bottom: 5px;
+}
+
+.status-text {
+  color: #465372;
+  font-size: 18px;
+  padding: 20px 0;
+}
+
+.published-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.published-row {
+  width: 100%;
+}
+
+.published-rectangle {
+  width: 100%;
+  min-height: 130px;
+  box-sizing: border-box;
+  padding: 20px;
+  background: white;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  cursor: pointer;
+}
+
+.schedule-preview {
+  width: 207px;
+  height: 130px;
+  flex-shrink: 0;
+}
+
+.schedule-preview app-schedule-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.published-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.published-header,
+.published-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.published-header h2 {
+  color: #292B3B;
+  font-size: 24px;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.description {
+  margin: 0;
+  color: #465372;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-button {
+  background: #465372;
+  color: #F5F6FA;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #292B3B;
+}
+
+.theme-tag {
+  background: #3E4760;
+  color: #F5F6FA;
+  border-radius: 20px;
+  padding: 3px 20px;
+}
+
+.published-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.favorite-button,
+.share-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.favorite-button img,
+.share-button img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+
+
+
+@media (max-width: 1000px) {
+  .published-page {
+    padding: 20px;
+  }
+
+  .schedule-preview {
+    width: 150px;
+  }
+
+  .published-header h2 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  .published-page {
+    padding: 15px;
+  }
+
+  .published-rectangle {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .schedule-preview {
+    width: 100%;
+  }
+
+  .published-bottom {
+    flex-wrap: wrap;
+  }
+}

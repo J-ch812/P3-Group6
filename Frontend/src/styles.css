@@ -67,3 +67,7 @@ button:not(.button-style-exempt):disabled {
   cursor: not-allowed;
   opacity: 0.6;
 }
+
+mat-icon.share-icon {
+  color: #485370;
+}

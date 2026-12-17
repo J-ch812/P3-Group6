@@ -8,9 +8,10 @@ import {ShareLink} from '../Service/share-link';
 // Importerer servicen, der henter konferencedata fra backenden.
 import {Conference} from '../Service/conference';
 import {ProgramHeader} from '../program-page/program-header/program-header';
+import {MatIconModule} from '@angular/material/icon';
 
 @Component({
-  imports: [DatePipe, ProgramHeader],
+  imports: [DatePipe, ProgramHeader, MatIconModule],
   selector: 'app-paper-talk',
   styleUrl: './paper-talk.css',
   templateUrl: './paper-talk.html',

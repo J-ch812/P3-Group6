@@ -190,8 +190,10 @@ h3 {
 .location-icon {
   width: 19px;
   height: 24px;
+  font-size: 24px;
   flex-shrink: 0;
   object-fit: contain;
+  color: #485370;
 }
 
 .stripped-line {

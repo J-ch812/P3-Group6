@@ -218,6 +218,9 @@
 .location-icon {
   width: 18px;
   height: 18px;
+  font-size: 18px;
+  flex-shrink: 0;
+  color: #485370;
   flex-shrink: 0;
   color: #d1d5df;
 }

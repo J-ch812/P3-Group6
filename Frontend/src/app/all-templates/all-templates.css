@@ -82,7 +82,8 @@ h2 {
   cursor: pointer;
 }
 
-.share-button img {
+.share-button img,
+.share-button mat-icon {
   width: 24px;
   height: 24px;
   display: flex;

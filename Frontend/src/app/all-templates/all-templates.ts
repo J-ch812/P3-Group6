@@ -13,9 +13,10 @@ import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {Sharedschedulepopup} from '../SharedSchedulePopup/sharedschedule';
 import {Activity, Session} from '../program-page/program-page';
 import {ShareLink} from '../Service/share-link';
+import {MatIconModule} from '@angular/material/icon';
 
 @Component({
-  imports: [RouterLink, ProgramHeader, SearchBar, ProgramFilter, SchedulePreview, Sharedschedulepopup],
+  imports: [RouterLink, ProgramHeader, SearchBar, ProgramFilter, SchedulePreview, Sharedschedulepopup, MatIconModule],
   selector: 'app-all-templates',
   styleUrl: './all-templates.css',
   templateUrl: './all-templates.html',

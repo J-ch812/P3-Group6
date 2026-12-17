@@ -7,9 +7,10 @@ import {Router, RouterLink} from '@angular/router';
 import {PersonalSchedule} from '../../Service/PersonalSchedule';
 import {ShareLink} from '../../Service/share-link';
 import {firstValueFrom} from 'rxjs';
+import {MatIconModule} from '@angular/material/icon';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, MatIconModule],
   selector: 'app-session-card',
   styleUrl: './session-card.css',
   templateUrl: './session-card.html',

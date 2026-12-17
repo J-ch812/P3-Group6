@@ -11,17 +11,17 @@ import {SchedulePreview} from '../all-templates/schedule-preview/schedule-previe
 import {ShareLink} from '../Service/share-link';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {Sharedschedulepopup, SharedScheduleItem} from '../SharedSchedulePopup/sharedschedule';
+import {MatIconModule} from '@angular/material/icon';
 
 
 @Component({
-  imports: [RouterLink, ProgramHeader, ProgramFilter, SearchBar, SchedulePreview, Sharedschedulepopup],
+  imports: [RouterLink, ProgramHeader, ProgramFilter, SearchBar, SchedulePreview, Sharedschedulepopup, MatIconModule],
   selector: 'app-favorite',
   styleUrl: './favorite-page.css',
   templateUrl: './favorite-page.html',
 })
 
 export class FavoritePage implements OnInit {
-  myTemplateList = signal<any[]>([]);
   favoriteList = signal<any[]>([]);
   // Tracks the schedule currently being previewed.
   // The popup is rendered only while a template is selected; the separate personal activities signal
@@ -54,14 +54,6 @@ export class FavoritePage implements OnInit {
 
   ngOnInit() {
     this.getFavorite();
-    this.getUploadedTemplates();
-  }
-
-  getUploadedTemplates() {
-    this.favorite.getUploadedTemplates().subscribe((result: any) => {
-      this.myTemplateList.set(result);
-      this.updateThemes();
-    })
   }
 
   getFavorite() {
@@ -72,7 +64,7 @@ export class FavoritePage implements OnInit {
   }
 
   private updateThemes(): void {
-    const themes = [...this.myTemplateList(), ...this.favoriteList()]
+    const themes = this.favoriteList()
       .map(template => template.theme)
       .filter((theme: unknown): theme is string => typeof theme === 'string' && theme.length > 0);
     this.themes = [...new Set(themes)];

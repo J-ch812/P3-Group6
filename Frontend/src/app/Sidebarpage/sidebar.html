@@ -34,6 +34,10 @@
       <mat-icon>star</mat-icon> <!-- event_available -->
       Favourite Schedules
     </button>
+    <button class="sidebar-button button-style-exempt" routerLink="/my-published-schedules" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+      <mat-icon>publish</mat-icon>
+      My Published Schedules
+    </button>
     <button class="sidebar-button button-style-exempt" routerLink="/create-template" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       <mat-icon>upload</mat-icon> <!-- export_notes upload -->
       Create Schedule
