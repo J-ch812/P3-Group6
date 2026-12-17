@@ -118,7 +118,7 @@ export class PublishedTemplate implements OnInit {
   // Rød   = aktivitet fra templaten, der overlapper med noget i mit skema
   private toPopupItems(template: any, mine: any[]): SharedScheduleItem[] {
     const templateActivities: any[] = template?.templateSchedule?.activity ?? [];
-    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
     const valid = (a: any) => a.activityDate && a.startTime && a.endTime;
     const overlaps = (a: any, b: any) => a.startTime < b.endTime && b.startTime < a.endTime;

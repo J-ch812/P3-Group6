@@ -26,7 +26,7 @@ export class PaperTalkPopup {
   openAddActivity(): void {
     // Convert the activity fields to the compact shape expected by the confirmation popup.
     const activityDate = this.activity.activityDate?.substring(0, 10);
-    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const day = activityDate
       ? dayNames[new Date(`${activityDate}T00:00:00Z`).getUTCDay()]
       : '';

@@ -46,7 +46,7 @@
         <h3>Session</h3>
 
         <p class="session-time">
-          {{ item.activityDate | date:'EEE, dd MMM' }} |
+          {{ item.activityDate | date:'EEEE, dd MMM' }} |
           {{ item.startTime | date:'hh:mm a' }} -
           {{ item.endTime | date:'hh:mm a' }}
         </p>
@@ -72,7 +72,7 @@
               <div class="session-date">
                 <img src="calender.png" alt=""/>
                 <span>
-                  {{ session.sessionDate | date:'EEE, dd MMM' }} |
+                  {{ session.sessionDate | date:'EEEE, dd MMM' }} |
                   {{ session.startTime.slice(0, 5) }} -
                   {{ session.endTime.slice(0, 5) }}
                 </span>
@@ -160,7 +160,7 @@
           </p>
 
           <div class="similar-date">
-            <p class="similar-time"> Mon, 13 Apr | 11:15 AM - 11:27 AM </p>
+            <p class="similar-time"> Monday, 13 Apr | 11:15 AM - 11:27 AM </p>
 
             <div class="time">
 
