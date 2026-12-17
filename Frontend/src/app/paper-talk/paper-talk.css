@@ -88,8 +88,8 @@ h3 {
 }
 
 .tag {
-  background: white;
-  border: 1px solid #757E89;
+  background: #3E4760;
+  color: #F5F6FA;
   border-radius: 10px;
   padding: 4px 12px;
   font-size: 13px;
@@ -133,6 +133,11 @@ h3 {
   padding: 4px 15px;
   font-size: 13px;
   margin-bottom: 8px;
+}
+
+.paper-label.theme-label {
+  background: #3E4760;
+  color: #F5F6FA;
 }
 
 .speaker {

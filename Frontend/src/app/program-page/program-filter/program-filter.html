@@ -15,7 +15,8 @@
 
         @if (isTypeDropdownOpen) {
           <div class="dropdown-menu" data-filter-menu="type">
-            <button type="button" (click)="selectAllTypes()">
+            <button type="button" (click)="selectAllTypes()"
+                    [attr.aria-pressed]="activityTypes.length > 0 && selectedTypes.length === activityTypes.length">
               Select all
 
               @if (activityTypes.length > 0 && selectedTypes.length === activityTypes.length) {
@@ -24,7 +25,8 @@
             </button>
 
             @for (type of activityTypes; track type) {
-              <button type="button" (click)="selectType(type)">
+              <button type="button" (click)="selectType(type)"
+                      [attr.aria-pressed]="selectedTypes.includes(type)">
                 {{ type }}
 
                 @if (selectedTypes.includes(type)) {
@@ -49,7 +51,8 @@
 
       @if (isThemeDropdownOpen) {
         <div class="dropdown-menu" data-filter-menu="theme">
-          <button type="button" (click)="selectAllThemes()">
+          <button type="button" (click)="selectAllThemes()"
+                  [attr.aria-pressed]="themes.length > 0 && selectedThemes.length === themes.length">
             Select all
 
             @if (themes.length > 0 && selectedThemes.length === themes.length) {
@@ -58,7 +61,8 @@
           </button>
 
           @for (theme of themes; track theme) {
-            <button type="button" (click)="selectTheme(theme)">
+            <button type="button" (click)="selectTheme(theme)"
+                    [attr.aria-pressed]="selectedThemes.includes(theme)">
               {{ theme }}
 
               @if (selectedThemes.includes(theme)) {

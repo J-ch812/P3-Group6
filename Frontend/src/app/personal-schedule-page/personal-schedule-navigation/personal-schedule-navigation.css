@@ -19,28 +19,8 @@
 
 /* Bestemmer knappernes udseende. */
 .view-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
   min-width: 115px;
-  height: 36px;
-  padding: 5px 15px;
-
-  background-color: white;
-  border: 1px solid #435273;
-  border-radius: 25px;
-
-  color: #435273;
   font-size: 16px;
-  cursor: pointer;
-  box-sizing: border-box;
-}
-
-/* Fremhæver knappen, når musen holdes over den. */
-.view-button:hover:not(:disabled) {
-  background-color: #f0f4fc;
 }
 
 /* Fremhæver knappen, når konflikter vises. */

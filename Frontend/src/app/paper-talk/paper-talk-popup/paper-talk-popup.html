@@ -3,7 +3,7 @@
   <!-- Stop clicks inside the popup from bubbling up and triggering the backdrop's close event. -->
   <div class="popup-content" (click)="$event.stopPropagation()">
     <div class="popup-header">
-      <button title="Close" aria-label="Back to the preview page" type="button" class="back-button"
+      <button title="Close" aria-label="Back to the preview page" type="button" class="back-button button-style-exempt"
               (click)="close.emit()">
         × <!--← Back-->
       </button>

@@ -7,34 +7,34 @@
   <div class="profile">
     <mat-icon>account_circle</mat-icon>
     <span>Profile</span>
-    <button>
+    <button class="sidebar-button button-style-exempt">
       <mat-icon>settings</mat-icon>
     </button>
   </div>
   <nav>
-    <button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+    <button class="sidebar-button button-style-exempt" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       <img src="/chilogo.png" class="chi-logo" alt="Chi logo">
       CHI 2026 Home
     </button>
 
     <!-- Navigerer til Program Page. -->
-    <button routerLink="/program" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+    <button class="sidebar-button button-style-exempt" routerLink="/program" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       <mat-icon>format_list_bulleted</mat-icon>
       Program
     </button>
-    <button routerLink="/my-schedule" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+    <button class="sidebar-button button-style-exempt" routerLink="/my-schedule" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       <mat-icon>schedule</mat-icon>
       My Schedule
     </button>
-    <button routerLink="/all-templates" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+    <button class="sidebar-button button-style-exempt" routerLink="/all-templates" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       <mat-icon>table_view</mat-icon> <!-- web_asset -->
       All Curated Schedules
     </button>
-    <button routerLink="/favorite" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+    <button class="sidebar-button button-style-exempt" routerLink="/favorite" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       <mat-icon>star</mat-icon> <!-- event_available -->
       Favourite Schedules
     </button>
-    <button routerLink="/create-template" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+    <button class="sidebar-button button-style-exempt" routerLink="/create-template" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
       <mat-icon>upload</mat-icon> <!-- export_notes upload -->
       Create Schedule
     </button>

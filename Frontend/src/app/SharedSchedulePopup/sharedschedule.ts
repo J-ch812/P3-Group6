@@ -27,7 +27,20 @@ export interface SharedScheduleItem {
 export class Sharedschedulepopup implements OnInit {
   @Input() title = '';
   @Input() sharedBy = '';
-  @Input() items: SharedScheduleItem[] = [];
+  // Keep the displayed items signal-backed so async schedule loading refreshes the popup immediately.
+  private scheduleItems = signal<SharedScheduleItem[]>([]);
+  // When set, these shared activities use the same comparison and preview flow as template activities.
+  @Input() sharedActivities: any[] | null = null;
+
+  @Input()
+  set items(items: SharedScheduleItem[]) {
+    this.scheduleItems.set(items ?? []);
+  }
+
+  get items(): SharedScheduleItem[] {
+    return this.scheduleItems();
+  }
+
   @Input() templateId!: number;
 
   @Output() close = new EventEmitter<void>();
@@ -40,8 +53,15 @@ export class Sharedschedulepopup implements OnInit {
   // Gemmer aktiviteterne fra mit personlige og template skema
   personalScheduleList = signal<any[]>([]);
   templateScheduleList = signal<any[]>([]);
+  loadError = signal('');
 
   ngOnInit() {
+    if (this.sharedActivities !== null) {
+      // Compare the sender's linked schedule with the recipient's schedule using the template preview logic.
+      this.getSharedActivitiesPreview();
+      return;
+    }
+
     this.getSharedSchedule(this.templateId);
   }
 
@@ -81,10 +101,74 @@ export class Sharedschedulepopup implements OnInit {
 
     this.sharedSchedule.getSharedSchedule(templateId).subscribe((res: any) => {
 
-      // Gemmer aktiviteterne fra Personal Schedule og template
-      this.personalScheduleList.set(res[0]);
-      this.templateScheduleList.set(res[1].templateSchedule.activity);
+      const personalActivities = Array.isArray(res[0])
+        ? res[0]
+        : (Array.isArray(res[0]?.activity) ? res[0].activity : []);
+      const templateActivities = Array.isArray(res[1]?.templateSchedule?.activity)
+        ? res[1].templateSchedule.activity
+        : [];
+
+      this.personalScheduleList.set(personalActivities);
+      this.templateScheduleList.set(templateActivities);
+      this.items = this.toScheduleItems(templateActivities, personalActivities);
+    }, error => {
+      console.error('Could not load schedules for preview:', error);
+      this.loadError.set('Could not load the schedule preview.');
     });
+  }
+
+  private getSharedActivitiesPreview(): void {
+    this.personalSchedule.getPersonalSchedule().subscribe({
+      next: (schedule: any) => {
+        const personalActivities = Array.isArray(schedule)
+          ? schedule
+          : (Array.isArray(schedule?.activity) ? schedule.activity : []);
+        const sharedActivities = this.sharedActivities ?? [];
+        this.personalScheduleList.set(personalActivities);
+        this.templateScheduleList.set(sharedActivities);
+        this.items = this.toScheduleItems(sharedActivities, personalActivities);
+      },
+      error: (error) => {
+        console.error('Could not load schedules for preview:', error);
+        // Still show the shared activities when a recipient has no accessible personal schedule.
+        const sharedActivities = this.sharedActivities ?? [];
+        this.personalScheduleList.set([]);
+        this.templateScheduleList.set(sharedActivities);
+        this.items = this.toScheduleItems(sharedActivities, []);
+      }
+    });
+  }
+
+  // Build preview items from the full schedules loaded by the popup, not partial list-page data.
+  private toScheduleItems(templateActivities: any[], personalActivities: any[]): SharedScheduleItem[] {
+    const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const valid = (activity: any) => activity.activityDate && activity.startTime && activity.endTime;
+    const timeOf = (value: string) => value.includes('T') ? value.substring(11, 16) : value.substring(0, 5);
+    const overlaps = (a: any, b: any) => a.startTime < b.endTime && b.startTime < a.endTime;
+    const toItem = (activity: any, type: ScheduleItemType): SharedScheduleItem => ({
+      activityId: activity.activityId,
+      title: activity.title,
+      speaker: activity.speaker ?? '',
+      day: dayNames[new Date(`${activity.activityDate.substring(0, 10)}T00:00:00Z`).getUTCDay()],
+      startTime: timeOf(activity.startTime),
+      endTime: timeOf(activity.endTime),
+      type,
+      raw: activity
+    });
+
+    const validPersonalActivities = personalActivities.filter(valid);
+    const templateActivityIds = new Set(templateActivities.map(activity => activity.activityId));
+    const personalItems = validPersonalActivities
+      .filter(activity => !templateActivityIds.has(activity.activityId))
+      .map(activity => toItem(activity, 'mine'));
+    const templateItems = templateActivities.filter(valid).map(activity => {
+      const alreadyPersonal = validPersonalActivities.some(item => item.activityId === activity.activityId);
+      const hasConflict = !alreadyPersonal &&
+        validPersonalActivities.some(item => overlaps(activity, item));
+      return toItem(activity, hasConflict ? 'conflict' : 'shared');
+    });
+
+    return [...personalItems, ...templateItems];
   }
 
   showConflicts = false;
@@ -133,7 +217,11 @@ export class Sharedschedulepopup implements OnInit {
     this.personalSchedule.importActivity(this.selectedItem.raw).subscribe((result: any) => {
 
       // Opdaterer begge skemaer
-      this.getSharedSchedule(this.templateId);
+      if (this.sharedActivities !== null) {
+        this.getSharedActivitiesPreview();
+      } else {
+        this.getSharedSchedule(this.templateId);
+      }
       this.selectedItem = null;
     });
   }

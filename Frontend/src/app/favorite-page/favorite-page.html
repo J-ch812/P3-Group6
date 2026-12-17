@@ -47,7 +47,7 @@
               <!-- Opens the comparison preview without activating the schedule card's router link. -->
               <!-- Stopping propagation keeps the click on this action; openPopup loads the personal schedule
                    and displays this template beside it in the shared schedule popup. -->
-              <button class="import-button"
+              <button class="import-button preview-button"
                       title="Preview Schedule"
                       aria-label="Preview Schedule"
                       (click)="$event.stopPropagation(); openPopup(item)">
@@ -64,14 +64,14 @@
 
               <div class="favorite-actions">
 
-                <button class="favorite-button"
+                <button class="favorite-button button-style-exempt"
                         [title]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
                         [attr.aria-label]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
                         (click)="$event.stopPropagation(); toggleButton(item)">
                   <img [src]="isFavorite(item.templateId) ? 'star-selected.png' : 'star-dark.png'" alt=""/>
                 </button>
 
-                <button class="share-button"
+                <button class="share-button button-style-exempt"
                         title="Share Schedule"
                         aria-label="Share Schedule"
                         (click)="$event.stopPropagation(); shareTemplate(item)">
@@ -112,7 +112,7 @@
               <!-- Opens the comparison preview without activating the schedule card's router link. -->
               <!-- Stopping propagation keeps the click on this action; openPopup loads the personal schedule
                    and displays this template beside it in the shared schedule popup. -->
-              <button class="import-button"
+              <button class="import-button preview-button"
                       title="Preview Schedule"
                       aria-label="Preview Schedule"
                       (click)="$event.stopPropagation(); openPopup(item)">
@@ -129,14 +129,14 @@
 
               <div class="favorite-actions">
 
-                <button class="favorite-button"
+                <button class="favorite-button button-style-exempt"
                         [title]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
                         [attr.aria-label]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
                         (click)="$event.stopPropagation(); toggleButton(item)">
                   <img [src]="isFavorite(item.templateId) ? 'star-selected.png' : 'star-dark.png'" alt=""/>
                 </button>
 
-                <button class="share-button"
+                <button class="share-button button-style-exempt"
                         title="Share Schedule"
                         aria-label="Share Schedule"
                         (click)="$event.stopPropagation(); shareTemplate(item)">

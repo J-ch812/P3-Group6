@@ -5,13 +5,15 @@
   <div class="view-buttons">
 
     <!-- routerLink: Navigerer til My Schedule, når brugeren klikker. -->
-    <button type="button" class="view-button"
+    <button type="button"
+            class="view-button"
+            [attr.aria-pressed]="calendarSelected"
             routerLink="/my-schedule">
       Calender
     </button>
 
     <!-- Copies the URL for the personal schedule page. -->
-    <button type="button" class="view-button" (click)="shareSchedule()">
+    <button type="button" class="view-button" [disabled]="!scheduleLoaded" (click)="shareSchedule()">
 
       <!-- Viser Share-ikonet fra Angular Material. -->
       <mat-icon>share</mat-icon>
@@ -24,6 +26,7 @@
     <button type="button"
             class="view-button"
             [class.selected-view]="showConflicts"
+            [attr.aria-pressed]="showConflicts"
             (click)="toggleConflicts()">
 
       <!-- Hvis showConflicts er true, vises et flueben. -->

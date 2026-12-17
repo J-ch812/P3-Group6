@@ -25,7 +25,7 @@
         <span class="tag">{{ item.theme }}</span>
 
         <div class="time">
-          <button class="icon-button" (click)="toggleButton(item)" aria-label="Import activity">
+          <button class="icon-button button-style-exempt" (click)="toggleButton(item)" aria-label="Import activity">
             <img [src]="isImported(item.activityId)? 'import-selected.png': 'import.png'" alt=""
                  [title]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"
                  [attr.aria-label]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"/>
@@ -83,12 +83,12 @@
             </div>
 
             <div class="session-icons">
-              <button class="icon-button" (click)="toggleButton(item)" aria-label="Import activity">
+              <button class="icon-button button-style-exempt" (click)="toggleButton(item)" aria-label="Import activity">
                 <img [src]="isImported(item.activityId)? 'import-selected.png': 'import.png'" alt=""
                      [title]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"
                      [attr.aria-label]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"/>
               </button>
-              <button class="icon-button" aria-label="More options"
+              <button class="icon-button button-style-exempt" aria-label="More options"
                       title="More options"
               >:
               </button>
@@ -152,7 +152,7 @@
           <span class="paper-label">
             <span class="blue-dot">●</span>{{ similar.type }}</span>
                 @for (theme of similar.theme; track theme) {
-                  <span class="paper-label">{{ theme }}</span>
+                  <span class="paper-label theme-label">{{ theme }}</span>
                 }
               </div>
 
@@ -171,7 +171,7 @@
 
                 <div class="time">
 
-                  <button class="icon-button" aria-label="Import activity">
+                  <button class="icon-button button-style-exempt" aria-label="Import activity">
                     <img src="import.png" alt="">
                   </button>
 
@@ -180,12 +180,12 @@
               </div>
 
               <div class="similar-buttons">
-                <button class="icon-button" aria-label="Share activity" title="Share activity"
+                <button class="icon-button button-style-exempt" aria-label="Share activity" title="Share activity"
                         (click)="shareActivity(activityList()[0])">
                   <img src="share-light.png" alt=""/>
                 </button>
 
-                <button class="icon-button" aria-label="Import activity">
+                <button class="icon-button button-style-exempt" aria-label="Import activity">
                   <img src="import.png" alt="">
                 </button>
               </div>

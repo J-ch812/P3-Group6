@@ -1,15 +1,17 @@
 import {Component, OnInit, signal} from "@angular/core";
+import {ActivatedRoute} from '@angular/router';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {ProgramHeader} from '../program-page/program-header/program-header';
 import {RemoveActivityPopup} from '../remove-activity-popup/remove-activity-popup';
 import {PaperTalkPopup} from '../paper-talk/paper-talk-popup/paper-talk-popup';
+import {Sharedschedulepopup} from '../SharedSchedulePopup/sharedschedule';
 import {PersonalScheduleNavigation} from './personal-schedule-navigation/personal-schedule-navigation';
 import {rowIndexFor, mondayOf, dayIndexFor, SLOT_ROWS} from '../Service/schedule-slots';
 
 @Component({
   selector: 'app-my-schedule',
   standalone: true,
-  imports: [ProgramHeader, PersonalScheduleNavigation, PaperTalkPopup, RemoveActivityPopup],
+  imports: [ProgramHeader, PersonalScheduleNavigation, PaperTalkPopup, RemoveActivityPopup, Sharedschedulepopup],
   templateUrl: './personal-schedule-page.html',
   styleUrl: './personal-schedule-page.css',
 })
@@ -18,9 +20,13 @@ export class PersonalSchedulePage implements OnInit {
   // Signal opdaterer automatisk visningen, når listen ændres.
   personalScheduleList = signal<any[]>([]);
   conflictingIds = signal<number[]>([]);
+  scheduleLoaded = signal(false);
+  isPreviewOpen = signal(false);
+  sharedScheduleActivities = signal<any[] | null>(null);
+  sharedScheduleError = signal('');
 
   //giver adgang til metoderne i service
-  constructor(private personalSchedule: PersonalSchedule) {
+  constructor(private personalSchedule: PersonalSchedule, private route: ActivatedRoute) {
   }
 
   getPersonalSchedule() {
@@ -29,14 +35,55 @@ export class PersonalSchedulePage implements OnInit {
     // Kalder på metoden conflictingIds() hvor den gemmer activiteterne der erinde i den
     this.personalSchedule.getPersonalSchedule().subscribe((result: any) => {
       this.personalScheduleList.set(result);
+      this.scheduleLoaded.set(true);
       this.getConflictingActivityIds();
     })
   }
 
   ngOnInit() {
+    // Read the shared schedule from the fragment; unlike a query string, it is not sent in the HTTP request.
+    this.route.fragment.subscribe(() => {
+      const fragment = new URLSearchParams(window.location.hash.slice(1));
+      const schedule = fragment.get('schedule');
+      if (schedule === null) {
+        // A regular visit has no shared preview to open.
+        this.sharedScheduleActivities.set(null);
+        this.isPreviewOpen.set(false);
+        return;
+      }
+
+      let activities: unknown;
+      try {
+        activities = JSON.parse(schedule);
+      } catch (error) {
+        // Do not open a broken preview if the link data is missing or malformed.
+        console.error('Invalid shared schedule link:', error);
+        this.sharedScheduleActivities.set(null);
+        this.sharedScheduleError.set('This schedule preview link is invalid.');
+        this.isPreviewOpen.set(false);
+        return;
+      }
+
+      if (!Array.isArray(activities)) {
+        console.error('Invalid shared schedule link: expected an array.');
+        this.sharedScheduleActivities.set(null);
+        this.sharedScheduleError.set('This schedule preview link is invalid.');
+        this.isPreviewOpen.set(false);
+        return;
+      }
+
+      // Valid shared data opens the same popup used by template previews.
+      this.sharedScheduleActivities.set(activities);
+      this.sharedScheduleError.set('');
+      this.isPreviewOpen.set(true);
+    });
 
     // Henter brugerens personlige skema.
     this.getPersonalSchedule();
+  }
+
+  closePreview(): void {
+    this.isPreviewOpen.set(false);
   }
 
   // Placerer aktiviteterne i brugerens personlige skema.

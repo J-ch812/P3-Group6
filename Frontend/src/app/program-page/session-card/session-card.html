@@ -78,7 +78,7 @@
         <!-- SVG: Tegner et ur-ikon. -->
         <div class="time">
           <!-- Stopper headerens klik, så knappen kun importerer sessionen. -->
-          <button class="icon-button"
+          <button class="icon-button button-style-exempt"
                   (click)="$event.stopPropagation(); toggleSessionButton()"
                   (keydown)="$event.stopPropagation()"
                   aria-label="Import activity">
@@ -88,7 +88,7 @@
 
         <!-- Åbner eller lukker sessionens aktiviteter. -->
         <button type="button"
-                class="more-button"
+                class="more-button button-style-exempt"
                 aria-label="Show or hide activities"
                 (keydown)="$event.stopPropagation()"
                 [attr.aria-expanded]="isSessionOpen">
@@ -198,7 +198,7 @@
 
                   <!-- Stops the activity card link while sharing this activity's detail page. -->
                   <button type="button"
-                          class="icon-button"
+                          class="icon-button button-style-exempt"
                           aria-label="Share activity"
                           title="Share activity"
                           (click)="$event.stopPropagation(); shareActivity(activity)"
@@ -209,7 +209,7 @@
                   <!-- SVG: Tegner aktivitetens ur-ikon. -->
                   <div class="time">
                     <!-- Forhindrer importknappen i også at åbne aktivitetssiden. -->
-                    <button class="icon-button"
+                    <button class="icon-button button-style-exempt"
                             (click)="$event.stopPropagation(); toggleButton(activity)"
                             (keydown)="$event.stopPropagation()"
                             aria-label="Import activity">
@@ -218,7 +218,7 @@
                   </div>
 
                   <button type="button"
-                          class="more-button"
+                          class="more-button button-style-exempt"
                           aria-label="Activity details"
                           [routerLink]="['/paper-talk', activity.activityId]"
                           (click)="$event.stopPropagation()"

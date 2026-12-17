@@ -14,6 +14,56 @@ body {
   background-color: var(--background);
 }
 
-button {
-  font-family: inherit;
+button:not(.button-style-exempt):not(.upload-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 5px 15px;
+  border: 1px solid #485370;
+  border-radius: 75px;
+  background-color: #ffffff;
+  color: #485370;
+  font: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.program-header button.filter-button {
+  background-color: var(--background);
+}
+
+button:not(.button-style-exempt):not(.upload-button).preview-button {
+  min-height: 28px;
+  padding: 3px 10px;
+  font-size: 14px;
+}
+
+button:not(.button-style-exempt):hover:not(:disabled) {
+  background-color: #485370;
+  color: #f5f6fa;
+}
+
+button:not(.button-style-exempt):active:not(:disabled) {
+  background-color: #40475e;
+  border-color: #40475e;
+  color: #f5f6fa;
+}
+
+button:not(.button-style-exempt):focus-visible {
+  outline: 2px solid #292b3a;
+  outline-offset: 2px;
+}
+
+button:not(.button-style-exempt)[aria-pressed="true"] {
+  background-color: #40475e;
+  border-color: #40475e;
+  color: #f5f6fa;
+}
+
+button:not(.button-style-exempt):disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }

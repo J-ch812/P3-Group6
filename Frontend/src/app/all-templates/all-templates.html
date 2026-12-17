@@ -48,7 +48,7 @@
               </div>
 
               <div class="template-footer">
-                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Preview Schedule">
+                <button class="preview-button" (click)="$event.stopPropagation(); openPopup(item)" aria-label="Preview Schedule">
                   + Preview
                 </button>
                 <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"
@@ -63,7 +63,7 @@
 
         <div class="divider">
 
-          <button class="arrow-button" aria-label="Show more curated schedules" (click)="toggleShowMoreGames()">
+          <button class="arrow-button button-style-exempt" aria-label="Show more curated schedules" (click)="toggleShowMoreGames()">
             <img [src]="showMoreGames ? 'arrow-up.png' : 'arrow-down.png'" alt=""/>
           </button>
 
@@ -97,7 +97,7 @@
               </div>
 
               <div class="template-footer">
-                <button (click)="$event.stopPropagation(); openPopup(item)" aria-label="Preview Schedule">
+                <button class="preview-button" (click)="$event.stopPropagation(); openPopup(item)" aria-label="Preview Schedule">
                   + Preview
                 </button>
 
@@ -112,7 +112,7 @@
 
         <div class="divider">
 
-          <button class="arrow-button" aria-label="Show more curated schedules" (click)="toggleShowMoreBiolgy()">
+          <button class="arrow-button button-style-exempt" aria-label="Show more curated schedules" (click)="toggleShowMoreBiolgy()">
             <img [src]="showMoreBiolgy ? 'arrow-up.png' : 'arrow-down.png'" alt=""/>
           </button>
 

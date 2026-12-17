@@ -6,6 +6,7 @@
   <!-- En tom tekststreng betyder, at alle konferencedatoer vises. -->
   <!-- (click): Kalder selectDate(), når brugeren klikker. -->
   <button type="button"
+          class="date-navigation-button button-style-exempt"
           [class.active]="selectedDate === ''"
           (click)="selectDate('')">
     Index
@@ -18,6 +19,7 @@
     <!-- Markerer knappen, hvis datoen er valgt. -->
       <!-- Sender den oprindelige dato til selectDate(). -->
     <button type="button"
+            class="date-navigation-button button-style-exempt"
             [class.active]="selectedDate === day"
             (click)="selectDate(day)">
 

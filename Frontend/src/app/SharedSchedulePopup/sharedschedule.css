@@ -125,26 +125,7 @@
 }
 
 .conflict-button {
-  padding: 6px 16px;
-  border: 1px solid #FF4050;
-  border-radius: 20px;
-  background: white;
-  color: #B3262D;
-  font-family: Arial, sans-serif;
-  font-size: 18px;
-  cursor: pointer;
   white-space: nowrap;
-}
-
-.conflict-button.active {
-  background: #FADDDD;
-  font-weight: 700;
-}
-
-.conflict-button:disabled {
-  border-color: #757E89;
-  color: #757E89;
-  cursor: not-allowed;
 }
 
 /* Skema */

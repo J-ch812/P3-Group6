@@ -21,7 +21,7 @@
         <h2>Conference*</h2>
         <button type="button"
                 (click)="templateform.conferenceName = templateform.conferenceName === 'CHI 2026'? '' : 'CHI 2026' "
-                [class]="templateform.conferenceName == 'CHI 2026'? 'active' : ''">CHI 2026
+                [attr.aria-pressed]="templateform.conferenceName === 'CHI 2026'">CHI 2026
         </button>
       </div>
 
@@ -29,11 +29,11 @@
         <h2>Theme*</h2>
         <button type="button"
                 (click)="templateform.theme = templateform.theme === 'Biology' ? '' : 'Biology'"
-                [class]="templateform.theme === 'Biology' ? 'active' : ''">Biology
+                [attr.aria-pressed]="templateform.theme === 'Biology'">Biology
         </button>
         <button type="button"
                 (click)="templateform.theme = templateform.theme === 'Games' ? '' : 'Games'"
-                [class]="templateform.theme === 'Games' ? 'active' : ''">Games
+                [attr.aria-pressed]="templateform.theme === 'Games'">Games
         </button>
       </div>
     </div>

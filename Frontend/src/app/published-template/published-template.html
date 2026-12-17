@@ -30,7 +30,8 @@
           <img src="import-template.png" alt="">
           <span>Preview Schedule</span>
         </button>
-        <button (click)="toggleButton(item)" aria-label="Save to favorites" title="Save to favorites">
+        <button (click)="toggleButton(item)" aria-label="Save to favorites"
+                title="Save to favorites" [attr.aria-pressed]="isFavorite(item.templateId)">
           <img
 
             [src]="isFavorite(item.templateId) ? 'star-selected.png' : 'star-dark.png'"

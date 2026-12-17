@@ -2,7 +2,7 @@
 // Input: Modtager data fra parent-komponenten.
 // Output: Gør det muligt at sende events til parent-komponenten.
 // EventEmitter: Sender events med tilhørende data.
-import {Component, Output, EventEmitter} from '@angular/core';
+import {Component, Output, EventEmitter, Input} from '@angular/core';
 
 // RouterLink: Gør det muligt at navigere mellem systemets sider.
 import {RouterLink} from '@angular/router';
@@ -23,9 +23,23 @@ import {ShareLink} from '../../Service/share-link';
 export class PersonalScheduleNavigation {
   constructor(private shareLink: ShareLink) {}
 
-  // Shares the user's personal schedule page.
+  // The parent passes the schedule that is already loaded on the page.
+  @Input() scheduleActivities: any[] = [];
+  // Prevent sharing an empty link before the initial schedule request finishes.
+  @Input() scheduleLoaded = false;
+
+  // Calendar is the default selected view on My Schedule.
+  calendarSelected: boolean = true;
+
+  // Embed the schedule in the link so recipients see the sender's activities on their device.
   shareSchedule(): void {
-    void this.shareLink.copy('/my-schedule');
+    if (!this.scheduleLoaded) {
+      return;
+    }
+
+    // Keep the data in the fragment: browsers do not send fragments to the server.
+    const schedule = encodeURIComponent(JSON.stringify(this.scheduleActivities));
+    void this.shareLink.copy(`/my-schedule#schedule=${schedule}`);
   }
 
   // Bestemmer, om konflikter skal vises.

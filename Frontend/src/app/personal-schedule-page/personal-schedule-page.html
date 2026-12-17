@@ -1,12 +1,16 @@
 <!-- Displays the reusable conference header component. -->
 <!-- Filtering is not available on My Schedule. -->
 <app-program-header title="My Schedule" [showFilter]="false" aria-label="My Schedule"></app-program-header>
+@if (sharedScheduleError()) {
+  <p role="alert">{{ sharedScheduleError() }}</p>
+}
 
 <app-personal-schedule-navigation
+  [scheduleActivities]="personalScheduleList()"
+  [scheduleLoaded]="scheduleLoaded()"
   (conflictsChange)="onConflictsChange($event)"></app-personal-schedule-navigation>
 
 <p class="schedule-hint" aria-label="Scroll to view more activities">Scroll to view more activities</p>
-
 <div class="schedule">
   <div class="time-column">
     <div class="time-header" aria-label="Time" title="Time">Time</div>
@@ -57,7 +61,7 @@
               </span>
               </div>
 
-              <button class="delete-activity"
+              <button class="delete-activity button-style-exempt"
                       title="Remove activity"
                       aria-label="Remove activity" (click)="$event.stopPropagation(); toggleRemovePopup(activity)">X
               </button>
@@ -87,4 +91,13 @@
     (close)="isRemoveOpen = false">
   </app-remove-activity-popup>
 
+}
+
+@if (isPreviewOpen()) {
+  <app-sharedschedulepopup
+    title="Jasmin's Schedule"
+    sharedBy="Jasmin"
+    [sharedActivities]="sharedScheduleActivities()"
+    (close)="closePreview()"
+  />
 }

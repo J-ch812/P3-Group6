@@ -41,15 +41,6 @@
   width: 250px;
   height: 45px;
   padding: 10px 15px;
-
-  background-color: #ffffff;
-  border: 1px solid #788291;
-  border-radius: 8px;
-
-  color: #788291;
-  font-size: 16px;
-
-  cursor: pointer;
 }
 
 /* Bestemmer dropdown-pilens størrelse og farve. */
@@ -68,7 +59,6 @@
 
   width: 250px;
 
-  background-color: #ffffff;
   border: 1px solid #dddddd;
   border-radius: 8px;
 
@@ -97,18 +87,7 @@
   width: 100%;
   padding: 12px 15px;
 
-  background-color: #ffffff;
-  border: none;
-
   text-align: left;
-  font-size: 16px;
-
-  cursor: pointer;
-}
-
-/* Ændrer baggrundsfarven, når musen holdes over en mulighed. */
-.dropdown-menu button:hover {
-  background-color: #f0f2f5;
 }
 
 /* Bestemmer fluebenets farve og størrelse. */

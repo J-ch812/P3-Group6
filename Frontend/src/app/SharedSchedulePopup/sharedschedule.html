@@ -11,7 +11,7 @@
     <div class="popup-header">
       <div class="title-row">
         <h1 id="shared-schedule-title">{{ title }}</h1>
-        <button type="button" class="close-button" aria-label="Close" (click)="close.emit()">X</button>
+        <button type="button" class="close-button button-style-exempt" aria-label="Close" (click)="close.emit()">X</button>
       </div>
       @if (sharedBy) {
         <p class="shared-by">Shared by: {{ sharedBy }}</p>
@@ -40,13 +40,17 @@
       <button
         type="button"
         class="conflict-button"
-        [class.active]="showConflicts"
+        [attr.aria-pressed]="showConflicts"
         [disabled]="conflictCount === 0"
         (click)="toggleConflicts()"
       >
         {{ showConflicts ? 'Show all' : 'Show conflicts (' + conflictCount + ')' }}
       </button>
     </div>
+
+    @if (loadError()) {
+      <p role="alert">{{ loadError() }}</p>
+    }
 
     <div class="schedule">
 

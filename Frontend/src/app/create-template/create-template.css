@@ -60,25 +60,11 @@ input {
   width: 45%;
 }
 
-.theme button {
-  margin-right: 12px;
-}
-
 h2 {
   color: #292B3B;
   font-size: 18px;
   font-weight: 700;
   margin-bottom: 10px;
-}
-
-.template-info button {
-  background: white;
-  border: 1px solid #465372;
-  border-radius: 20px;
-  padding: 8px 20px;
-  font-size: 18px;
-  color: #465372;
-  cursor: pointer;
 }
 
 .template-buttons {
@@ -87,7 +73,6 @@ h2 {
   gap: 20px;
 }
 
-.cancel-button,
 .upload-button {
   width: 274px;
   min-height: 60px;
@@ -97,21 +82,10 @@ h2 {
   cursor: pointer;
 }
 
-.cancel-button {
-  background: white;
-  color: #465372;
-  border: 1px solid #465372;
-}
-
 .upload-button {
   background: #465372;
   color: #F5F6FA;
   border: none;
-}
-
-.template-info button.active {
-  background-color: #3E4760;
-  color: #F5F6FA;
 }
 
 .required-text {
@@ -151,9 +125,11 @@ h2 {
     flex-direction: column;
   }
 
-  .cancel-button,
   .upload-button {
     width: 100%;
-    font-size: 18px;
+  }
+
+  .cancel-button {
+    width: 100%;
   }
 }
