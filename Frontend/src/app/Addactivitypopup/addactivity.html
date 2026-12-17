@@ -1,16 +1,10 @@
 <div class="popup-backdrop" (click)="close.emit()">
 
-  <section
-    class="popup"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="add-activity-title"
-    (click)="$event.stopPropagation()"
-  >
+  <section class="popup" role="dialog" aria-modal="true" aria-labelledby="add-activity-title"
+    (click)="$event.stopPropagation()">
 
     <div class="popup-header">
       <h1 id="add-activity-title">Add an activity</h1>
-      <p>Choose a conference programme.</p>
     </div>
 
     <div class="search-function">
@@ -18,7 +12,7 @@
 
       <input
         type="search"
-        placeholder="Search a talk by name"
+        placeholder="Search for activities by name"
         aria-label="Search activities by name"
         [value]="searchQuery"
         (input)="searchQuery = $any($event.target).value"
