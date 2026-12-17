@@ -28,19 +28,32 @@
     </scm>
     <properties>
         <java.version>27</java.version>
+        <!-- Spring Boot normally chooses Jackson's version. Use 3.1.10 instead of 3.1.8
+             because it fixes two reported security issues in JSON parsing. -->
+        <jackson-bom.version>3.1.10</jackson-bom.version>
+        <!-- Spring Boot normally chooses Tomcat's version. Use 11.0.30 instead of 11.0.27
+             because it includes fixes for reported Tomcat security issues. -->
+        <tomcat.version>11.0.30</tomcat.version>
     </properties>
+    <dependencyManagement>
+        <dependencies>
+            <!-- Mockito brings in Objenesis for tests. This rule makes Maven use 3.6
+                 wherever that dependency is requested; it does not add it by itself.
+                 Version 3.6 fixes a reported Objenesis security issue. -->
+            <!-- Objenesis is a Java library that lets Mockito create objects for tests
+            without calling their constructors.
+            Mockito uses it when creating some mocks, especially for classes
+            without a simple no-argument constructor.
+            In this project it’s only brought in for tests,
+            and version 3.6 fixes the reported issue.-->
+            <dependency>
+                <groupId>org.objenesis</groupId>
+                <artifactId>objenesis</artifactId>
+                <version>3.6</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <dependencies>
-
-        <!--h2 database: skal slettes-->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-h2console</artifactId>
-        </dependency>
-        <!--h2 database: skal slettes ??-->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-jdbc</artifactId>
-        </dependency>
 
         <!--spring boot web depedency-->
         <dependency>
@@ -54,13 +67,6 @@
             <scope>runtime</scope>
             <optional>true</optional>
         </dependency>
-        <!--h2 database: skal slettes-->
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-            <scope>runtime</scope>
-        </dependency>
-
         <!--lombok, brugt til backend. Gør det hurtigtere at skrive kode. Lave Setters og Getters blandt andet-->
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -68,17 +74,26 @@
             <optional>true</optional>
         </dependency>
 
-        <!--TESTING h2 database: skal slettes-->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-jdbc-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-
         <!--TESTING spring boot web depedency-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+            <exclusions>
+                <!-- The test starter brings this old JSON parser in through JSONassert.
+                     It can fail on deeply nested JSON and has no fixed release, so remove it. -->
+                <exclusion>
+                    <groupId>com.vaadin.external.google</groupId>
+                    <artifactId>android-json</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- JSONassert needs a JSON parser. Use this maintained replacement only in tests;
+             it replaces android-json and is not included in the running application. -->
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20261213</version>
             <scope>test</scope>
         </dependency>
         <!--spring boot depedency-->
