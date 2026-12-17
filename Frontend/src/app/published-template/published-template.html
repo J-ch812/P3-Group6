@@ -1,7 +1,9 @@
 <app-program-header title="Curated Schedule Information" [showFilter]="false" aria-label="Curated Schedule Information"></app-program-header>
 
 <div class="template-page">
-  <a class="back-button" routerLink="/all-templates" title="Back to All Curated Schedules">← Back to All Curated Schedules</a>
+  <button type="button" class="back-button" title="Back to the previous page" (click)="goBack()">
+    ← Back
+  </button>
 
   @for (item of templateList(); track item.templateId) {
     <div class="template-header">

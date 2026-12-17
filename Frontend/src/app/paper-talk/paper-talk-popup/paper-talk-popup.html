@@ -2,21 +2,35 @@
 <div class="popup-overlay" (click)="close.emit()">
   <!-- Stop clicks inside the popup from bubbling up and triggering the backdrop's close event. -->
   <div class="popup-content" (click)="$event.stopPropagation()">
-
     <div class="popup-header">
-      <button title="Back to the preview page" aria-label="Back to the preview page" type="button" class="back-button"
-              (click)="close.emit()">← Back
+      <button title="Close" aria-label="Back to the preview page" type="button" class="back-button"
+              (click)="close.emit()">
+        × <!--← Back-->
       </button>
+      <div class="buttons">
+        <button type="button" class="add-activity-button" (click)="openAddActivity()">
+          Add activity
+        </button>
 
-      <button title="Do you wanna see the whole page?" aria-label="Do you wanna see the whole page?" type="button"
-              class="full-page-button" [routerLink]="['/paper-talk-popup-page', activity.activityId]">
-        Do you wanna see the whole page? →
-      </button>
+        <button title="Go to the full page" aria-label="Go to the full page" type="button"
+                class="full-page-button" [routerLink]="['/paper-talk', activity.activityId]">
+          Go to the full page →
+        </button>
+      </div>
     </div>
 
     <app-paper-talk
-      [activity]="activity">
+      [activity]="activity"
+      [popupView]="true">
     </app-paper-talk>
 
   </div>
 </div>
+
+@if (selectedItem) {
+  <app-sharedactivitypopup
+    [item]="selectedItem"
+    (cancelAdd)="selectedItem = null"
+    (confirmAdd)="confirmAddActivity()"
+  />
+}

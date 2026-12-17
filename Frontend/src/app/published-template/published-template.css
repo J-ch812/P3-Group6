@@ -26,9 +26,13 @@
 }
 
 .back-button {
+  /*margin: 0 0 20px;*/
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
   color: #465372;
   font-size: 18px;
-  text-decoration: none;
   cursor: pointer;
 }
 
@@ -288,6 +292,10 @@
 
   .template-page {
     padding: 15px;
+  }
+
+  .back-button {
+    font-size: 16px;
   }
 
   .template-header h1 {

@@ -1,6 +1,14 @@
-<app-program-header title="Activity Information" [showFilter]="false" aria-label="Activity Information"></app-program-header>
-
+@if (!popupView) {
+  <app-program-header title="Activity Information" [showFilter]="false" aria-label="Activity Information"></app-program-header>
+}
 <div class="paper-talk">
+
+  @if (!popupView) {
+    <button type="button" class="back-button" title="Back to the previous page" (click)="goBack()">
+      ← Back
+    </button>
+  }
+
   @for (item of activityList(); track item.activityId) {
 
     <div class="section">
@@ -25,62 +33,100 @@
         </div>
       </div>
 
-      <h3>Session</h3>
+      @if (popupView) {
+        <p class="popup-authors">
+          <strong>Authors:</strong>
+          @for (author of item.authors; track $index) {
+            {{ author.name }}@if (!$last) {, }
+          }
+        </p>
+      }
 
-      <p class="session-time">
-        {{ item.activityDate | date:'EEE, dd MMM' }} |
-        {{ item.startTime | date:'hh:mm a' }} -
-        {{ item.endTime | date:'hh:mm a' }}
-      </p>
+      @if (!popupView) {
+        <h3>Session</h3>
 
-      @for (session of sessionList(); track session.sessionId) {
+        <p class="session-time">
+          {{ item.activityDate | date:'EEE, dd MMM' }} |
+          {{ item.startTime | date:'hh:mm a' }} -
+          {{ item.endTime | date:'hh:mm a' }}
+        </p>
 
-        <div class="session-card"
-             [title]="session.title"
-             [attr.aria-label]="session.title">
+        @for (session of sessionList(); track session.sessionId) {
 
-          <img class="blueline" src="papertalkblueline.png" alt="">
+          <div class="session-card"
+               [title]="session.title"
+               [attr.aria-label]="session.title">
 
-          <div class="session-info">
+            <img class="blueline" src="papertalkblueline.png" alt="">
 
-            <span class="paper-label">
-              <span class="blue-dot">●</span> {{ item.type }}
-            </span>
+            <div class="session-info">
 
-            <h3>{{ session.title }}</h3>
-
-            <p class="speaker">{{ session.speaker }}</p>
-
-            <div class="session-date">
-              <img src="calender.png" alt=""/>
-              <span>
-                {{ session.sessionDate | date:'EEE, dd MMM' }} |
-                {{ session.startTime.slice(0, 5) }} -
-                {{ session.endTime.slice(0, 5) }}
+              <span class="paper-label">
+                <span class="blue-dot">●</span> {{ item.type }}
               </span>
+
+              <h3>{{ session.title }}</h3>
+
+              <p class="speaker">{{ session.speaker }}</p>
+
+              <div class="session-date">
+                <img src="calender.png" alt=""/>
+                <span>
+                  {{ session.sessionDate | date:'EEE, dd MMM' }} |
+                  {{ session.startTime.slice(0, 5) }} -
+                  {{ session.endTime.slice(0, 5) }}
+                </span>
+              </div>
+            </div>
+
+            <div class="session-icons">
+              <button class="icon-button" (click)="toggleButton(item)" aria-label="Import activity">
+                <img [src]="isImported(item.activityId)? 'import-selected.png': 'import.png'" alt=""
+                     [title]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"
+                     [attr.aria-label]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"/>
+              </button>
+              <button class="icon-button" aria-label="More options"
+                      title="More options"
+              >:
+              </button>
+            </div>
+
+            <div class="location">
+              <img class="stripped-line" src="strippede-line.png" height="260" width="2" alt=""/>
+              <img class="location-icon" src="lokation.png" alt=""/>
+              <p>{{ session.room }}</p>
             </div>
           </div>
-
-          <div class="session-icons">
-            <button class="icon-button" (click)="toggleButton(item)" aria-label="Import activity">
-              <img [src]="isImported(item.activityId)? 'import-selected.png': 'import.png'" alt=""
-                   [title]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"
-                   [attr.aria-label]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"/>
-            </button>
-            <button class="icon-button" aria-label="More options"
-                    title="More options"
-            >:
-            </button>
-          </div>
-
-          <div class="location">
-            <img class="stripped-line" src="strippede-line.png" height="260" width="2" alt=""/>
-            <img class="location-icon" src="lokation.png" alt=""/>
-            <p>{{ session.room }}</p>
-          </div>
-        </div>
+        }
       }
     </div>
+
+    @if (!popupView) {
+      <div class="section">
+        <h3>Authors</h3>
+
+        <div class="authors">
+          @for (author of item.authors; track $index) {
+            <div class="author-rectangle">
+              <img src="Author.png" class="author-icon" alt="">
+
+              <div class="author-info">
+                <h4 [title]="author.name"
+                    [attr.aria-label]="author.name">
+                  {{ author.name }}n</h4>
+                <p [title]="author.university"
+                   [attr.aria-label]="author.university">
+                  {{ author.university }}
+                  <span [title]="author.location"
+                        [attr.aria-label]="author.location">
+                    | {{ author.location }}</span>
+                </p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
 
     <div class="section">
       <h3>Abstract</h3>
@@ -91,36 +137,9 @@
       </p>
     </div>
 
+    @if (!popupView) {
     <div class="section">
-
-      <h3>Authors</h3>
-
-      <div class="authors">
-
-        @for (author of item.authors; track $index) {
-
-          <div class="author-rectangle">
-            <img src="Author.png" class="author-icon" alt="">
-
-            <div class="author-info">
-              <h4 [title]="author.name"
-                  [attr.aria-label]="author.name">
-                {{ author.name }}n</h4>
-              <p [title]="author.university"
-                 [attr.aria-label]="author.university">
-                {{ author.university }}
-                <span [title]="author.location"
-                      [attr.aria-label]="author.location">
-                  | {{ author.location }}</span>
-              </p>
-            </div>
-          </div>
-        }
-      </div>
-    </div>
-
-    <div class="section">
-      <h3>Simliar Talks</h3>
+      <h3>Simliar Activities</h3>
       <div class="similar-activities">
         <div class="similar-card">
           <div class="similar-tags">
@@ -168,18 +187,20 @@
         </div>
       </div>
     </div>
+    }
 
-    <div class="section">
+    @if (!popupView) {
+      <div class="section">
+        <h3>Comments (0)</h3>
 
-      <h3>Comments (0)</h3>
+        <p class="comment-text">
+          Writing comments is only available to authorized users.
+        </p>
 
-      <p class="comment-text">
-        Writing comments is only available to authorized users.
-      </p>
-
-      <div class="no-comments">
-        <img src="no-comments.png" alt="No comments yet. Be the first one to start the conversation.">
+        <div class="no-comments">
+          <img src="no-comments.png" alt="No comments yet. Be the first one to start the conversation.">
+        </div>
       </div>
-    </div>
+    }
   }
 </div>
