@@ -1,4 +1,5 @@
-<app-program-header title="Activity Information" [showFilter]="false" aria-label="Activity Information"></app-program-header>
+<app-program-header title="Activity Information" [showFilter]="false"
+                    aria-label="Activity Information"></app-program-header>
 
 <div class="paper-talk">
   @for (item of activityList(); track item.activityId) {
@@ -122,50 +123,55 @@
     <div class="section">
       <h3>Simliar Talks</h3>
       <div class="similar-activities">
-        <div class="similar-card">
-          <div class="similar-tags">
+
+        @for (similar of similarActivityList(); track similar.activityId) {
+          <div class="similar-card">
+            <div class="similar-tags">
 
           <span class="paper-label">
-            <span class="blue-dot">●</span> Papers
-          </span>
+            <span class="blue-dot">●</span>{{ similar.type }}</span>
+              @for (theme of similar.theme; track theme) {
+                <span class="paper-label">{{ theme }}</span>
+              }
+            </div>
 
-            <span class="paper-label">AI</span>
-          </div>
+            <h4>{{ similar.title }}</h4>
 
-          <h4>
-            Constructing Everyday Well-Being: Insights from God-Saeng (God生) for Personal Informatics
-          </h4>
+            <p class="similar-authors">
+              @for (author of similar.authors; track $index) {
+                {{ author.name }}{{ $last ? '' : ', ' }}
+              }
+            </p>
 
-          <p class="similar-authors">
-            Pablo Cesar, David A. Shamma, Heloisa Candello, Pedro Lopes
-          </p>
+            <div class="similar-date">
+              <p class="similar-time">{{ similar.activityDate | date:'EEE, dd MMM' }} |
+                {{ similar.startTime | date:'hh:mm a' }} -
+                {{ similar.endTime | date:'hh:mm a' }}</p>
 
-          <div class="similar-date">
-            <p class="similar-time"> Mon, 13 Apr | 11:15 AM - 11:27 AM </p>
+              <div class="time">
 
-            <div class="time">
+                <button class="icon-button" aria-label="Import activity">
+                  <img src="import.png" alt="">
+                </button>
+
+                <span>15 min</span>
+              </div>
+            </div>
+
+            <div class="similar-buttons">
+              <button class="icon-button" aria-label="Share activity" title="Share activity"
+                      (click)="shareActivity(activityList()[0])">
+                <img src="share-light.png" alt=""/>
+              </button>
 
               <button class="icon-button" aria-label="Import activity">
                 <img src="import.png" alt="">
               </button>
-
-              <span>15 min</span>
             </div>
+
+
           </div>
-
-          <div class="similar-buttons">
-            <button class="icon-button" aria-label="Share activity" title="Share activity"
-                    (click)="shareActivity(activityList()[0])">
-              <img src="share-light.png" alt=""/>
-            </button>
-
-            <button class="icon-button" aria-label="Import activity">
-              <img src="import.png" alt="">
-            </button>
-          </div>
-
-
-        </div>
+        }
       </div>
     </div>
 

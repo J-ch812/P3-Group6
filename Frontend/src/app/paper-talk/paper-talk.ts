@@ -43,6 +43,7 @@ export class PaperTalk implements OnInit {
     if (this.activity) {
       this.activityList.set([this.activity]);
       this.getSession(this.activity.activityId);
+      this.getSimilarActivity(this.activity);
     } else {
 
       //henter Activity id fra backend derfor er det kun (id) url
@@ -59,6 +60,7 @@ export class PaperTalk implements OnInit {
   getActivity(id: number) {
     this.conference.getActivityById(id).subscribe((result: any) => {
       this.activityList.set([result]);
+      this.getSimilarActivity(result);
     })
   }
 
@@ -102,18 +104,30 @@ export class PaperTalk implements OnInit {
     })
   }
 
-  getSimilarActivity(activityId: number) {
+  getSimilarActivity(activity: any) {
     this.conference.getActivities().subscribe((result: any) => {
 
       // det ehr i en tom liste
-      this.similarActivityList.set([]);
+      const similarActivityList: any[] = [];
 
       for (const item of result) {
 
-        //if (item.activity != item.activity.activityId &&)) {
-        // this.sessionList.set([]);
-        //}
+        if (item.activityId !== activity.activityId) {
+
+          for (const theme of activity.theme) {
+
+            // Tjekker, om aktiviteten har samme tema.
+            if (item.theme.includes(theme)) {
+
+              // Tilføjer aktiviteten til listen.
+              similarActivityList.push(item);
+              break;
+            }
+          }
+        }
       }
+      // Gemmer listen i signalet.
+      this.similarActivityList.set(similarActivityList);
     })
   }
 
