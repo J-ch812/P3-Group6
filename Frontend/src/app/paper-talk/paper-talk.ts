@@ -1,7 +1,7 @@
 // Importerer Angular-funktionalitet
 import {Component, Input, OnInit, signal, TemplateRef} from '@angular/core';
-import {ActivatedRoute, RouterLink} from '@angular/router';
-import {DatePipe} from '@angular/common';
+import {ActivatedRoute} from '@angular/router';
+import {DatePipe, Location} from '@angular/common';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {ShareLink} from '../Service/share-link';
 
@@ -20,6 +20,8 @@ export class PaperTalk implements OnInit {
 
   // Får den valgte aktivitet fra paper talk popup
   @Input() activity: any;
+  // The compact popup omits the page header, sessions, similar activities, and comments.
+  @Input() popupView = false;
 
   // Signal gemmer opdaterer automatisk visningen, når listen ændres.
   activityList = signal<any[]>([]);
@@ -31,7 +33,7 @@ export class PaperTalk implements OnInit {
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
   //giver adgang til PersonalSchedulePage.ts
   constructor(private personalschedule: PersonalSchedule, private route: ActivatedRoute, private conference: Conference,
-              private personalSchedule: PersonalSchedule, private shareLink: ShareLink) {
+              private personalSchedule: PersonalSchedule, private shareLink: ShareLink, private location: Location) {
   }
 
   ngOnInit() {
@@ -91,6 +93,10 @@ export class PaperTalk implements OnInit {
   // The activity detail route is the shareable page for the current activity.
   shareActivity(activity: any): void {
     void this.shareLink.copy(`/paper-talk/${activity.activityId}`);
+  }
+
+  goBack(): void {
+    this.location.back();
   }
 
   getSession(activityId: number) {

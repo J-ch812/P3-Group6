@@ -1,6 +1,7 @@
 //https://www.youtube.com/watch?v=DZrWzoW4_4M id
 import {Component, OnInit, signal, computed} from '@angular/core';
 import {ActivatedRoute, RouterLink,} from '@angular/router';
+import {Location} from '@angular/common';
 import {Template} from '../Service/template';
 import {Favorite} from '../Service/favorite';
 import {PaperTalkPopup} from '../paper-talk/paper-talk-popup/paper-talk-popup';
@@ -11,7 +12,7 @@ import {ShareLink} from '../Service/share-link';
 import {ProgramHeader} from '../program-page/program-header/program-header';
 
 @Component({
-  imports: [RouterLink, Sharedschedulepopup, PaperTalkPopup, ProgramHeader],
+  imports: [Sharedschedulepopup, PaperTalkPopup, ProgramHeader],
   selector: 'app-published-template',
   styleUrl: './published-template.css',
   templateUrl: './published-template.html',
@@ -22,7 +23,8 @@ export class PublishedTemplate implements OnInit {
 
 //giver adgang til favorite-page.ts ++++
   constructor(private favorite: Favorite, private template: Template, private route: ActivatedRoute,
-              private personalSchedule: PersonalSchedule, private shareLink: ShareLink) {
+              private personalSchedule: PersonalSchedule, private shareLink: ShareLink,
+              private location: Location) {
   }
 
   ngOnInit() {
@@ -116,7 +118,7 @@ export class PublishedTemplate implements OnInit {
   // Rød   = aktivitet fra templaten, der overlapper med noget i mit skema
   private toPopupItems(template: any, mine: any[]): SharedScheduleItem[] {
     const templateActivities: any[] = template?.templateSchedule?.activity ?? [];
-    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
     const valid = (a: any) => a.activityDate && a.startTime && a.endTime;
     const overlaps = (a: any, b: any) => a.startTime < b.endTime && b.startTime < a.endTime;
@@ -214,6 +216,10 @@ export class PublishedTemplate implements OnInit {
   // Shares the currently displayed curated schedule by its stable route ID.
   shareTemplate(template: any): void {
     void this.shareLink.copy(`/published-template/${template.templateId}`);
+  }
+
+  goBack(): void {
+    this.location.back();
   }
 
   //activity popup

@@ -10,7 +10,6 @@ import {RemoveActivityPopup} from './remove-activity-popup/remove-activity-popup
 import {Sidebar} from './Sidebarpage/sidebar';
 import {CreateTemplate} from './create-template/create-template';
 import {PaperTalkPopup} from './paper-talk/paper-talk-popup/paper-talk-popup';
-import {PaperTalkPopupPage} from './paper-talk/paper-talk-popup-page/paper-talk-popup-page';
 
 
 export const routes: Routes = [
@@ -25,7 +24,6 @@ export const routes: Routes = [
   {path: 'remove-activity-popup', component: RemoveActivityPopup},
   {path: 'sidebar', component: Sidebar},
   {path: 'create-template', component: CreateTemplate},
-  {path: 'paper-talk-popup/:id', component: PaperTalkPopup},
-  {path: 'paper-talk-popup-page/:id', component: PaperTalkPopupPage}
+  {path: 'paper-talk-popup/:id', component: PaperTalkPopup}
 
 ];

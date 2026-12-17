@@ -22,7 +22,7 @@ export class CreateTemplateSchedule {
     return this.selectedActivities.flat().map(activity => activity.activityId);
   }
 
-  // Cells are laid out row by row, 5 days (Mon-Fri) per row
+  // Cells are laid out row by row, 5 days (Monday-Friday) per row
   get selectedDayIndex(): number | null {
     return this.selectedSlot === null ? null : this.selectedSlot % 5;
   }

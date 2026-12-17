@@ -46,7 +46,7 @@ export class Sharedschedulepopup implements OnInit {
   }
 
   // Konferencens fem dage
-  days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 
 // Tidspunkter med 30 minutters intervaller
   timeSlots = [
