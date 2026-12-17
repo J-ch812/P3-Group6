@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output, OnInit} from "@angular/core";
+import {ChangeDetectorRef, Component, EventEmitter, Input, Output, OnInit} from "@angular/core";
 import {DatePipe} from "@angular/common";
 import {Conference} from "../Service/conference";
 import {dayIndexFor, mondayOf, rowIndexFor} from "../Service/schedule-slots";
@@ -30,7 +30,7 @@ export class Addactivity implements OnInit {
   selectedActivities: any[] = [];
   activities: any[] = [];
 
-  constructor(private conference: Conference) {
+  constructor(private conference: Conference, private changeDetectorRef: ChangeDetectorRef) {
   }
 
   ngOnInit(): void {
@@ -59,11 +59,14 @@ export class Addactivity implements OnInit {
         });
 
         this.loading = false;
+        // Refresh the view now so the activities appear without another user interaction.
+        this.changeDetectorRef.markForCheck();
       },
       error: (error) => {
         console.error("Could not load activities:", error);
         this.errorMessage = "Could not load activities. Please try again.";
         this.loading = false;
+        this.changeDetectorRef.markForCheck();
       }
     });
   }

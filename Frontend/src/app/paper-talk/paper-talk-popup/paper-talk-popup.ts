@@ -1,4 +1,4 @@
-import {Component, Input, Output, EventEmitter} from '@angular/core';
+import {ChangeDetectorRef, Component, Input, Output, EventEmitter} from '@angular/core';
 import {PaperTalk} from '../paper-talk';
 import {RouterLink} from '@angular/router';
 import {Sharedactivitypopup} from '../../sharedactivitypopup/sharedactivitypopup';
@@ -21,7 +21,10 @@ export class PaperTalkPopup {
 
   selectedItem: SharedScheduleItem | null = null;
 
-  constructor(private personalSchedule: PersonalSchedule) {}
+  constructor(
+    private personalSchedule: PersonalSchedule,
+    private changeDetectorRef: ChangeDetectorRef
+  ) {}
 
   openAddActivity(): void {
     // Convert the activity fields to the compact shape expected by the confirmation popup.
@@ -51,7 +54,11 @@ export class PaperTalkPopup {
 
     // Close the confirmation only after the schedule import succeeds.
     this.personalSchedule.importActivity(this.selectedItem.raw).subscribe({
-      next: () => this.selectedItem = null,
+      next: () => {
+        this.selectedItem = null;
+        // In zoneless Angular, notify the view after this HTTP callback or the popup stays open until another click.
+        this.changeDetectorRef.markForCheck();
+      },
       error: (error) => console.error('Could not add activity:', error)
     });
   }

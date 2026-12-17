@@ -6,7 +6,7 @@
       <div class="filter-group type-filter-group">
         <label>Filter by Type(s)</label>
 
-        <button type="button" class="filter-button"
+        <button type="button" class="filter-button button-style-exempt"
                 data-filter-toggle="type"
                 (click)="openOrCloseTypeDropdown()">
           Filter by type
@@ -15,7 +15,7 @@
 
         @if (isTypeDropdownOpen) {
           <div class="dropdown-menu" data-filter-menu="type">
-            <button type="button" (click)="selectAllTypes()"
+            <button type="button" class="button-style-exempt" (click)="selectAllTypes()"
                     [attr.aria-pressed]="activityTypes.length > 0 && selectedTypes.length === activityTypes.length">
               Select all
 
@@ -25,7 +25,7 @@
             </button>
 
             @for (type of activityTypes; track type) {
-              <button type="button" (click)="selectType(type)"
+              <button type="button" class="button-style-exempt" (click)="selectType(type)"
                       [attr.aria-pressed]="selectedTypes.includes(type)">
                 {{ type }}
 
@@ -42,7 +42,7 @@
     <div class="filter-group theme-filter-group">
       <label>Filter by Theme(s)</label>
 
-      <button type="button" class="filter-button"
+      <button type="button" class="filter-button button-style-exempt"
               data-filter-toggle="theme"
               (click)="openOrCloseThemeDropdown()">
         Filter by theme
@@ -51,7 +51,7 @@
 
       @if (isThemeDropdownOpen) {
         <div class="dropdown-menu" data-filter-menu="theme">
-          <button type="button" (click)="selectAllThemes()"
+          <button type="button" class="button-style-exempt" (click)="selectAllThemes()"
                   [attr.aria-pressed]="themes.length > 0 && selectedThemes.length === themes.length">
             Select all
 
@@ -61,7 +61,7 @@
           </button>
 
           @for (theme of themes; track theme) {
-            <button type="button" (click)="selectTheme(theme)"
+            <button type="button" class="button-style-exempt" (click)="selectTheme(theme)"
                     [attr.aria-pressed]="selectedThemes.includes(theme)">
               {{ theme }}
 

@@ -1,5 +1,9 @@
+import { ChangeDetectorRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
+import { Conference } from '../../Service/conference';
+import { PersonalSchedule } from '../../Service/PersonalSchedule';
 import { PaperTalkPopup } from './paper-talk-popup';
 
 describe('PaperTalkPopup', () => {
@@ -9,7 +13,23 @@ describe('PaperTalkPopup', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PaperTalkPopup],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        {
+          provide: PersonalSchedule,
+          useValue: {
+            getPersonalSchedule: vi.fn(() => of([])),
+            importActivity: vi.fn(() => of({}))
+          }
+        },
+        {
+          provide: Conference,
+          useValue: {
+            getConference: vi.fn(() => of({ programSchedule: { session: [] } })),
+            getActivities: vi.fn(() => of([]))
+          }
+        }
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PaperTalkPopup);
@@ -20,6 +40,7 @@ describe('PaperTalkPopup', () => {
       startTime: '2026-04-13T09:00:00',
       endTime: '2026-04-13T09:30:00',
       title: 'Paper Talk',
+      theme: [],
       authors: [{name: 'Author', university: 'University', location: 'Location'}]
     };
     await fixture.whenStable();
@@ -62,5 +83,24 @@ describe('PaperTalkPopup', () => {
     expect(fixture.nativeElement.querySelector('.back-button')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('#add-activity-title')?.textContent.trim())
       .toBe('Add Activity?');
+  });
+
+  it('closes the confirmation and refreshes the view after one successful add', () => {
+    component.selectedItem = {
+      activityId: 1,
+      title: 'Paper Talk',
+      speaker: 'Author',
+      day: 'Monday',
+      startTime: '09:00',
+      type: 'shared',
+      raw: { activityId: 1 }
+    };
+    const changeDetectorRef = Reflect.get(component, 'changeDetectorRef') as ChangeDetectorRef;
+    const markForCheck = vi.spyOn(changeDetectorRef, 'markForCheck');
+
+    component.confirmAddActivity();
+
+    expect(component.selectedItem).toBeNull();
+    expect(markForCheck).toHaveBeenCalledOnce();
   });
 });
