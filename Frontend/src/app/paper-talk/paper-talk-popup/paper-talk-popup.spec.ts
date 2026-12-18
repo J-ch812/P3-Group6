@@ -19,7 +19,8 @@ describe('PaperTalkPopup', () => {
           provide: PersonalSchedule,
           useValue: {
             getPersonalSchedule: vi.fn(() => of([])),
-            importActivity: vi.fn(() => of({}))
+            importActivity: vi.fn(() => of({})),
+            removeActivity: vi.fn(() => of({}))
           }
         },
         {
@@ -77,7 +78,7 @@ describe('PaperTalkPopup', () => {
   });
 
   it('opens the shared activity confirmation from the Add activity button', () => {
-    fixture.nativeElement.querySelector('.add-activity-button').click();
+    fixture.nativeElement.querySelector('.schedule-activity-button').click();
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('.back-button')).not.toBeNull();
@@ -85,7 +86,34 @@ describe('PaperTalkPopup', () => {
       .toBe('Add Activity?');
   });
 
-  it('closes the confirmation and refreshes the view after one successful add', () => {
+  it('shows Remove activity when the activity is already in my schedule', () => {
+    component.activityIsImported.set(true);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.schedule-activity-button').textContent.trim())
+      .toBe('Remove activity');
+  });
+
+  it('removes an imported activity after confirmation and updates the clock button', () => {
+    component.activityIsImported.set(true);
+    fixture.detectChanges();
+    const closeSpy = vi.spyOn(component.close, 'emit');
+    fixture.nativeElement.querySelector('.schedule-activity-button').click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.remove-button')).not.toBeNull();
+    fixture.nativeElement.querySelector('.remove-button').click();
+    fixture.detectChanges();
+
+    expect(component.activityIsImported()).toBe(false);
+    expect(fixture.nativeElement.querySelector('.schedule-activity-button').textContent.trim())
+      .toBe('Add activity');
+    expect(fixture.nativeElement.querySelector('.details .time button img').getAttribute('src'))
+      .toBe('import.png');
+    expect(closeSpy).toHaveBeenCalledOnce();
+  });
+
+  it('updates the activity clock button immediately after a successful add', () => {
     component.selectedItem = {
       activityId: 1,
       title: 'Paper Talk',
@@ -97,10 +125,18 @@ describe('PaperTalkPopup', () => {
     };
     const changeDetectorRef = Reflect.get(component, 'changeDetectorRef') as ChangeDetectorRef;
     const markForCheck = vi.spyOn(changeDetectorRef, 'markForCheck');
+    const closeSpy = vi.spyOn(component.close, 'emit');
 
     component.confirmAddActivity();
+    fixture.detectChanges();
 
     expect(component.selectedItem).toBeNull();
+    expect(component.activityIsImported()).toBe(true);
+    expect(fixture.nativeElement.querySelector('.schedule-activity-button').textContent.trim())
+      .toBe('Remove activity');
+    expect(fixture.nativeElement.querySelector('.details .time button img').getAttribute('src'))
+      .toBe('import-selected.png');
     expect(markForCheck).toHaveBeenCalledOnce();
+    expect(closeSpy).toHaveBeenCalledOnce();
   });
 });
