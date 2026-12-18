@@ -123,7 +123,7 @@
             <div class="location">
               <img class="stripped-line" src="strippede-line.png" height="260" width="2" alt=""/>
               <mat-icon class="location-icon" aria-hidden="true">location_on</mat-icon>
-              <p aria-label="Location">{{ session.room }}</p>
+              <p [attr.aria-label]="'Location: ' + session.room">{{ session.room }}</p>
             </div>
           </div>
         }

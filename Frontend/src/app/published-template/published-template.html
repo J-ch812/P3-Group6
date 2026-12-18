@@ -26,11 +26,12 @@
       </p>
       <div class="template-buttons">
         <!-- Åbner pop-up'en, hvor templaten sammenlignes med mit skema -->
-        <button aria-label="Preview Schedule" title="Preview Schedule" (click)="openPopup(item)">
+        <button [attr.aria-label]="'Preview ' + item.title" title="Preview Schedule" (click)="openPopup(item)">
           <mat-icon aria-hidden="true">visibility</mat-icon>
           <span>Preview Schedule</span>
         </button>
-        <button (click)="toggleButton(item)" aria-label="Save to favorites"
+        <button (click)="toggleButton(item)"
+                [attr.aria-label]="isFavorite(item.templateId) ? 'Remove ' + item.title + ' from favorites' : 'Add ' + item.title + ' to favorites'"
                 title="Save to favorites" [attr.aria-pressed]="isFavorite(item.templateId)">
           <img
 
@@ -39,7 +40,7 @@
             alt="">
           <span>Save to favorites</span>
         </button>
-        <button aria-label="Share Schedule" title="Share Schedule" (click)="shareTemplate(item)">
+        <button [attr.aria-label]="'Share ' + item.title" title="Share Schedule" (click)="shareTemplate(item)">
           <mat-icon class="share-icon">share</mat-icon>
           <span>Share Schedule</span>
         </button>

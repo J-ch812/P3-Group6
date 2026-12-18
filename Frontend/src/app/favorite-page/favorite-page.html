@@ -46,7 +46,7 @@
                    and displays this template beside it in the shared schedule popup. -->
               <button class="import-button preview-button"
                       title="Preview Schedule"
-                      aria-label="Preview Schedule"
+                      [attr.aria-label]="'Preview ' + item.title"
                       (click)="$event.stopPropagation(); openPopup(item)">
                 <mat-icon aria-hidden="true">visibility</mat-icon>
                 Preview
@@ -64,14 +64,14 @@
 
                 <button class="favorite-button button-style-exempt"
                         [title]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
-                        [attr.aria-label]="isFavorite(item.templateId) ? 'Remove from favorites' : 'Add to favorites'"
+                        [attr.aria-label]="isFavorite(item.templateId) ? 'Remove ' + item.title + ' from favorites' : 'Add ' + item.title + ' to favorites'"
                         (click)="$event.stopPropagation(); toggleButton(item)">
                   <img [src]="isFavorite(item.templateId) ? 'star-selected.png' : 'star-dark.png'" alt=""/>
                 </button>
 
                 <button class="share-button button-style-exempt"
                         title="Share Schedule"
-                        aria-label="Share Schedule"
+                        [attr.aria-label]="'Share ' + item.title"
                         (click)="$event.stopPropagation(); shareTemplate(item)">
                   <mat-icon class="share-icon">share</mat-icon>
                 </button>

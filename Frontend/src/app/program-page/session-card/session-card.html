@@ -80,7 +80,7 @@
                   (click)="$event.stopPropagation(); toggleSessionButton()"
                   (keydown)="$event.stopPropagation()"
                   [title]="isSessionImported() ? 'Remove session from schedule' : 'Add session to schedule'"
-                  [attr.aria-label]="isSessionImported() ? 'Remove session from schedule' : 'Add session to schedule'">
+                  [attr.aria-label]="isSessionImported() ? 'Remove ' + session.title + ' from schedule' : 'Add ' + session.title + ' to schedule'">
             <img [src]="isSessionImported()? 'import-selected.png': 'import.png'"
                  alt=""
                  aria-hidden="true"/>
@@ -193,7 +193,7 @@
                   <!-- Stops the activity card link while sharing this activity's detail page. -->
                   <button type="button"
                           class="icon-button button-style-exempt"
-                          aria-label="Share activity"
+                          [attr.aria-label]="'Share ' + activity.title"
                           title="Share activity"
                           (click)="$event.stopPropagation(); shareActivity(activity)"
                           (keydown)="$event.stopPropagation()">
@@ -212,7 +212,8 @@
                     </button>
                   </div>
 
-                  <button type="button" class="more-button button-style-exempt" aria-label="Activity details"
+                  <button type="button" class="more-button button-style-exempt"
+                          [attr.aria-label]="'View details for ' + activity.title"
                           [routerLink]="['/paper-talk', activity.activityId]"
                           (click)="$event.stopPropagation()"
                           (keydown)="$event.stopPropagation()">

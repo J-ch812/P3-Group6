@@ -37,7 +37,7 @@
             <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
               <div class="template-header">
                 <h3>{{ item.title }}</h3>
-                <button class="share-button" aria-label="Share" title="Share Schedule"
+                <button class="share-button" [attr.aria-label]="'Share ' + item.title" title="Share Schedule"
                         (click)="$event.stopPropagation(); shareTemplate(item)">
                   <mat-icon class="share-icon">share</mat-icon>
                 </button>
@@ -48,12 +48,13 @@
               </div>
 
               <div class="template-footer">
-                <button class="preview-button" (click)="$event.stopPropagation(); openPopup(item)" aria-label="Preview Schedule">
+                <button class="preview-button" (click)="$event.stopPropagation(); openPopup(item)"
+                        [attr.aria-label]="'Preview ' + item.title">
                   <mat-icon aria-hidden="true">visibility</mat-icon>
                   Preview
                 </button>
                 <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"
-                        aria-label="Favorite">
+                        [attr.aria-label]="isFavorite(item.templateId) ? 'Remove ' + item.title + ' from favorites' : 'Add ' + item.title + ' to favorites'">
                   <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
                 </button>
               </div>
@@ -64,7 +65,9 @@
 
         <div class="divider">
 
-          <button class="arrow-button button-style-exempt" aria-label="Show more curated schedules" (click)="toggleShowMoreGames()">
+          <button class="arrow-button button-style-exempt"
+                  [attr.aria-label]="showMoreGames ? 'Show fewer Games schedules' : 'Show more Games schedules'"
+                  (click)="toggleShowMoreGames()">
             <img [src]="showMoreGames ? 'arrow-up.png' : 'arrow-down.png'" alt=""/>
           </button>
 
@@ -87,7 +90,7 @@
             <div class="choosen-template-rectangle" [routerLink]="['/published-template', item.templateId]">
               <div class="template-header">
                 <h3>{{ item.title }}</h3>
-                <button class="share-button" aria-label="Share" title="Share Schedule"
+                <button class="share-button" [attr.aria-label]="'Share ' + item.title" title="Share Schedule"
                         (click)="$event.stopPropagation(); shareTemplate(item)">
                   <mat-icon class="share-icon">share</mat-icon>
                 </button>
@@ -98,13 +101,14 @@
               </div>
 
               <div class="template-footer">
-                <button class="preview-button" (click)="$event.stopPropagation(); openPopup(item)" aria-label="Preview Schedule">
+                <button class="preview-button" (click)="$event.stopPropagation(); openPopup(item)"
+                        [attr.aria-label]="'Preview ' + item.title">
                   <mat-icon aria-hidden="true">visibility</mat-icon>
                   Preview
                 </button>
 
                 <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"
-                        aria-label="Favorite">
+                        [attr.aria-label]="isFavorite(item.templateId) ? 'Remove ' + item.title + ' from favorites' : 'Add ' + item.title + ' to favorites'">
                   <img [src]="isFavorite(item.templateId)? 'star-selected.png': 'star.png'" alt=""/>
                 </button>
               </div>
@@ -114,7 +118,9 @@
 
         <div class="divider">
 
-          <button class="arrow-button button-style-exempt" aria-label="Show more curated schedules" (click)="toggleShowMoreBiolgy()">
+          <button class="arrow-button button-style-exempt"
+                  [attr.aria-label]="showMoreBiolgy ? 'Show fewer Biology schedules' : 'Show more Biology schedules'"
+                  (click)="toggleShowMoreBiolgy()">
             <img [src]="showMoreBiolgy ? 'arrow-up.png' : 'arrow-down.png'" alt=""/>
           </button>
 
