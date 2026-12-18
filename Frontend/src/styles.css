@@ -38,7 +38,7 @@ button:not(.button-style-exempt) {
 button:not(.button-style-exempt).preview-button {
   min-height: 28px;
   padding: 3px 10px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 button:not(.button-style-exempt):hover:not(:disabled) {
@@ -68,19 +68,22 @@ button:not(.button-style-exempt):disabled {
   opacity: 0.6;
 }
 
-button.upload-button {
+button.upload-button,
+button.button-primary {
   background: var(--light-blue);
   color: var(--white);
   border: 1px solid var(--light-blue);
 }
 
-button.upload-button:hover:not(:disabled) {
+button.upload-button:hover:not(:disabled),
+button.button-primary:hover:not(:disabled) {
   background: var(--middle-blue-hover);
   border-color: var(--middle-blue-hover);
   color: var(--white);
 }
 
-button.upload-button:active:not(:disabled) {
+button.upload-button:active:not(:disabled),
+button.button-primary:active:not(:disabled) {
   background: #40475e;
   border-color: #40475e;
   color: var(--white);

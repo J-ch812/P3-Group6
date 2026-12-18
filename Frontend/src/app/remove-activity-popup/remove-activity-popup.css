@@ -42,32 +42,6 @@
   gap: 20px;
 }
 
-.button-container button {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  background: transparent;
-  border: none;
-  padding: 0;
-  font-family: Arial, sans-serif;
-  font-size: 16px;
-  color: black;
-  cursor: pointer;
-}
-
-.circle {
-  width: 31px;
-  height: 31px;
-  border: 1px solid #465372;
-  border-radius: 50%;
-  flex-shrink: 0;
-  box-sizing: border-box;
-}
-
-.button-container button:hover .circle {
-  background: #E5EEFF;
-}
-
 @media (max-width: 700px) {
   .popup-header h1 {
     font-size: 20px;
@@ -81,13 +55,4 @@
     flex-wrap: wrap;
   }
 
-  .button-container button {
-    font-size: 16px;
-    gap: 10px;
-  }
-
-  .circle {
-    width: 24px;
-    height: 24px;
-  }
 }

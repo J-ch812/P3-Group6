@@ -4,20 +4,20 @@
   <div class="popup" (click)="$event.stopPropagation()">
 
     <div class="popup-header">
-      <h1 aria-label="Remove this talk?">Remove this talk?</h1>
-      <p aria-label="Are you sure you want to remove this talk from your schedule?">Are you sure you want to remove this
-        talk from your schedule?</p>
+      <h1 aria-label="Remove this activity?">Remove this activity?</h1>
+      <p aria-label="Are you sure you want to remove this activity from your schedule?">Are you sure you want to remove this
+        activity from your schedule?</p>
     </div>
 
     <div class="button-container">
-      <button class="remove-button" type="button" (click)="remove.emit()" aria-label="Remove activity"
+      <button class="remove-button button-primary" type="button" (click)="remove.emit()" aria-label="Remove activity"
               title="Remove activity">
-        <span class="circle"></span>Yes, remove this activity
+        Yes, remove activity
       </button>
 
       <button class="cancel-button" type="button" (click)="close.emit()" aria-label="Don't remove activity"
               title="Don't remove activity">
-        <span class="circle"></span>No, don’t remove this activity
+        No, don’t remove activity
       </button>
     </div>
   </div>
