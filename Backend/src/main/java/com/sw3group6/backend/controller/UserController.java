@@ -61,7 +61,9 @@ public class UserController {
 
     //Activity
     @PostMapping("/importPersonalActivity")
-    public User importActivty(@RequestBody Activity activity) {
+    // synchronized makes simultaneous import requests to this controller wait and run one at a time.
+    // This protects the full read-check-save sequence: the next request reads the schedule after the first one saves.
+    public synchronized User importActivty(@RequestBody Activity activity) {
         User user = Repository.findUser();
         user.getPersonalSchedule().importActivity(activity);
         return Repository.saveUser(user);

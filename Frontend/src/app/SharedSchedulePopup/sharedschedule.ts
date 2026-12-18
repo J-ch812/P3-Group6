@@ -1,5 +1,5 @@
 import {Component, EventEmitter, HostListener, Input, OnInit, Output, signal} from '@angular/core';
-import {Sharedactivitypopup} from '../sharedactivitypopup/sharedactivitypopup';
+import {PaperTalkPopup} from '../paper-talk/paper-talk-popup/paper-talk-popup';
 import {rowIndexFor, SLOT_ROWS} from '../Service/schedule-slots';
 import {SharedSchedule} from '../Service/SharedSchedule';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
@@ -20,7 +20,7 @@ export interface SharedScheduleItem {
 @Component({
   selector: 'app-sharedschedulepopup',
   standalone: true,
-  imports: [Sharedactivitypopup],
+  imports: [PaperTalkPopup],
   templateUrl: './sharedschedule.html',
   styleUrl: './sharedschedule.css'
 })
@@ -173,7 +173,7 @@ export class Sharedschedulepopup implements OnInit {
 
   showConflicts = false;
 
-  selectedItem: SharedScheduleItem | null = null;
+  selectedActivity: any | null = null;
 
   get conflictCount(): number {
     return this.items.filter(i => i.type === 'conflict').length;
@@ -192,38 +192,23 @@ export class Sharedschedulepopup implements OnInit {
     return rowIndexFor(time);
   }
 
+  // Open the full activity popup, using the original activity data when available.
   selectItem(item: SharedScheduleItem): void {
-    if (this.isImported(item.activityId)) {
-      return;
-    }
-    this.selectedItem = item;
+    this.selectedActivity = item.raw ?? item;
   }
 
+  // Refresh the preview after the activity popup closes in case the schedule changed.
+  closeActivityPopup(): void {
+    this.selectedActivity = null;
+    if (this.sharedActivities !== null) {
+      this.getSharedActivitiesPreview();
+    } else {
+      this.getSharedSchedule(this.templateId);
+    }
+  }
 
   isSelected(item: SharedScheduleItem): boolean {
-    return this.selectedItem?.activityId === item.activityId;
-  }
-
-  cancelAdd(): void {
-    this.selectedItem = null;
-  }
-
-  importActivity(): void {
-    if (!this.selectedItem) {
-      return;
-    }
-
-    // Importerer aktiviteten til Personal Schedule
-    this.personalSchedule.importActivity(this.selectedItem.raw).subscribe((result: any) => {
-
-      // Opdaterer begge skemaer
-      if (this.sharedActivities !== null) {
-        this.getSharedActivitiesPreview();
-      } else {
-        this.getSharedSchedule(this.templateId);
-      }
-      this.selectedItem = null;
-    });
+    return this.selectedActivity?.activityId === item.activityId;
   }
 
   isImported(activityId: number): boolean {
@@ -234,8 +219,8 @@ export class Sharedschedulepopup implements OnInit {
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
-    if (this.selectedItem) {
-      this.selectedItem = null;
+    if (this.selectedActivity) {
+      this.closeActivityPopup();
     } else {
       this.close.emit();
     }
