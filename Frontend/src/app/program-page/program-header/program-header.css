@@ -13,7 +13,7 @@
   gap: 12px;
 
   /* Bestemmer den indvendige afstand: top, højre, bund, venstre. */
-  padding: 28px 45px 12px 45px;
+  padding: 28px var(--page-gutter) 12px;
 
   /* Giver headeren en hvid baggrund. */
   background-color: #ffffff;
@@ -96,7 +96,7 @@
 @media (max-width: 1000px) {
 
   .program-header {
-    padding: 15px 10px 12px;
+    padding: 15px var(--page-gutter) 12px;
     gap: 10px;
   }
 
@@ -134,7 +134,7 @@
 
 @media (max-width: 480px) {
   .program-header {
-    padding: 12px 10px;
+    padding: 12px var(--page-gutter);
   }
 
   .conference-logo {

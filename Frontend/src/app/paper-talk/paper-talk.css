@@ -7,16 +7,6 @@
   box-sizing: border-box;
 }
 
-.paper-talk {
-  background: #F5F6FA;
-  padding: 30px;
-  min-height: 100vh;
-  width: 100%;
-  min-width: 0;
-  font-family: Arial, sans-serif;
-  box-sizing: border-box;
-}
-
 .icon-button {
   background: none;
   border: none;
@@ -225,10 +215,6 @@ h3 {
 }
 
 @media (max-width: 700px) {
-  .paper-talk {
-    padding: 15px;
-  }
-
   .session-card {
     flex-wrap: wrap;
   }
@@ -377,11 +363,6 @@ h3 {
 
 /* Tablet og mindre computerskærme */
 @media (max-width: 1024px) {
-
-  .paper-talk {
-    padding: 25px;
-  }
-
   .section {
     padding: 20px;
     margin-bottom: 20px;
@@ -406,11 +387,6 @@ h3 {
 
 /* Mobil */
 @media (max-width: 700px) {
-
-  .paper-talk {
-    padding: 15px;
-  }
-
   .section {
     padding: 15px;
     margin-bottom: 15px;

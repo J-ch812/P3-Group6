@@ -11,7 +11,7 @@
   background-color: #ffffff;
 
   /* Justerer navigationen med headeren og søgefeltet. */
-  padding: 0 45px;
+  padding: 0 var(--page-gutter);
 
   /* Fjerner udvendig afstand. */
   margin: 0;
@@ -67,7 +67,7 @@
 
   /* Reducerer afstanden til sidens kanter. */
   .date-navigation {
-    padding: 0 10px;
+    padding: 0 var(--page-gutter);
   }
 
   /* Fordeler tre datoknapper på hver række. */

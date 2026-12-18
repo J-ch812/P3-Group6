@@ -8,8 +8,8 @@
 
 /* Skema */
 .schedule {
-  width: calc(100% - 80px);
-  margin: 12px 40px 38px 40px;
+  width: auto;
+  margin: 12px 0 38px;
   display: flex;
   background: white;
   border-radius: 20px;
@@ -211,7 +211,7 @@
 
 /* Hjælpetekst over skemaet */
 .schedule-hint {
-  margin: 15px 40px 0;
+  margin: 15px 0 0;
   font-size: 18px;
   font-weight: 500;
   color: #465372;
@@ -222,8 +222,8 @@
 @media (max-width: 1000px) {
 
   .schedule {
-    width: calc(100% - 20px);
-    margin: 12px 10px;
+    width: auto;
+    margin: 12px 0;
   }
 
   .time-column {

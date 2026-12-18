@@ -7,19 +7,6 @@
   box-sizing: border-box;
 }
 
-/* Tilpasser programsiden til den tilgængelige plads. */
-.favorites-page {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-  /* padding: 40px; */
-  padding: 15px 30px;
-  margin-bottom: 5px;
-}
-
-
 .section-title {
   color: #292B3B;
   font-size: 24px;
@@ -180,7 +167,7 @@
 @media (max-width: 1000px) {
 
   .favorites-page {
-    padding: 20px;
+    padding-block: 20px;
   }
 
   .section-title {
@@ -216,7 +203,7 @@
 @media (max-width: 700px) {
 
   .favorites-page {
-    padding: 15px;
+    padding-block: 15px;
   }
 
   .favorite-row {

@@ -1,6 +1,5 @@
 /* Skaber afstand omkring sessionen. */
 .session-card {
-  padding: 15px 30px;
   margin-bottom: 5px;
 }
 
@@ -288,11 +287,6 @@
 /* ============================= */
 
 @media (max-width: 1000px) {
-
-  /* Reducerer afstanden omkring sessionskortet. */
-  .session-card {
-    padding: 15px 10px;
-  }
 
   /* Placerer tidspunktet over sessionskortet. */
   .session-row {

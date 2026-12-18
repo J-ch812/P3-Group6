@@ -6,14 +6,6 @@
   box-sizing: border-box;
 }
 
-.template-page {
-  padding: 40px;
-  font-family: Arial, sans-serif;
-  color: #292B3B;
-  box-sizing: border-box;
-  width: 100%;
-}
-
 .activity:hover {
   filter: brightness(0.95);
 }
@@ -27,8 +19,6 @@
 
 .back-button {
   /*margin: 0 0 20px;*/
-  margin: 0;
-  padding: 0;
   border: 0;
   background: none;
   color: #465372;
@@ -37,7 +27,7 @@
 }
 
 .template-header {
-  margin-top: 35px;
+  margin-top: 15px;
 }
 
 .template-header h1 {
@@ -297,7 +287,7 @@
 @media (max-width: 700px) {
 
   .template-page {
-    padding: 15px;
+    padding-block: 15px;
   }
 
   .template-buttons button:not(:first-child) {
