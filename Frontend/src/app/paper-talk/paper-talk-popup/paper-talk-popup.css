@@ -43,7 +43,7 @@
 
 }
 
-.full-page-button, .add-activity-button {
+.full-page-button, .schedule-activity-button {
   background: none;
   border: none;
   color: #465372;
@@ -53,7 +53,7 @@
 
 }
 
-.add-activity-button {
+.schedule-activity-button {
   border: 1px solid #7B8492;
   border-radius: 10px;
   padding: 8px 12px;
@@ -97,7 +97,7 @@
     font-size: 16px;
   }
 
-  .add-activity-button {
+  .schedule-activity-button {
     font-size: 16px;
   }
 

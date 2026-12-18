@@ -1,5 +1,5 @@
 // Importerer Angular-funktionalitet
-import {Component, Input, OnInit, signal, TemplateRef} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, signal, TemplateRef} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {DatePipe, Location} from '@angular/common';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
@@ -23,6 +23,10 @@ export class PaperTalk implements OnInit {
   @Input() activity: any;
   // The compact popup omits the page header, sessions, similar activities, and comments.
   @Input() popupView = false;
+  // When the popup sets this, use its latest status instead of waiting for this view's schedule request.
+  @Input() scheduleContainsActivity: boolean | null = null;
+  // After this view checks the schedule, send the result to the popup so its Add button stays in sync.
+  @Output() scheduleStatusChange = new EventEmitter<boolean>();
 
   // Signal gemmer opdaterer automatisk visningen, når listen ændres.
   activityList = signal<any[]>([]);
@@ -69,12 +73,26 @@ export class PaperTalk implements OnInit {
 
   getPersonalSchedule() {
     this.personalSchedule.getPersonalSchedule().subscribe((result: any) => {
-      this.personalScheduleList.set(result);
+      // Accept both schedule response formats before checking whether this activity is included.
+      const activities = Array.isArray(result)
+        ? result
+        : (Array.isArray(result?.activity) ? result.activity : []);
+      this.personalScheduleList.set(activities);
+      if (this.activity) {
+        // Send the fresh result to the popup after an add or removal, updating both buttons right away.
+        const isImported = activities.some((item: any) => item.activityId === this.activity.activityId);
+        this.scheduleStatusChange.emit(isImported);
+      }
     })
   }
 
   // den allerede er gemt i skemaet
   isImported(activityId: number): boolean {
+    // The popup's status changes as soon as an add succeeds, before this component reloads its schedule.
+    if (activityId === this.activity?.activityId && this.scheduleContainsActivity !== null) {
+      return this.scheduleContainsActivity;
+    }
+    // On the full activity page there is no popup status, so use the schedule list loaded by this component.
     return this.personalScheduleList().some(item => item.activityId === activityId);
   }
 

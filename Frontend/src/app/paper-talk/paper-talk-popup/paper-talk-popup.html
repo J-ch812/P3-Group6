@@ -8,9 +8,19 @@
         × <!--← Back-->
       </button>
       <div class="buttons">
-        <button type="button" class="add-activity-button" (click)="openAddActivity()">
-          Add activity
-        </button>
+        <!-- Wait until the schedule check finishes so we do not briefly show the wrong action. -->
+        @if (scheduleStatusLoaded()) {
+          <!-- Saved activities can be removed; other activities can be added. -->
+          @if (activityIsImported()) {
+            <button type="button" class="schedule-activity-button" (click)="openRemoveActivity()">
+              Remove activity
+            </button>
+          } @else {
+            <button type="button" class="schedule-activity-button" (click)="openAddActivity()">
+              Add activity
+            </button>
+          }
+        }
 
         <button title="Go to the full page" aria-label="Go to the full page" type="button"
                 class="full-page-button" [routerLink]="['/paper-talk', activity.activityId]">
@@ -19,9 +29,12 @@
       </div>
     </div>
 
+    <!-- Pass the shared status to the clock icon; receive changes when the icon adds or removes the activity. -->
     <app-paper-talk
       [activity]="activity"
-      [popupView]="true">
+      [popupView]="true"
+      [scheduleContainsActivity]="activityIsImported()"
+      (scheduleStatusChange)="onScheduleStatusChange($event)">
     </app-paper-talk>
 
   </div>
@@ -32,5 +45,13 @@
     [item]="selectedItem"
     (cancelAdd)="selectedItem = null"
     (confirmAdd)="confirmAddActivity()"
+  />
+}
+
+@if (removeActivityPopupOpen) {
+  <!-- Only the confirmation popup's Remove button calls the schedule removal method. -->
+  <app-remove-activity-popup
+    (remove)="confirmRemoveActivity()"
+    (close)="removeActivityPopupOpen = false"
   />
 }
