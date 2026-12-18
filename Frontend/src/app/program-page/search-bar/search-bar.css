@@ -7,7 +7,7 @@
   background-color: #ffffff;
 
   /* Indvendig afstand: top, højre, bund og venstre. */
-  padding: 0 45px 10px 45px;
+  padding: 0 var(--page-gutter) 10px;
 }
 
 /* Bestemmer søgefeltets udseende. */
@@ -51,7 +51,7 @@
   /* Placerer ikonet uafhængigt af inputfeltet. */
   position: absolute;
 
-  left: 62px;
+  left: calc(var(--page-gutter) + 17px);
   top: 13px;
 
   width: 14px;
@@ -91,7 +91,7 @@
 
   /* Reducerer afstanden til sidens kanter. */
   .search-bar {
-    padding: 0 10px 10px;
+    padding: 0 var(--page-gutter) 10px;
   }
 
   /* Gør søgefeltet og teksten mindre. */
@@ -103,7 +103,7 @@
 
   /* Tilpasser søgeikonets placering og størrelse. */
   .search-icon {
-    left: 23px;
+    left: calc(var(--page-gutter) + 13px);
     top: 11px;
     width: 12px;
     height: 12px;

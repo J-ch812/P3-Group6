@@ -10,6 +10,7 @@
   [scheduleLoaded]="scheduleLoaded()"
   (conflictsChange)="onConflictsChange($event)"></app-personal-schedule-navigation>
 
+<div class="page-container">
 <p class="schedule-hint" aria-label="Scroll to view more activities">Scroll to view more activities</p>
 <div class="schedule">
   <div class="time-column">
@@ -31,7 +32,7 @@
       <span aria-label="15:00" title="15:00">15:00</span>
       <span aria-label="15:30" title="15:30">15:30</span>
     </div>
-  </div>
+    </div>
   <div class="schedule-content">
     <!-- Header -->
     <div class="schedule-header" aria-label="Weekdays" title="Weekdays">
@@ -74,6 +75,7 @@
       }
 
     </div>
+  </div>
   </div>
 </div>
 

@@ -18,7 +18,7 @@
   (themesChange)="onThemesChange($event)">
 </app-program-filter>
 
-<div class="favorites-page">
+<div class="page-container">
   <p>Loaded: {{ publishedTemplates().length }} schedules</p>
   @if (loading()) {
     <p class="status-text">Loading published schedules...</p>

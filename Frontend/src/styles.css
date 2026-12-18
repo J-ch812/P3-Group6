@@ -1,11 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
 :root {
-  --dark-blue: #292b3a;
+  --dark-blue: #262D40;
   --light-blue: #465373;
   --middle-blue-hover: #313A52;
   --white: #f5f6fa;
   --grey: #828b98;
   --background: #f4f5f8;
+  --page-gutter: 40px;
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --page-gutter: 10px;
+  }
+}
+
+/* Tilpasser alle siderne til den tilgængelige plads. */
+.page-container {
+  box-sizing: border-box;
+  padding-inline: var(--page-gutter);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding-block: 20px;
+  font-family: Arial, sans-serif;
+  color: #292B3B;
+  min-height: 100vh;
 }
 
 body {
@@ -86,7 +106,7 @@ button.upload-button:active:not(:disabled),
 button.button-primary:active:not(:disabled) {
   background: #40475e;
   border-color: #40475e;
-  color: var(--white);
+  color: var(--color-white);
 }
 
 mat-icon.share-icon {
