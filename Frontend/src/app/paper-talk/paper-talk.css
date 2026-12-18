@@ -51,9 +51,7 @@
 }
 
 .back-button {
-  /*margin: 0 0 20px;*/
   margin: 0 0 20px;
-  padding: 0;
   border: 0;
   background: none;
   color: #465372;
@@ -87,12 +85,22 @@ h3 {
   color: #2169C4;
 }
 
+.label{
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  align-items: center;
+  background: #EDF0F6;
+}
+
 .tag {
   background: #3E4760;
   color: #F5F6FA;
-  border-radius: 10px;
-  padding: 4px 12px;
-  font-size: 13px;
+}
+
+.session-label{
+  margin-bottom: 8px;
+  display: inline-block;
 }
 
 .session-time {
@@ -124,20 +132,6 @@ h3 {
   min-width: 0;
   padding: 20px 30px;
   overflow-wrap: anywhere;
-}
-
-.paper-label {
-  display: inline-block;
-  background: #EDF0F6;
-  border-radius: 10px;
-  padding: 4px 15px;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.paper-label.theme-label {
-  background: #3E4760;
-  color: #F5F6FA;
 }
 
 .speaker {
@@ -206,7 +200,7 @@ h3 {
 }
 
 .location-icon {
-  width: 19px;
+  width: 24px;
   height: 24px;
   font-size: 24px;
   flex-shrink: 0;
@@ -295,13 +289,13 @@ h3 {
 
 .similar-activities {
   display: flex;
-  gap: 15px;
+  gap: 18px;
   overflow-x: auto;
 }
 
 .similar-card {
   width: 342px;
-  min-height: 267px;
+  min-height: 220px;
   border: 1px solid #757E89;
   border-radius: 20px;
   padding: 20px;
@@ -313,13 +307,30 @@ h3 {
 
 .similar-tags {
   display: flex;
+  align-items: center;
   gap: 5px;
+}
+
+.similar-share {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.similar-share mat-icon {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+  line-height: 24px;
 }
 
 .similar-card h4 {
   font-size: 15px;
   font-weight: 400;
-  margin: 10px 0;
+  line-height: 1.5;
+  margin: 18px 0 10px;
 }
 
 .similar-authors {
@@ -332,6 +343,7 @@ h3 {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  margin-top: auto;
 }
 
 .similar-time {
@@ -343,16 +355,6 @@ h3 {
 .similar-card .time {
   font-size: 12px;
   white-space: nowrap;
-}
-
-.similar-buttons {
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  border-top: 1px solid #D3D7DD;
-  padding-top: 15px;
-  margin-top: 15px;
-  width: 100%;
 }
 
 .comment-text {

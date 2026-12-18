@@ -22,11 +22,11 @@
       <h3>Details</h3>
 
       <div class="details">
-      <span class="paper-type">
-        <span class="blue-dot">●</span> {{ item.type }}
-      </span>
+        <span class="label">
+          <span class="blue-dot">●</span> {{ item.type }}
+        </span>
 
-        <span class="tag">{{ item.theme }}</span>
+        <span class="label tag">{{ item.theme }}</span>
 
         <div class="time">
           <button class="icon-button button-style-exempt"
@@ -78,7 +78,7 @@
 
             <div class="session-info">
 
-              <span class="paper-label">
+              <span class="label session-label">
                 <span class="blue-dot">●</span> {{ item.type }}
               </span>
 
@@ -169,18 +169,31 @@
 
     @if (!popupView) {
       <div class="section">
-        <h3>Simliar Activities</h3>
+        <h3>Similar Activities</h3>
         <div class="similar-activities">
 
           @for (similar of similarActivityList(); track similar.activityId) {
-            <div class="similar-card">
+            <div class="similar-card"
+                 role="link"
+                 tabindex="0"
+                 [routerLink]="['/paper-talk', similar.activityId]"
+                 (keydown.enter)="openActivity(similar.activityId); $event.preventDefault()"
+                 (keydown.space)="$event.preventDefault()">
               <div class="similar-tags">
 
-          <span class="paper-label">
-            <span class="blue-dot">●</span>{{ similar.type }}</span>
+                <span class="label">
+                  <span class="blue-dot">●</span> {{ similar.type }}
+                </span>
                 @for (theme of similar.theme; track theme) {
-                  <span class="paper-label theme-label">{{ theme }}</span>
+                  <span class="label tag">{{ theme }}</span>
                 }
+                <button type="button"
+                        class="icon-button button-style-exempt similar-share"
+                        aria-label="Share activity"
+                        title="Share activity"
+                        (click)="$event.preventDefault(); $event.stopPropagation(); shareActivity(similar)">
+                  <mat-icon class="share-icon">share</mat-icon>
+                </button>
               </div>
 
               <h4>{{ similar.title }}</h4>
@@ -197,30 +210,15 @@
                   {{ similar.endTime | date:'hh:mm a' }}</p>
 
                 <div class="time">
-
                   <button class="icon-button button-style-exempt"
-                          aria-label="Add activity to schedule"
-                          title="Add activity to schedule">
-                    <img src="import.png" alt="" aria-hidden="true">
+                          (click)="$event.preventDefault(); $event.stopPropagation(); toggleButton(similar)"
+                          [title]="isImported(similar.activityId) ? 'Remove activity from schedule' : 'Add activity to schedule'"
+                          [attr.aria-label]="isImported(similar.activityId) ? 'Remove activity from schedule' : 'Add activity to schedule'">
+                    <img [src]="isImported(similar.activityId) ? 'import-selected.png' : 'import.png'" alt="" aria-hidden="true">
                   </button>
-
-                  <span>15 min</span>
+                  <span>12 min</span>
                 </div>
               </div>
-
-              <div class="similar-buttons">
-                <button class="icon-button button-style-exempt" aria-label="Share activity" title="Share activity"
-                        (click)="shareActivity(activityList()[0])">
-                  <img src="share-light.png" alt=""/>
-                </button>
-
-                <button class="icon-button button-style-exempt"                 aria-label="Add activity to schedule"
-                title="Add activity to schedule">
-                  <img src="import.png" alt="" aria-hidden="true">
-                </button>
-              </div>
-
-
             </div>
           }
         </div>

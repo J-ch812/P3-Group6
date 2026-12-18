@@ -1,6 +1,6 @@
 // Importerer Angular-funktionalitet
-import {Component, EventEmitter, Input, OnInit, Output, signal, TemplateRef} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
+import {Component, EventEmitter, Input, OnInit, OnChanges, Output, signal, SimpleChanges} from '@angular/core';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {DatePipe, Location} from '@angular/common';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {ShareLink} from '../Service/share-link';
@@ -11,13 +11,13 @@ import {ProgramHeader} from '../program-page/program-header/program-header';
 import {MatIconModule} from '@angular/material/icon';
 
 @Component({
-  imports: [DatePipe, ProgramHeader, MatIconModule],
+  imports: [DatePipe, ProgramHeader, MatIconModule, RouterLink],
   selector: 'app-paper-talk',
   styleUrl: './paper-talk.css',
   templateUrl: './paper-talk.html',
 })
 // implements: Klassen skal overholde OnInit-interfacet.
-export class PaperTalk implements OnInit {
+export class PaperTalk implements OnInit, OnChanges {
 
   // Får den valgte aktivitet fra paper talk popup
   @Input() activity: any;
@@ -38,7 +38,8 @@ export class PaperTalk implements OnInit {
   // private: Servicen kan kun tilgås direkte inde fra denne klasse.
   //giver adgang til PersonalSchedulePage.ts
   constructor(private personalschedule: PersonalSchedule, private route: ActivatedRoute, private conference: Conference,
-              private personalSchedule: PersonalSchedule, private shareLink: ShareLink, private location: Location) {
+              private personalSchedule: PersonalSchedule, private shareLink: ShareLink, private location: Location,
+              private router: Router) {
   }
 
   ngOnInit() {
@@ -56,10 +57,21 @@ export class PaperTalk implements OnInit {
       //henter Activity id fra backend derfor er det kun (id) url
       this.route.paramMap.subscribe(params => {
         let id = Number(params.get('id'));
+        // Start each activity page at the top when navigating between talks.
+        window.scrollTo(0, 0);
         this.getActivity(id);
         this.getSession(id);
 
       })
+    }
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['activity'] && !changes['activity'].firstChange && changes['activity'].currentValue) {
+      const activity = changes['activity'].currentValue;
+      this.activityList.set([activity]);
+      this.getSession(activity.activityId);
+      this.getSimilarActivity(activity);
     }
   }
 
@@ -114,6 +126,10 @@ export class PaperTalk implements OnInit {
     void this.shareLink.copy(`/paper-talk/${activity.activityId}`);
   }
 
+  openActivity(activityId: number): void {
+    void this.router.navigate(['/paper-talk', activityId]);
+  }
+
   goBack(): void {
     this.location.back();
   }
@@ -131,28 +147,27 @@ export class PaperTalk implements OnInit {
 
   getSimilarActivity(activity: any) {
     this.conference.getActivities().subscribe((result: any) => {
-
-      // det ehr i en tom liste
       const similarActivityList: any[] = [];
+      const activityThemes = Array.isArray(activity.theme)
+        ? activity.theme
+        : (activity.theme ? [activity.theme] : []);
 
-      for (const item of result) {
+      for (const item of (Array.isArray(result) ? result : [])) {
+        if (item.activityId === activity.activityId) {
+          continue;
+        }
 
-        if (item.activityId !== activity.activityId) {
+        const itemThemes = Array.isArray(item.theme)
+          ? item.theme
+          : (item.theme ? [item.theme] : []);
 
-          for (const theme of activity.theme) {
-
-            // Tjekker, om aktiviteten har samme tema.
-            if (item.theme.includes(theme)) {
-
-              // Tilføjer aktiviteten til listen.
-              similarActivityList.push(item);
-              break;
-            }
-          }
+        if (activityThemes.some((theme: string) => itemThemes.includes(theme))) {
+          similarActivityList.push(item);
         }
       }
       // Gemmer listen i signalet.
-      this.similarActivityList.set(similarActivityList);
+      // Limit the display to the first 10 matches, preserving the API order.
+      this.similarActivityList.set(similarActivityList.slice(0, 10));
     })
   }
 
