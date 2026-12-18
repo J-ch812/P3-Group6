@@ -49,7 +49,8 @@
 
               <div class="template-footer">
                 <button class="preview-button" (click)="$event.stopPropagation(); openPopup(item)" aria-label="Preview Schedule">
-                  + Preview
+                  <mat-icon aria-hidden="true">visibility</mat-icon>
+                  Preview
                 </button>
                 <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"
                         aria-label="Favorite">
@@ -98,7 +99,8 @@
 
               <div class="template-footer">
                 <button class="preview-button" (click)="$event.stopPropagation(); openPopup(item)" aria-label="Preview Schedule">
-                  + Preview
+                  <mat-icon aria-hidden="true">visibility</mat-icon>
+                  Preview
                 </button>
 
                 <button class="star-button" (click)="toggleButton(item); $event.stopPropagation()"

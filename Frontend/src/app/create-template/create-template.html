@@ -46,7 +46,10 @@
 
     <div class="template-buttons">
       <button type="button" class="cancel-button" routerLink="/all-templates">Cancel</button>
-      <button class="upload-button" aria-label="Upload Schedule">+ Upload Schedule</button>
+      <button class="upload-button" aria-label="Upload Schedule">
+        <mat-icon aria-hidden="true">publish</mat-icon>
+        Upload Schedule
+      </button>
     </div>
   </form>
   @if (message()) {

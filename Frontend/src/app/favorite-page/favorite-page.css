@@ -129,6 +129,12 @@
   white-space: nowrap;
 }
 
+.preview-button mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
 .favorite-bottom {
   display: flex;
   justify-content: space-between;

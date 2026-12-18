@@ -14,7 +14,7 @@ body {
   background-color: var(--background);
 }
 
-button:not(.button-style-exempt):not(.upload-button) {
+button:not(.button-style-exempt) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -35,7 +35,7 @@ button:not(.button-style-exempt):not(.upload-button) {
   background-color: var(--background);
 }
 
-button:not(.button-style-exempt):not(.upload-button).preview-button {
+button:not(.button-style-exempt).preview-button {
   min-height: 28px;
   padding: 3px 10px;
   font-size: 14px;
@@ -66,6 +66,24 @@ button:not(.button-style-exempt)[aria-pressed="true"] {
 button:not(.button-style-exempt):disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+button.upload-button {
+  background: var(--light-blue);
+  color: var(--white);
+  border: 1px solid var(--light-blue);
+}
+
+button.upload-button:hover:not(:disabled) {
+  background: var(--middle-blue-hover);
+  border-color: var(--middle-blue-hover);
+  color: var(--white);
+}
+
+button.upload-button:active:not(:disabled) {
+  background: #40475e;
+  border-color: #40475e;
+  color: var(--white);
 }
 
 mat-icon.share-icon {

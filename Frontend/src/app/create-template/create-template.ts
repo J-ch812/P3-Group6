@@ -6,9 +6,10 @@ import {FormsModule} from '@angular/forms';
 import {NotificationPopup} from '../notification-popup/notification-popup';
 import {RouterLink, Router} from '@angular/router';
 import {ProgramHeader} from '../program-page/program-header/program-header';
+import {MatIconModule} from '@angular/material/icon';
 
 @Component({
-  imports: [RouterLink, CreateTemplateSchedule, FormsModule, NotificationPopup, ProgramHeader],
+  imports: [RouterLink, CreateTemplateSchedule, FormsModule, NotificationPopup, ProgramHeader, MatIconModule],
   selector: 'app-create-template',
   styleUrl: './create-template.css',
   templateUrl: './create-template.html',
