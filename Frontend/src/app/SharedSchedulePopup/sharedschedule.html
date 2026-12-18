@@ -107,10 +107,9 @@
   </section>
 </div>
 
-@if (selectedItem) {
-  <app-sharedactivitypopup
-    [item]="selectedItem"
-    (cancelAdd)="cancelAdd()"
-    (confirmAdd)="importActivity()"
+@if (selectedActivity) {
+  <app-paper-talk-popup
+    [activity]="selectedActivity"
+    (close)="closeActivityPopup()"
   />
 }

@@ -13,11 +13,18 @@ public class PersonalSchedule extends Schedule {
     }
 
     //tilføjer en aktivitet til skemaet
-    public void addActivity(Activity activity) {
-        getActivity().add(activity);
+    // synchronized means only one thread can run this method on this schedule at a time.
+    public synchronized void addActivity(Activity activity) {
+        // Compare IDs rather than Java objects: the same activity can arrive in a new object from another request.
+        boolean alreadyAdded = getActivity().stream()
+                .anyMatch(existing -> existing.getActivityId() == activity.getActivityId());
+        // Keep the existing copy when its ID is already present; otherwise, add it once.
+        if (!alreadyAdded) {
+            getActivity().add(activity);
+        }
     }
 
-    //metode kalde addActivity()
+    // Send every import through addActivity so all callers use the same duplicate check.
     public void importActivity(Activity activity) {
         addActivity(activity);
     }

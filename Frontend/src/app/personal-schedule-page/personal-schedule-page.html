@@ -79,9 +79,10 @@
 
 <!-- viser popups-->
 @if (isPopupOpen) {
+  <!-- Closing the details popup reloads My Schedule after any add or removal. -->
   <app-paper-talk-popup
     [activity]="ChosenActivity"
-    (close)="isPopupOpen = false">
+    (close)="closeActivityPopup()">
   </app-paper-talk-popup>
 }
 

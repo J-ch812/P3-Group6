@@ -86,6 +86,14 @@ export class PersonalSchedulePage implements OnInit {
     this.isPreviewOpen.set(false);
   }
 
+  closeActivityPopup(): void {
+    this.isPopupOpen = false;
+    // The activity popup can add or remove this activity directly through the schedule service.
+    // Reload the schedule when it closes so the grid receives the latest list from the server.
+    // getPersonalSchedule also recalculates conflicts, keeping the activity colors up to date.
+    this.getPersonalSchedule();
+  }
+
   // Placerer aktiviteterne i brugerens personlige skema.
   getScheduleSlots(): any[][] {
 
