@@ -40,6 +40,12 @@
           </button>
           <span>12 min</span>
         </div>
+        <button class="icon-button button-style-exempt"
+                title="Share Activity"
+                aria-label="Share Activity"
+                (click)="shareActivity(activityList()[0])">
+          <mat-icon class="share-icon">share</mat-icon>
+        </button>
       </div>
 
       @if (popupView) {
@@ -100,10 +106,18 @@
                      [title]="isImported(item.activityId) ? 'Remove activity' : 'Import activity'"
                      />
               </button>
-              <button class="icon-button button-style-exempt"
+              <button type="button"
+                      class="more-button button-style-exempt"
                       aria-label="More options"
                       title="More options"
-              >:
+              >
+                <svg viewBox="0 0 24 24"
+                     fill="currentColor"
+                     aria-hidden="true">
+                  <circle cx="12" cy="5" r="2.5"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                  <circle cx="12" cy="19" r="2.5"/>
+                </svg>
               </button>
             </div>
 

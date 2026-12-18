@@ -208,19 +208,14 @@
                             (keydown)="$event.stopPropagation()"
                             [title]="isImported(activity.activityId) ? 'Remove activity from schedule' : 'Add activity to schedule'"
                             [attr.aria-label]="isImported(activity.activityId) ? 'Remove activity from schedule' : 'Add activity to schedule'">
-                      <img [src]="isImported(activity.activityId)? 'import-selected.png': 'import.png'"
-                           alt=""
-                           aria-hidden="true"/>
+                      <img [src]="isImported(activity.activityId)? 'import-selected.png': 'import.png'" alt=""  aria-hidden="true"/>
                     </button>
                   </div>
 
-                  <button type="button"
-                          class="more-button button-style-exempt"
-                          aria-label="Activity details"
+                  <button type="button" class="more-button button-style-exempt" aria-label="Activity details"
                           [routerLink]="['/paper-talk', activity.activityId]"
                           (click)="$event.stopPropagation()"
                           (keydown)="$event.stopPropagation()">
-
                     <svg viewBox="0 0 24 24"
                          fill="currentColor"
                          aria-hidden="true">
@@ -228,21 +223,13 @@
                       <circle cx="12" cy="12" r="2.5"/>
                       <circle cx="12" cy="19" r="2.5"/>
                     </svg>
-
                   </button>
-
                 </div>
-
               </div>
-
             </div>
           }
-
         </div>
       }
-
     </div>
-
   </div>
-
 </div>

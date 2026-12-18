@@ -177,6 +177,24 @@ h3 {
   font-size: 18px;
 }
 
+.session-icons .more-button {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.session-icons .more-button:hover {
+  color: #333333;
+}
+
+.session-icons .more-button svg {
+  display: block;
+  width: 24px;
+  height: 30px;
+}
+
 .location {
   position: relative;
   display: flex;
