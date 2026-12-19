@@ -3,7 +3,6 @@
 package com.sw3group6.backend.model;
 
 public class TemplateSchedule extends Schedule {
-
     public void addActivity(Activity activity) {
         getActivity().add(activity);
     }
@@ -11,7 +10,6 @@ public class TemplateSchedule extends Schedule {
     public void importActivity(Activity activity) {
         addActivity(activity);
     }
-
 
     public void removeActivity(int activityId) {
         getActivity().removeIf(activity -> activity.getActivityId() == activityId);
@@ -22,9 +20,11 @@ public class TemplateSchedule extends Schedule {
             importActivity(activity);
         }
     }
+
+    // Program activities belong to sessions, so collect them from each session before importing.
+    public void importSchedule(ProgramSchedule programSchedule) {
+        for (Activity activity : programSchedule.flattenSessionActivities()) {
+            importActivity(activity);
+        }
+    }
 }
-
-
-
-
-
