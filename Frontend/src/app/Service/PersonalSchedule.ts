@@ -1,5 +1,7 @@
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
+import {Observable} from 'rxjs';
+import type {Activity} from '../program-page/program-page';
 
 @Injectable({
   providedIn: "root"
@@ -16,9 +18,10 @@ export class PersonalSchedule {
     );
   }
 
-  // Henter aktiviteterne i brugerens eget skema (bruges til at sammenligne med en template)
-  getPersonalSchedule() {
-    return this.http.get<any[]>(
+  // Returns the full activities in the user's schedule, not just their IDs.
+  // The Activity type keeps fields such as title and time available for template comparisons.
+  getPersonalSchedule(): Observable<Activity[]> {
+    return this.http.get<Activity[]>(
       "http://localhost:8080/api/v1/MyPersonalSchedule"
     );
   }

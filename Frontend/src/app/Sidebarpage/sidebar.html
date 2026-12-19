@@ -1,7 +1,7 @@
 <header class="header">
   <div class="logo">
     <mat-icon>apps</mat-icon>
-    <img src="/sigchilogo.png" alt="SIGCHI logo">
+    <img src="/favicon.png" alt="SIGCHI logo">
     <span>SIGCHI</span>
   </div>
   <div class="profile">
@@ -42,27 +42,8 @@
       <mat-icon aria-hidden="true">calendar_add_on</mat-icon>
       Create Schedule
     </button>
-
-<!--    <button>
-      <mat-icon>people:outline</mat-icon>
-      Shared to me
-    </button>-->
-
-<!--    <button (click)="toggleTemplates()">
-      <mat-icon>web_asset</mat-icon>
-      Templates
-    </button>
-    @if (templatesExpanded) {
-      <button class="template-submenu-item" routerLink="/favorite">
-        Personal Templates
-      </button>
-      <button class="template-submenu-item" routerLink="/all-templates">
-        All Templates
-      </button>
-      <button class="template-submenu-item" routerLink="create-template">
-        Create Template
-      </button>
-    }-->
   </nav>
 </header>
-<router-outlet></router-outlet>
+<main>
+  <router-outlet></router-outlet>
+</main>

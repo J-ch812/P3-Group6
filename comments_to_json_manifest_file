@@ -1,0 +1,126 @@
+
+///* inside this file we are specifiying a few properties*/
+///* To describe how the app is going to look on the end users device*/
+//
+///* Every single opperating system is going to be interperateing these values differently */
+///* This is used to */
+
+  {
+    "name":"SIGCHI extension PWA, SW P3 G6", /*full name of the application*/
+    "short_name": "SIGCHI extension PWA", //in many cases if your application name is short enough the names can remain the same, but it is up to the opperation system how its going to use your name. Maybe in things like app launches or home screen they might be using the short name, but it up to the opperating system.
+    "start_url": ".", //Defines how the application is going to start. So where the application is going to start. A "." means that when the user opens the application is going to the document route in his example is would be "https://youtube.local/pwa/" //i am not sure what ours should be??
+    "background_color": "#f4f5f8", //going to define the background color of the actual splach screen - splash screen??
+    "theme_color": "#f5f6fa" //defines the color of the status bar of the devices. In the case of windows it appears in the actual title bar.
+    "display": "standalone", //tells the operating system how to display the actual application //oter option then "standalone" is "minimal ui" or "full screen". Though "standalone" is going to be the most prefered choise because its going to hide the actual url bar at the top, still make the application feel native, while also keeping the theme color specifed above
+    "icons": [ //list of icons used by the application.
+      {
+        "src": "public/chilogo.png",
+        "sizes": "244x136",
+        "type": "image/png"
+      },
+      {
+        "src": "public/sigchilogo.png",
+        "sizes": "299x310",
+        "type": "image/png"
+      }
+    ]
+  }
+{
+  "name": "SIGCHI extension PWA, SW P3 G6",
+  "short_name": "SIGCHI extension PWA",
+  "start_url": ".",
+  "background_color": "#f4f5f8",
+  "theme_color": "#f5f6fa",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
+
+
+    "screenshots": [
+      {
+        "src": "/screenshot-wide.png",
+        "sizes": "1280x720",
+        "type": "image/png",
+        "form_factor": "wide"
+      },
+      {
+        "src": "/screenshot-mobile.png",
+        "sizes": "720x1280",
+        "type": "image/png",
+        "form_factor": "narrow"
+      }
+    ]
+
+
+
+//Crome wed dev: Audit==Lighthouse
+
+
+//used the line "ng add @angular/pwa" in the frontend terminal
+//it created the file "manifest.webmanifest" which is the same as "manifest.json".
+//it also created the "ngsw-config.json", which is the heart of the PWA. Its where we are able to control a variety of different tings associated with a PWA. But most importantly we are going to use it to cache our API endpoints.
+
+// Difference between ng build and ng serve:
+    // `ng build` compiles the application into files in the `dist/` folder so they can be deployed.
+    // A production build applies optimizations. In this Angular version, use:
+    // `ng build --configuration production`
+    // The older `ng build --prod` syntax may not be supported. This project already defaults `ng build` to production.
+    // `ng serve` starts a local development server, serves the app for development, and rebuilds when files change.
+
+// Why the service worker is disabled with ng serve:
+    // In `app.config.ts`, the PWA setup uses `enabled: !isDevMode()`.
+    // `ng serve` runs in development mode, so `isDevMode()` is true and the service worker is not registered.
+    // This avoids cached files interfering with development and hot reload.
+    // A production build sets `isDevMode()` to false, enabling the service worker.
+    // To test it, serve the production build locally. Service workers need HTTPS, except on localhost.
+
+Your src/main.ts bootstraps Sidebar as the root component, so it’s a good place for app-wide update handling. Keep the existing provideServiceWorker(...) setup in app.config.ts; that file configures the worker, while Sidebar can respond when an update is ready.
+is it a good idea to have our sidebar as the root component?
+    It’s technically fine, and your Sidebar imports RouterOutlet, so it appears to be acting as the app’s persistent shell—not just a sidebar. The name is a little misleading; renaming it to AppShell or AppComponent would make its role clearer, but you don’t need to change it for Angular or SwUpdate to work.
+    If you later separate the sidebar from the app shell, move the update handling to the shell or a root-level service.
+
+
+ngsw-config.json
+    // Data groups are runtime caching rules for data fetched by HTTP requests.
+    // They do not create API endpoints; they tell Angular's service worker
+        // which successful API responses to keep so the app can reuse them offline.
+
+    // "name": A descriptive identifier for this group. "data-api" is used for
+        // logging/debugging and does not have to match an endpoint.
+
+    // "urls": URL patterns for requests that belong in this cache. These patterns
+        // match the backend's localhost:8080 API. The exact Activities and AllTemplates
+        // entries match their collection endpoints; the /** patterns also match URLs
+        // below those paths, such as an activity or template ID. Angular's service
+        // worker caches GET requests, not POST/PUT/DELETE requests.
+
+    // "cacheConfig": Rules for how matched responses are stored and reused:
+        // "strategy": "freshness" means network-first. The service worker tries to
+            // get a current response from the backend, then uses a cached response if
+            // the network is unavailable or takes longer than "timeout".
+            //There is also the "preformance" stratety.
+        // "maxAge": "30d" means cached responses expire after 30 days.
+        // "maxSize": 100 limits this group's cache to 100 response entries.
+        // "timeout": "5s" means wait up to five seconds for the network before
+            // falling back to a cached response.
+
+        // A response is cached only after its request succeeds while online. The
+        // OfflineDataPrefetch service loads the personal schedule, favorites, and
+        // each favorite template's detail when the app is online and controlled by
+        // the service worker. Other data is cached when its page requests it.
+        // Personal schedule/favorite data remains on that device; the localhost URLs
+        // must also be changed to the real API host for deployment.

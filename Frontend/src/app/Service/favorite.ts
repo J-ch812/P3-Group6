@@ -1,6 +1,11 @@
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 
+export interface FavoriteTemplateReference {
+  // Favorites store only template IDs; full template data is fetched separately.
+  templateId: number;
+}
+
 @Injectable({
   providedIn: "root"
 })
@@ -26,7 +31,7 @@ export class Favorite {
 
   //Henter gemte favorits
   getFavorite() {
-    return this.http.get<object>(
+    return this.http.get<FavoriteTemplateReference[]>(
       "http://localhost:8080/api/v1/MyFavorites",
     );
   }

@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/favicon.png",
+          "/index.html",
+          "/manifest.webmanifest",
+          "/*.css",
+          "/*.js"
+        ]
+      }
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+            "/assets/**",
+          "/**/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|gif|otf|ttf|woff|woff2)"
+        ]
+      }
+    }
+  ],
+  "dataGroups": [{
+    "name": "data-api",
+    "urls": [
+      "http://localhost:8080/api/v1/conference",
+      "http://localhost:8080/api/v1/Activities",
+      "http://localhost:8080/api/v1/Activities/**",
+      "http://localhost:8080/api/v1/AllTemplates",
+      "http://localhost:8080/api/v1/AllTemplates/**",
+      "http://localhost:8080/api/v1/MyFavorites",
+      "http://localhost:8080/api/v1/MyPersonalSchedule",
+      "http://localhost:8080/api/v1/UploadedTemplates"
+    ],
+    "cacheConfig": {
+      "strategy": "freshness",
+      "maxAge": "30d",
+      "maxSize": 100,
+      "timeout": "5s"
+    }
+  }]
+}

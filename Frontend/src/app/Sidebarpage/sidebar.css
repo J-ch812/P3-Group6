@@ -88,6 +88,11 @@ nav button:hover {
   display: flex;
 }
 
+main {
+  flex: 1;
+  min-width: 0;
+}
+
 app-my-schedule {
   flex: 1;
   min-width: 0;
