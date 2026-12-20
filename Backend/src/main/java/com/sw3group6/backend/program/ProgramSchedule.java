@@ -50,7 +50,6 @@ public class ProgramSchedule {
                 }
             }
         }
-
         // Returns activities matching at least one selected theme.
         return filteredActivities;
     }

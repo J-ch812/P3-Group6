@@ -3,13 +3,13 @@ package com.sw3group6.backend.user;
 import com.sw3group6.backend.personalschedule.PersonalSchedule;
 import com.sw3group6.backend.template.Template;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.NoArgsConstructor;
 
 import java.util.HashSet;
 import java.util.Set;
 
-//@Document(value = "user") //annotation from MongoDB
+
 // Jackson needs a no-argument constructor and accessors to map this class to JSON.
 // Avoid @Data: generated equality and hash code would depend on mutable nested fields.
 @Getter

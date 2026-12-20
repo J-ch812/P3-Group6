@@ -1,4 +1,3 @@
-// https://stackoverflow.com/questions/41823996/getting-next-available-id
 package com.sw3group6.backend.repository;
 
 import com.sw3group6.backend.activity.Activity;
@@ -8,14 +7,23 @@ import com.sw3group6.backend.user.User;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.File;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.function.Consumer;
 
 @org.springframework.stereotype.Repository
 public class Repository {
-
     ObjectMapper objectMapper = new ObjectMapper();
-    File conferenceJsonFile = new File("Backend/Json/Conference.json");
+    private final File conferenceJsonFile = resolveConferenceJsonFile();
+
+    private File resolveConferenceJsonFile() {
+        // Maven runs from Backend, while launching from the repository root adds the Backend prefix.
+        Path backendRelativePath = Path.of("Json", "Conference.json");
+        if (backendRelativePath.toFile().exists()) {
+            return backendRelativePath.toFile();
+        }
+        return Path.of("Backend", "Json", "Conference.json").toFile();
+    }
 
     /** Read all templates from the JSON data file. */
     public synchronized List<Template> findAll() {
@@ -39,7 +47,6 @@ public class Repository {
             user.removeUploadedTemplate(templateId);
             user.removeFavorite(templateId);
         }
-
         objectMapper.writeValue(conferenceJsonFile, data);
     }
 

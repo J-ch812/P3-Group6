@@ -28,7 +28,7 @@ public class PersonalScheduleController {
     /** Add an activity to the user's schedule and save the updated user. */
     @PostMapping("/importPersonalActivity")
     public User importPersonalActivity(@RequestBody Activity activity) {
-        return repository.updateUser(user -> user.getPersonalSchedule().importActivity(activity));
+        return repository.updateUser(user -> user.getPersonalSchedule().addActivity(activity));
     }
 
     /** Remove an activity by ID; the request does not need to include a user. */

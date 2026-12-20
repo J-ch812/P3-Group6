@@ -9,7 +9,8 @@ import {Observable} from 'rxjs';
 
 // Imports the Session interface to describe the received session data.
 // import type: Imports a type without importing runtime code.
-import type {Session, Activity} from '../program-page/program-page';
+import type {Session} from '../models/activity';
+import {API_BASE_URL} from './api-config';
 
 // Defines the expected structure of the conference data from the backend.
 // interface: Describes the properties and their data types.
@@ -47,21 +48,21 @@ export class Conference {
     // GET: Retrieves data without modifying it.
     // <ConferenceData>: Specifies the expected response structure.
     return this.http.get<ConferenceData>(
-      'http://localhost:8080/api/v1/conference'
+      `${API_BASE_URL}/conference`
     );
   }
 
   //Henter kun 1 activty udfra dens id
   getActivityById(id: number) {
     return this.http.get<object>(
-      "http://localhost:8080/api/v1/Activities/" + id,
+      `${API_BASE_URL}/Activities/${id}`,
     );
   }
 
   //Henter activties
   getActivities() {
     return this.http.get<object>(
-      "http://localhost:8080/api/v1/Activities",
+      `${API_BASE_URL}/Activities`,
     );
   }
 }

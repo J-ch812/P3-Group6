@@ -97,7 +97,7 @@ export class Sharedschedulepopup implements OnInit {
   }
 
   //Henter begge skemaer
-  getSharedSchedule(templateId: number) {
+  private getSharedSchedule(templateId: number): void {
 
     this.sharedSchedule.getSharedSchedule(templateId).subscribe((res: any) => {
 

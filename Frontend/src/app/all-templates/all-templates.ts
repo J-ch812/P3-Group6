@@ -3,7 +3,7 @@
 
 import {Component, OnInit, signal, computed} from '@angular/core';
 import {Favorite} from '../Service/favorite';
-import {Router, RouterLink} from '@angular/router';
+import {RouterLink} from '@angular/router';
 import {ProgramHeader} from '../program-page/program-header/program-header';
 import {SearchBar} from '../program-page/search-bar/search-bar';
 import {Template} from '../Service/template';
@@ -11,7 +11,6 @@ import {ProgramFilter} from '../program-page/program-filter/program-filter';
 import {SchedulePreview} from './schedule-preview/schedule-preview';
 import {PersonalSchedule} from '../Service/PersonalSchedule';
 import {Sharedschedulepopup} from '../SharedSchedulePopup/sharedschedule';
-import {Activity, Session} from '../program-page/program-page';
 import {ShareLink} from '../Service/share-link';
 import {MatIconModule} from '@angular/material/icon';
 
@@ -45,9 +44,7 @@ export class AllTemplates implements OnInit {
     this.template.getAllTemplates().subscribe((result: any) => {
       this.templateList.set(result);
       console.log(result);
-
     });
-
   }
 
   getTemplatesByTheme(theme: string) {
@@ -70,11 +67,11 @@ export class AllTemplates implements OnInit {
   toggleButton(template: any) {
     console.log("Template", template);
     if (this.isFavorite(template.templateId)) {
-      this.favorite.removeFavorite(template.templateId).subscribe((result: any) => {
+      this.favorite.removeFavorite(template.templateId).subscribe(() => {
         this.getFavorite();
       });
     } else {
-      this.favorite.addFavorite(template).subscribe((result: any) => {
+      this.favorite.addFavorite(template).subscribe(() => {
         this.getFavorite()
       });
     }
@@ -195,5 +192,4 @@ export class AllTemplates implements OnInit {
     // Returnerer de filtrerede og sorterede sessioner.
     return result;
   }
-
 }

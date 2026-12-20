@@ -1,5 +1,6 @@
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
+import {API_BASE_URL} from './api-config';
 
 @Injectable({
   providedIn: "root"
@@ -12,22 +13,21 @@ export class Template {
   //Henter alle templates
   getAllTemplates() {
     return this.http.get<object>(
-      "http://localhost:8080/api/v1/AllTemplates",
+      `${API_BASE_URL}/AllTemplates`,
     );
   }
 
   //sende en template til backend
   createTemplates(template: object) {
     return this.http.post<object>(
-      "http://localhost:8080/api/v1/createTemplate", template
+      `${API_BASE_URL}/createTemplate`, template
     );
   }
 
   //Henter kun 1 template udfra dens id
   getTemplateById(id: number) {
     return this.http.get<object>(
-      "http://localhost:8080/api/v1/AllTemplates/" + id,
+      `${API_BASE_URL}/AllTemplates/${id}`,
     );
   }
-
 }

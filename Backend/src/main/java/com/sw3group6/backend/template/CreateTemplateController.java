@@ -1,4 +1,3 @@
-//https://www.youtube.com/watch?v=G46fjVzQ7BQ&t=4844s 4 min
 package com.sw3group6.backend.template;
 
 import org.springframework.stereotype.Service;

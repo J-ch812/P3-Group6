@@ -1,5 +1,5 @@
 import {Component, Input, Output, OnInit, signal, EventEmitter} from '@angular/core';
-import type {Session} from '../program-page';
+import type {Session} from '../../models/activity';
 import {DatePipe} from '@angular/common';
 
 // Importerer RouterLink, som bruges til navigation mellem sider.
@@ -52,7 +52,7 @@ export class SessionCard implements OnInit {
 
   toggleButton(activity: any) {
     if (this.isImported(activity.activityId)) {
-      this.personalschedule.removeActivity(activity.activityId).subscribe((result: any) => {
+      this.personalschedule.removeActivity(activity.activityId).subscribe(() => {
         this.getPersonalSchedule();
 
         // giver program page besked på ændingen
@@ -60,7 +60,7 @@ export class SessionCard implements OnInit {
 
       });
     } else {
-      this.personalschedule.importActivity(activity).subscribe((result: any) => {
+      this.personalschedule.importActivity(activity).subscribe(() => {
         this.getPersonalSchedule()
 
         // giver program page besked på ændingen

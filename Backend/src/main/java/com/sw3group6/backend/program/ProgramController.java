@@ -58,5 +58,4 @@ public class ProgramController {
         //henter metoden findAllActivities() fra repository
         return repository.findAllActivities();
     }
-
 }

@@ -19,8 +19,8 @@ class PersonalScheduleTest {
         Activity duplicate = new Activity();
         duplicate.setActivityId(42);
 
-        schedule.importActivity(activity);
-        schedule.importActivity(duplicate);
+        schedule.addActivity(activity);
+        schedule.addActivity(duplicate);
 
         // The schedule should contain one entry because activity IDs identify duplicates.
         assertEquals(1, schedule.getActivity().size());

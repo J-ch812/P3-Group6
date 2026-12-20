@@ -13,45 +13,7 @@ import {PersonalSchedule} from '../Service/PersonalSchedule';
 // Importerer servicen, der henter konferencedata fra backenden.
 import {Conference} from '../Service/conference';
 
-// interface: Definerer, hvilke properties og datatyper et objekt skal have.
-// export: Gør det muligt at anvende interfacet i andre filer.
-export interface Activity {
-  activityId: number;
-  activityDate: string;
-  startTime: string;
-  endTime: string;
-  title: string;
-  abstractText: string;
-  conferenceName: string;
-
-  // Modtager aktivitetens type fra backenden.
-  type: string;
-
-  // string[]: Et array, der kan indeholde flere strings.
-  theme: string[];
-}
-
-// Definerer strukturen for en session modtaget fra backenden.
-export interface Session {
-  sessionId: number;
-
-  // | null: Tillader både en string og værdien null.
-  // En session kan indeholde aktiviteter på forskellige datoer.
-  sessionDate: string | null;
-  startTime: string | null;
-  endTime: string | null;
-
-  title: string;
-  room: string;
-  speaker: string;
-  conferenceName: string;
-
-  // Modtager sessionens lokale fra backenden.
-  location: string;
-
-  // Indeholder alle aktiviteter, der tilhører sessionen.
-  activity: Activity[];
-}
+import type {Activity, Session} from '../models/activity';
 
 // @Component: Fortæller Angular, at klassen er en komponent.
 @Component({

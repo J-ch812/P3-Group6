@@ -1,25 +1,22 @@
 package com.sw3group6.backend.schedule;
 
 import com.sw3group6.backend.activity.Activity;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-//@Document(value = "template") //annotation from MongoDB
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-
 public abstract class Schedule {
     private LocalDateTime startDate;
     private LocalDateTime endDate;
-    private List<Activity> activity = new ArrayList<>(); ; //List to store activities
+    private List<Activity> activity = new ArrayList<>(); //List to store activities
 }
-
 
 
 /* --??

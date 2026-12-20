@@ -1,7 +1,4 @@
-//https://www.youtube.com/watch?v=G46fjVzQ7BQ&t=4844s 4 min til create template
-
 package com.sw3group6.backend.template;
-
 
 import com.sw3group6.backend.activity.Activity;
 import com.sw3group6.backend.program.ProgramSchedule;
@@ -10,7 +7,6 @@ import com.sw3group6.backend.user.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-
 
 import java.util.List;
 import java.util.Set;
@@ -62,7 +58,6 @@ public class TemplateController {
     @PostMapping("/createTemplate")
     public Template uploadTemplate(@RequestBody TemplateForm templateform) {
         Template template = createTemplateController.createTemplate(templateform);
-
         return repository.saveTemplateAndAddToUser(template);
     }
 
@@ -70,13 +65,11 @@ public class TemplateController {
     public TemplateSchedule ImportActivity(@RequestBody ImportActivityRequest request) {
         request.schedule().importActivity(request.activity());
         return request.schedule();
-
     }
 
     @PostMapping("/tagFilter")
     public List<Activity> TagFilter(@RequestBody TagFilterRequest request) {
         return request.schedule().themeFilter(request.selectedTags());
-
     }
 
     @PostMapping("/destroyTemmplate/{templateId}")

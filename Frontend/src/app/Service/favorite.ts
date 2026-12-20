@@ -1,5 +1,6 @@
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
+import {API_BASE_URL} from './api-config';
 
 export interface FavoriteTemplateReference {
   // Favorites store only template IDs; full template data is fetched separately.
@@ -16,7 +17,7 @@ export class Favorite {
   //Gemmer en favorite
   addFavorite(template:object) {
     return this.http.post<object>(
-      "http://localhost:8080/api/v1/addFavorite",
+      `${API_BASE_URL}/addFavorite`,
       {template}
     );
   }
@@ -24,7 +25,7 @@ export class Favorite {
   //fjerrner en favorite
   removeFavorite(templateId:number) {
     return this.http.post<object>(
-      "http://localhost:8080/api/v1/removeFavorite",
+      `${API_BASE_URL}/removeFavorite`,
       {templateId}
     );
   }
@@ -32,14 +33,14 @@ export class Favorite {
   //Henter gemte favorits
   getFavorite() {
     return this.http.get<FavoriteTemplateReference[]>(
-      "http://localhost:8080/api/v1/MyFavorites",
+      `${API_BASE_URL}/MyFavorites`,
     );
   }
 
   //Henter brugerens uploaded templates
   getUploadedTemplates() {
     return this.http.get<object[]>(
-      "http://localhost:8080/api/v1/UploadedTemplates",
+      `${API_BASE_URL}/UploadedTemplates`,
     );
   }
 }

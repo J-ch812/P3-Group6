@@ -1,5 +1,3 @@
-//Source: https://www.youtube.com/watch?v=pF2yicu5b0s
-
 package com.sw3group6.backend.template;
 
 import com.sw3group6.backend.activity.Activity;
@@ -19,12 +17,15 @@ public class TemplateSchedule extends Schedule {
         getActivity().removeIf(activity -> activity.getActivityId() == activityId);
     }
 
+
+    // -- ?? Are this method used?
     public void importSchedule(Schedule schedule) {
         for (Activity activity : schedule.getActivity()) {
             importActivity(activity);
         }
     }
 
+    // -- ?? Are this method used?
     // Program activities belong to sessions, so collect them from each session before importing.
     public void importSchedule(ProgramSchedule programSchedule) {
         for (Activity activity : programSchedule.flattenSessionActivities()) {
