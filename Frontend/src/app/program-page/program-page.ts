@@ -22,7 +22,6 @@ export interface Activity {
   endTime: string;
   title: string;
   abstractText: string;
-  url: string;
   conferenceName: string;
 
   // Modtager aktivitetens type fra backenden.
@@ -46,7 +45,6 @@ export interface Session {
   room: string;
   speaker: string;
   conferenceName: string;
-  numberTalk: number;
 
   // Modtager sessionens lokale fra backenden.
   location: string;

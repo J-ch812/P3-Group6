@@ -43,7 +43,6 @@ describe('SessionCard', () => {
       location: 'Room 1',
       speaker: 'Speaker',
       conferenceName: 'Conference',
-      numberTalk: 1,
       activity: [{
         activityId: 42,
         activityDate: '2026-12-16',
@@ -51,7 +50,6 @@ describe('SessionCard', () => {
         endTime: '2026-12-16T10:00:00',
         title: 'Activity title',
         abstractText: '',
-        url: '',
         conferenceName: 'Conference',
         type: 'Talk',
         theme: []
@@ -86,7 +84,7 @@ describe('SessionCard', () => {
     fixture.nativeElement.querySelector('.session-header').click();
     fixture.detectChanges();
 
-    fixture.nativeElement.querySelector('[aria-label="Share activity"]').click();
+    fixture.nativeElement.querySelector('[title="Share activity"]').click();
 
     expect(TestBed.inject(ShareLink).copy).toHaveBeenCalledWith('/paper-talk/42');
   });

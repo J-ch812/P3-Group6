@@ -5,6 +5,7 @@ import { Conference } from '../Service/conference';
 import { PersonalSchedule } from '../Service/PersonalSchedule';
 import { SharedSchedule } from '../Service/SharedSchedule';
 import{Sharedschedulepopup} from './sharedschedule';
+import { commonTestProviders } from '../test-providers';
 
 describe('Sharedschedulepopup', () => {
   let component: Sharedschedulepopup;
@@ -14,6 +15,7 @@ describe('Sharedschedulepopup', () => {
     await TestBed.configureTestingModule({
       imports: [Sharedschedulepopup],
       providers: [
+        ...commonTestProviders,
         provideRouter([]),
         {
           provide: SharedSchedule,
@@ -75,7 +77,7 @@ describe('Sharedschedulepopup', () => {
     expect(component.selectedActivity).toBe(activity);
     expect(fixture.nativeElement.querySelector('app-paper-talk-popup')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.popup-overlay')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.paper-talk h2')?.textContent.trim())
+    expect(fixture.nativeElement.querySelector('app-paper-talk h2')?.textContent.trim())
       .toBe('Preview activity');
   });
 });

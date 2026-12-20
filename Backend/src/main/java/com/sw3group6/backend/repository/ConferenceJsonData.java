@@ -1,7 +1,10 @@
 //Source: https://www.youtube.com/watch?v=Q0ajO-vqFiw
 
-package com.sw3group6.backend.model;
+package com.sw3group6.backend.repository;
 
+import com.sw3group6.backend.program.Conference;
+import com.sw3group6.backend.template.Template;
+import com.sw3group6.backend.user.User;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

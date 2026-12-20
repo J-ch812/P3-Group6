@@ -12,6 +12,7 @@ describe('SchedulePreview', () => {
 
     fixture = TestBed.createComponent(SchedulePreview);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('item', {templateSchedule: {activity: []}});
     await fixture.whenStable();
   });
 

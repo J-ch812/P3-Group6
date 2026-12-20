@@ -1,8 +1,8 @@
 package com.sw3group6.backend.unittesting;
 
-import com.sw3group6.backend.model.Activity;
-import com.sw3group6.backend.model.ConferenceJsonData;
-import com.sw3group6.backend.model.ProgramSchedule;
+import com.sw3group6.backend.activity.Activity;
+import com.sw3group6.backend.repository.ConferenceJsonData;
+import com.sw3group6.backend.program.ProgramSchedule;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.ObjectMapper;
 

@@ -1,4 +1,4 @@
-package com.sw3group6.backend.model;
+package com.sw3group6.backend.template;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -18,11 +18,9 @@ public class Template {
     private String theme;
     private String conferenceName;
     private String userEmailAddress;
-    private String templateUrl;
-    private TemplateStatus templateStatus;
     private TemplateSchedule templateSchedule;
 
-    // Makes a empty template
+    // Makes an empty template
     public static Template createTemplate(String title, String description, String theme, String conferenceName, TemplateSchedule templateSchedule) {
 
         Template template = new Template();

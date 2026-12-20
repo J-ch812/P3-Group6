@@ -19,7 +19,6 @@ export interface ConferenceData {
   description: string;
   startDateTime: string;
   endDateTime: string;
-  url: string;
   shortName: string;
   fullName: string;
   location: string;

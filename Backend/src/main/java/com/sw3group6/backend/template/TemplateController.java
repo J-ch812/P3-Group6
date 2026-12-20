@@ -1,11 +1,12 @@
 //https://www.youtube.com/watch?v=G46fjVzQ7BQ&t=4844s 4 min til create template
 
-package com.sw3group6.backend.controller;
+package com.sw3group6.backend.template;
 
 
-import com.sw3group6.backend.model.*;
+import com.sw3group6.backend.activity.Activity;
+import com.sw3group6.backend.program.ProgramSchedule;
 import com.sw3group6.backend.repository.Repository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.sw3group6.backend.user.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -18,19 +19,21 @@ import java.util.Set;
 @RestController
 @RequestMapping("/api/v1/")
 public class TemplateController {
+    private final Repository repository;
+    private final CreateTemplateController createTemplateController;
 
-    @Autowired
-    private Repository Repository;
-
-    @Autowired
-    private CreateTemplateController createTemplateController;
+    /** Constructor injection makes this controller's required collaborators explicit. */
+    public TemplateController(Repository repository, CreateTemplateController createTemplateController) {
+        this.repository = repository;
+        this.createTemplateController = createTemplateController;
+    }
 
     // get brugerens egne templates
     @GetMapping("/UploadedTemplates")
     public Set<Template> getUploadedTemplates() {
 
         //Henter Userens Json
-        User user = Repository.findUser();
+        User user = repository.findUser();
 
         //henter metoden UploadedTemplates() fra user.java
         return user.getUploadedTemplates();
@@ -41,13 +44,13 @@ public class TemplateController {
     public List<Template> getAllTemplates() {
 
         //henter metoden findAll() fra repository
-        return Repository.findAll();
+        return repository.findAll();
     }
 
     // finder en template ufra dens id
     @GetMapping("/AllTemplates/{id}")
     public Template getTemplateById(@PathVariable int id) {
-        for (Template template : Repository.findAll()) {
+        for (Template template : repository.findAll()) {
             if (template.getTemplateId() == id) {
                 return template;
             }
@@ -60,13 +63,7 @@ public class TemplateController {
     public Template uploadTemplate(@RequestBody TemplateForm templateform) {
         Template template = createTemplateController.createTemplate(templateform);
 
-        Template SavedTemplate = Repository.save(template);
-
-        User user = Repository.findUser();
-        user.addUploadedTemplates(SavedTemplate);
-        Repository.saveUser(user);
-
-        return SavedTemplate;
+        return repository.saveTemplateAndAddToUser(template);
     }
 
     @PostMapping("/importActivity")
@@ -84,13 +81,7 @@ public class TemplateController {
 
     @PostMapping("/destroyTemmplate/{templateId}")
     public void destroyTemplate(@PathVariable int templateId) {
-        Repository.destroyTemplate(templateId);
-    }
-
-    public record ConflictRequest(
-            TemplateSchedule schedule,
-            Activity activity
-    ) {
+        repository.destroyTemplate(templateId);
     }
 
     public record ImportActivityRequest(
@@ -99,16 +90,9 @@ public class TemplateController {
     ) {
     }
 
-    public record ImportScheduleRequest(
-            TemplateSchedule templateSchedule,
-            ProgramSchedule programschedule
-    ) {
-    }
-
     public record TagFilterRequest(
             ProgramSchedule schedule,
             List<String> selectedTags
     ) {
     }
-
 }

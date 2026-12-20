@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProgramHeader } from './program-header';
+import { commonTestProviders } from '../../test-providers';
 
 describe('ProgramHeader', () => {
   let component: ProgramHeader;
@@ -8,6 +9,7 @@ describe('ProgramHeader', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ProgramHeader],
+      providers: commonTestProviders,
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProgramHeader);
@@ -24,6 +26,6 @@ describe('ProgramHeader', () => {
     fixture.componentRef.setInput('showFilter', false);
     await fixture.whenStable();
 
-    expect(fixture.nativeElement.querySelector('.filter-button')).toBeNull();
+    expect(fixture.nativeElement.querySelector('[title="Filter schedules"]')).toBeNull();
   });
 });

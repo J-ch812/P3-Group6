@@ -1,6 +1,10 @@
 //Source: https://www.youtube.com/watch?v=pF2yicu5b0s
 
-package com.sw3group6.backend.model;
+package com.sw3group6.backend.template;
+
+import com.sw3group6.backend.activity.Activity;
+import com.sw3group6.backend.schedule.Schedule;
+import com.sw3group6.backend.program.ProgramSchedule;
 
 public class TemplateSchedule extends Schedule {
     public void addActivity(Activity activity) {

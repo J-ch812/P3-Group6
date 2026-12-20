@@ -27,7 +27,6 @@ public class ThemeTemplateTest {
                     "session": [
                       {
                         "sessionId": 20,
-                        "numberTalk": 0,
                         "activity": [
                           {
                             "activityId": 101,

@@ -1,10 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { Sidebar } from './Sidebarpage/sidebar';
+import { commonTestProviders } from './test-providers';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Sidebar],
+      providers: commonTestProviders,
     })
       .compileComponents();
   });
@@ -19,6 +21,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(Sidebar);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, Frontend');
+    expect(compiled.querySelector('header')?.textContent).toContain('SIGCHI');
   });
 });

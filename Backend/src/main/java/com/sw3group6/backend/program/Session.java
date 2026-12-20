@@ -1,5 +1,6 @@
-package com.sw3group6.backend.model;
+package com.sw3group6.backend.program;
 
+import com.sw3group6.backend.activity.Activity;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,7 +23,6 @@ public class Session {
     private String room;
     //Conference Id? skal den være connected med conference klassen
     private String conferenceName;
-    private int numberTalk;
     private List<Activity> activity; //List to store activities
 
     // Gemmer lokalet, hvor sessionen finder sted.

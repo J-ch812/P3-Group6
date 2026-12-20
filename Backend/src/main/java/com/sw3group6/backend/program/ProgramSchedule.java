@@ -1,10 +1,10 @@
-package com.sw3group6.backend.model;
+package com.sw3group6.backend.program;
 
+import com.sw3group6.backend.activity.Activity;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,8 +12,6 @@ import java.util.List;
 @NoArgsConstructor //Provides the constructors
 @AllArgsConstructor //Provides the constructors
 public class ProgramSchedule {
-    private LocalDateTime startDate;
-    private LocalDateTime endDate;
     private List<Session> session; //List to store sessions
 
     // List<String> allows the user to select multiple themes.

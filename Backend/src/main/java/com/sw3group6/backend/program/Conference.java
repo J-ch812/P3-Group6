@@ -1,4 +1,4 @@
-package com.sw3group6.backend.model;
+package com.sw3group6.backend.program;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -16,7 +16,6 @@ public class Conference {
     private LocalDateTime endDateTime;
     private String name;
     private String description;
-    private String url;
     private String shortName;
     private String fullName;
     private String location;

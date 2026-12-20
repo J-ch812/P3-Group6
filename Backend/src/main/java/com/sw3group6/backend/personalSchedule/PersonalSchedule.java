@@ -1,6 +1,9 @@
 //Source: https://www.youtube.com/watch?v=pF2yicu5b0s
 
-package com.sw3group6.backend.model;
+package com.sw3group6.backend.personalschedule;
+
+import com.sw3group6.backend.activity.Activity;
+import com.sw3group6.backend.schedule.Schedule;
 
 public class PersonalSchedule extends Schedule {
 
@@ -39,6 +42,4 @@ public class PersonalSchedule extends Schedule {
         }
         return false;
     }
-
-
 }

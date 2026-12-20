@@ -1,12 +1,9 @@
-package com.sw3group6.backend.controller;
+package com.sw3group6.backend.program;
 
-import com.sw3group6.backend.model.Activity;
-import com.sw3group6.backend.model.Template;
+import com.sw3group6.backend.activity.Activity;
 import com.sw3group6.backend.repository.Repository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import com.sw3group6.backend.model.Conference;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -22,7 +19,6 @@ import java.util.List;
 @RequestMapping("/api/v1/")
 public class ProgramController {
 
-    @Autowired
     // Gemmer en reference til Repository, så controlleren
     // kan hente konferencedata.
     // final betyder, at referencen ikke kan ændres efter initialisering.
