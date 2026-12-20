@@ -1,9 +1,9 @@
 package com.sw3group6.backend.unittesting;
-import com.sw3group6.backend.model.Activity;
-import com.sw3group6.backend.model.TemplateSchedule;
+import com.sw3group6.backend.activity.Activity;
+import com.sw3group6.backend.template.TemplateSchedule;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-public class RemoveActivity {
+public class RemoveActivityTest {
     @Test
     void testRemoveActivity() {
         TemplateSchedule schedule = new TemplateSchedule();
@@ -15,6 +15,6 @@ public class RemoveActivity {
         schedule.addActivity(activity2);
         schedule.removeActivity(1);
         assertEquals(1, schedule.getActivity().size());
-        assertEquals(2, schedule.getActivity().get(0).getActivityId());
+        assertEquals(2, schedule.getActivity().getFirst().getActivityId());
     }
 }

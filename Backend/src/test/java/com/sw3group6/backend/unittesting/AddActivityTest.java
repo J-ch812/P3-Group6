@@ -1,10 +1,12 @@
 package com.sw3group6.backend.unittesting;
-import com.sw3group6.backend.model.Activity;
-import com.sw3group6.backend.model.TemplateSchedule;
+import com.sw3group6.backend.activity.Activity;
+import com.sw3group6.backend.template.TemplateSchedule;
+
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
-public class AddActivity {
+
+public class AddActivityTest {
     @Test
     void testAddActivity() {
         TemplateSchedule schedule = new TemplateSchedule();
@@ -12,6 +14,6 @@ public class AddActivity {
         Activity activity = new Activity();
         schedule.addActivity(activity);
         assertEquals(1, schedule.getActivity().size());
-        assertSame(activity, schedule.getActivity().get(0));
+        assertSame(activity, schedule.getActivity().getFirst());
     }
 }
