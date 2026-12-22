@@ -1,4 +1,3 @@
-//https://www.youtube.com/watch?v=DZrWzoW4_4M id
 import {Component, OnInit, signal, computed} from '@angular/core';
 import {ActivatedRoute, RouterLink,} from '@angular/router';
 import {Location} from '@angular/common';

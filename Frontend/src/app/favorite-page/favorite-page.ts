@@ -1,6 +1,3 @@
-//1. https://www.youtube.com/watch?v=Yznk5Mpvf5Q&t=9s
-//2. https://www.youtube.com/watch?v=rBSLNg2oFec&t=316s
-
 import {Component, OnInit, computed, signal} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {ProgramHeader} from '../program-page/program-header/program-header';

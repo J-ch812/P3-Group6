@@ -1,5 +1,3 @@
-//https://www.youtube.com/watch?v=oU84v2clPXM&t=69s
-
 import {Injectable} from '@angular/core';
 import {forkJoin} from 'rxjs';
 import {PersonalSchedule} from './PersonalSchedule';

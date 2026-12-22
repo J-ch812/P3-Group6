@@ -1,6 +1,3 @@
-//https://www.youtube.com/watch?v=0VaNzIMro_0&t=49s efter 4 min
-// https://www.youtube.com/watch?v=nvQ386hSNxc filter efter 9 min
-
 import {Component, OnInit, signal, computed} from '@angular/core';
 import {Favorite} from '../Service/favorite';
 import {RouterLink} from '@angular/router';

@@ -18,14 +18,12 @@ public class TemplateSchedule extends Schedule {
     }
 
 
-    // -- ?? Are this method used?
     public void importSchedule(Schedule schedule) {
         for (Activity activity : schedule.getActivity()) {
             importActivity(activity);
         }
     }
 
-    // -- ?? Are this method used?
     // Program activities belong to sessions, so collect them from each session before importing.
     public void importSchedule(ProgramSchedule programSchedule) {
         for (Activity activity : programSchedule.flattenSessionActivities()) {
